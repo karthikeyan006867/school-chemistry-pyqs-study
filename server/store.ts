@@ -1,0 +1,529 @@
+import fs from 'fs';
+import path from 'path';
+import type { Response } from 'express';
+import {
+  type ExtractedQuestion,
+  type ExtractionBatchState,
+  type ExtractionStreamEvent,
+  type PaperCatalogItem,
+  type QuestionAnswer,
+} from '../src/types/chemistry.ts';
+import { downloadChemistryPdf, fetchChemistryCatalog } from './nextcloud.ts';
+import { extractQuestionsFromPdf, GeminiRateLimitError } from './extractor.ts';
+
+interface CachedPaperRecord {
+  paperId: string;
+  path: string;
+  etag: string;
+  extractedAt: string;
+  questions: ExtractedQuestion[];
+}
+
+interface DiskStoreSchema {
+  version: number;
+  papers: Record<string, CachedPaperRecord>;
+  answers?: Record<string, QuestionAnswer>;
+}
+
+const DATA_DIR = path.resolve(process.cwd(), 'data');
+const CACHE_FILE = path.join(DATA_DIR, 'chemistry-cache.json');
+const PUBLIC_OFFLINE_FILE = path.resolve(process.cwd(), 'public', 'offline-chemistry-bank.json');
+
+class ChemistryStore {
+  private cache: DiskStoreSchema = { version: 1, papers: {} };
+  private catalogCache: Omit<
+    PaperCatalogItem,
+    'status' | 'questionCount' | 'extractedAt' | 'errorMessage'
+  >[] = [];
+  private catalogFetchedAt = 0;
+  private paperErrors: Record<string, string> = {};
+  private processingIds = new Set<string>();
+  private sseClients = new Set<Response>();
+  private cancelRequested = false;
+
+  private batchState: ExtractionBatchState = {
+    active: false,
+    total: 0,
+    completed: 0,
+    failed: 0,
+    currentPaperIds: [],
+  };
+
+  constructor() {
+    this.loadFromDisk();
+    this.writePublicOfflineBundle();
+  }
+
+  private loadFromDisk(): void {
+    try {
+      if (fs.existsSync(CACHE_FILE)) {
+        const raw = fs.readFileSync(CACHE_FILE, 'utf8');
+        const parsed = JSON.parse(raw) as DiskStoreSchema;
+        if (parsed && typeof parsed === 'object' && parsed.papers) {
+          this.cache = parsed;
+        }
+      }
+    } catch (err) {
+      console.error('Failed to read chemistry cache from disk:', err);
+      this.cache = { version: 1, papers: {} };
+    }
+  }
+
+  private writePublicOfflineBundle(): void {
+    try {
+      const publicDir = path.dirname(PUBLIC_OFFLINE_FILE);
+      if (!fs.existsSync(publicDir)) {
+        fs.mkdirSync(publicDir, { recursive: true });
+      }
+      const questions = this.getAllQuestions();
+      const answers = this.getAllAnswers();
+      const extractedPaperStats = Object.values(this.cache.papers).map((rec) => ({
+        paperId: rec.paperId,
+        extractedAt: rec.extractedAt,
+        questionCount: rec.questions?.length ?? 0,
+      }));
+      fs.writeFileSync(
+        PUBLIC_OFFLINE_FILE,
+        JSON.stringify({
+          generatedAt: new Date().toISOString(),
+          questions,
+          answers,
+          extractedPaperStats,
+        }),
+        'utf8',
+      );
+    } catch (err) {
+      console.error('Failed to write public offline bundle:', err);
+    }
+  }
+
+  private saveToDisk(): void {
+    try {
+      if (!fs.existsSync(DATA_DIR)) {
+        fs.mkdirSync(DATA_DIR, { recursive: true });
+      }
+      fs.writeFileSync(CACHE_FILE, JSON.stringify(this.cache, null, 2), 'utf8');
+      this.writePublicOfflineBundle();
+    } catch (err) {
+      console.error('Failed to persist chemistry cache to disk:', err);
+    }
+  }
+
+  async getCatalog(forceRefresh = false): Promise<PaperCatalogItem[]> {
+    const now = Date.now();
+    if (forceRefresh || this.catalogCache.length === 0 || now - this.catalogFetchedAt > 5 * 60 * 1000) {
+      this.catalogCache = await fetchChemistryCatalog();
+      this.catalogFetchedAt = now;
+    }
+
+    return this.catalogCache.map((item) => {
+      const cached = this.cache.papers[item.id];
+      const isProcessing = this.processingIds.has(item.id);
+      const errMsg = this.paperErrors[item.id];
+
+      if (isProcessing) {
+        return {
+          ...item,
+          status: 'processing',
+          questionCount: cached?.questions.length ?? 0,
+          extractedAt: cached?.extractedAt,
+        };
+      }
+
+      if (cached && cached.etag === item.etag) {
+        return {
+          ...item,
+          status: 'extracted',
+          questionCount: cached.questions.length,
+          extractedAt: cached.extractedAt,
+        };
+      }
+
+      if (errMsg) {
+        return {
+          ...item,
+          status: 'error',
+          questionCount: 0,
+          errorMessage: errMsg,
+        };
+      }
+
+      return {
+        ...item,
+        status: 'pending',
+        questionCount: 0,
+      };
+    });
+  }
+
+  getAllQuestions(): ExtractedQuestion[] {
+    const all: ExtractedQuestion[] = [];
+    for (const record of Object.values(this.cache.papers)) {
+      if (Array.isArray(record.questions)) {
+        all.push(...record.questions);
+      }
+    }
+    return all;
+  }
+
+  getQuestionById(questionId: string): ExtractedQuestion | undefined {
+    for (const record of Object.values(this.cache.papers)) {
+      const found = record.questions?.find((q) => q.id === questionId);
+      if (found) return found;
+    }
+    return undefined;
+  }
+
+  getCachedAnswer(questionId: string): QuestionAnswer | undefined {
+    return this.cache.answers?.[questionId];
+  }
+
+  getAllAnswers(): Record<string, QuestionAnswer> {
+    return { ...(this.cache.answers ?? {}) };
+  }
+
+  saveAnswer(answer: QuestionAnswer): void {
+    if (!this.cache.answers) {
+      this.cache.answers = {};
+    }
+    this.cache.answers[answer.questionId] = answer;
+    this.saveToDisk();
+  }
+
+  getBatchState(): ExtractionBatchState {
+    return { ...this.batchState, currentPaperIds: [...this.batchState.currentPaperIds] };
+  }
+
+  addSseClient(res: Response): void {
+    this.sseClients.add(res);
+    const snapshot: ExtractionStreamEvent = {
+      type: 'snapshot',
+      batch: this.getBatchState(),
+    };
+    res.write(`data: ${JSON.stringify(snapshot)}\n\n`);
+  }
+
+  removeSseClient(res: Response): void {
+    this.sseClients.delete(res);
+  }
+
+  private broadcast(event: ExtractionStreamEvent): void {
+    const payload = `data: ${JSON.stringify(event)}\n\n`;
+    for (const client of this.sseClients) {
+      try {
+        client.write(payload);
+      } catch {
+        this.sseClients.delete(client);
+      }
+    }
+  }
+
+  clearPaperCache(paperId: string): void {
+    delete this.cache.papers[paperId];
+    delete this.paperErrors[paperId];
+    this.saveToDisk();
+  }
+
+  cancelExtraction(): void {
+    if (this.batchState.active) {
+      this.cancelRequested = true;
+    }
+  }
+
+  async startExtraction(options: {
+    paperIds?: string[];
+    year?: number;
+    includeVI?: boolean;
+    force?: boolean;
+  }): Promise<{ queued: number; alreadyCached: number; batch: ExtractionBatchState }> {
+    if (this.batchState.active) {
+      throw new Error('An extraction batch is already running. Wait for it to finish or cancel it first.');
+    }
+
+    const catalog = await this.getCatalog();
+    let targets = catalog;
+
+    if (options.paperIds && options.paperIds.length > 0) {
+      const idSet = new Set(options.paperIds);
+      targets = targets.filter((p) => idSet.has(p.id));
+    } else {
+      if (!options.includeVI) {
+        targets = targets.filter((p) => !p.isVisuallyImpaired);
+      }
+      if (options.year) {
+        targets = targets.filter((p) => p.year === options.year);
+      }
+    }
+
+    const rawPending = options.force
+      ? targets
+      : targets.filter((p) => p.status !== 'extracted');
+
+    // Interleave papers across years (2026, 2025, 2024, 2023, 2022...) so all years populate immediately
+    const byYear = new Map<number, PaperCatalogItem[]>();
+    for (const p of rawPending) {
+      const list = byYear.get(p.year) ?? [];
+      list.push(p);
+      byYear.set(p.year, list);
+    }
+    const yearsDesc = Array.from(byYear.keys()).sort((a, b) => b - a);
+    const toProcess: PaperCatalogItem[] = [];
+    let added = true;
+    while (added) {
+      added = false;
+      for (const y of yearsDesc) {
+        const list = byYear.get(y);
+        if (list && list.length > 0) {
+          toProcess.push(list.shift()!);
+          added = true;
+        }
+      }
+    }
+
+    const alreadyCached = targets.length - toProcess.length;
+
+    if (toProcess.length === 0) {
+      return {
+        queued: 0,
+        alreadyCached,
+        batch: this.getBatchState(),
+      };
+    }
+
+    this.cancelRequested = false;
+    this.batchState = {
+      active: true,
+      total: toProcess.length,
+      completed: 0,
+      failed: 0,
+      currentPaperIds: [],
+      startedAt: new Date().toISOString(),
+    };
+
+    this.broadcast({
+      type: 'batch_start',
+      batch: this.getBatchState(),
+    });
+
+    // Run worker queue asynchronously in background
+    void this.runWorkerQueue(toProcess);
+
+    return {
+      queued: toProcess.length,
+      alreadyCached,
+      batch: this.getBatchState(),
+    };
+  }
+
+  async autoStartAllStandard(): Promise<void> {
+    const apiKey = process.env.GEMINI_API_KEY?.trim();
+    if (!apiKey || apiKey === 'MY_GEMINI_API_KEY') return;
+    if (this.batchState.active) return;
+
+    try {
+      const result = await this.startExtraction({ includeVI: false });
+      if (result.queued > 0) {
+        console.log(
+          `Auto-extracting ${result.queued} remaining Chemistry question papers across all years (${result.alreadyCached} already cached)...`,
+        );
+      }
+    } catch (err) {
+      console.error('Auto-start extraction skipped:', err);
+    }
+  }
+
+  private rateLimitCooldownUntil = 0;
+  private lastGeminiStartAt = 0;
+
+  private async waitForRateLimitGate(): Promise<void> {
+    while (!this.cancelRequested) {
+      const now = Date.now();
+      const cooldownWait = this.rateLimitCooldownUntil - now;
+      if (cooldownWait > 0) {
+        await new Promise((r) => setTimeout(r, Math.min(cooldownWait, 5000)));
+        continue;
+      }
+      const sinceLast = now - this.lastGeminiStartAt;
+      if (sinceLast < 1200) {
+        await new Promise((r) => setTimeout(r, 1200 - sinceLast));
+        continue;
+      }
+      this.lastGeminiStartAt = Date.now();
+      return;
+    }
+  }
+
+  private async runWorkerQueue(initialQueue: PaperCatalogItem[]): Promise<void> {
+    let queue = [...initialQueue];
+    let pass = 0;
+    const maxPasses = 4;
+
+    let consecutiveRateLimits = 0;
+
+    while (queue.length > 0 && pass < maxPasses && !this.cancelRequested) {
+      pass += 1;
+      let cursor = 0;
+      const concurrency = 1;
+      const retryNextPass: PaperCatalogItem[] = [];
+
+      const worker = async () => {
+        while (!this.cancelRequested) {
+          const index = cursor++;
+          if (index >= queue.length) break;
+
+          const paper = queue[index];
+          this.processingIds.add(paper.id);
+          delete this.paperErrors[paper.id];
+          this.batchState.currentPaperIds = Array.from(this.processingIds);
+
+          this.broadcast({
+            type: 'paper_start',
+            batch: this.getBatchState(),
+            paper: { ...paper, status: 'processing' },
+          });
+
+          const tStart = Date.now();
+          try {
+            const pdfBuffer = await downloadChemistryPdf(paper.path);
+            await this.waitForRateLimitGate();
+            if (this.cancelRequested) {
+              this.processingIds.delete(paper.id);
+              this.batchState.currentPaperIds = Array.from(this.processingIds);
+              break;
+            }
+
+            const questions = await extractQuestionsFromPdf(paper, pdfBuffer);
+            const extractedAt = new Date().toISOString();
+            consecutiveRateLimits = 0;
+            console.log(
+              `[Extract] Pass ${pass}: ${paper.year} ${paper.examType} ${paper.filename} -> ${questions.length} Qs in ${Math.round((Date.now() - tStart) / 1000)}s`,
+            );
+
+            this.cache.papers[paper.id] = {
+              paperId: paper.id,
+              path: paper.path,
+              etag: paper.etag,
+              extractedAt,
+              questions,
+            };
+            this.saveToDisk();
+
+            this.processingIds.delete(paper.id);
+            this.batchState.completed += 1;
+            this.batchState.currentPaperIds = Array.from(this.processingIds);
+
+            this.broadcast({
+              type: 'paper_done',
+              batch: this.getBatchState(),
+              paper: {
+                ...paper,
+                status: 'extracted',
+                questionCount: questions.length,
+                extractedAt,
+              },
+              questionsAdded: questions.length,
+            });
+          } catch (err) {
+            this.processingIds.delete(paper.id);
+            this.batchState.currentPaperIds = Array.from(this.processingIds);
+
+            const isRateLimit = err instanceof GeminiRateLimitError;
+            const message = err instanceof Error ? err.message : String(err);
+
+            if (isRateLimit) {
+              consecutiveRateLimits += 1;
+              this.rateLimitCooldownUntil = Math.max(
+                this.rateLimitCooldownUntil,
+                Date.now() + Math.min(Math.max(err.retryAfterMs, 15_000), 45_000),
+              );
+            } else {
+              consecutiveRateLimits = 0;
+            }
+
+            const retryableSweep =
+              (isRateLimit ||
+                message.toLowerCase().includes('temporary service error') ||
+                message.toLowerCase().includes('500') ||
+                message.toLowerCase().includes('503') ||
+                message.toLowerCase().includes('timeout') ||
+                message.toLowerCase().includes('timed out')) &&
+              pass < maxPasses &&
+              consecutiveRateLimits < 5;
+
+            if (retryableSweep && !this.cancelRequested) {
+              console.log(
+                `[Extract] Pass ${pass} cooldown on ${paper.year} ${paper.filename}: ${message}`,
+              );
+              retryNextPass.push(paper);
+              delete this.paperErrors[paper.id];
+              this.broadcast({
+                type: 'paper_error',
+                batch: this.getBatchState(),
+                paper: {
+                  ...paper,
+                  status: 'pending',
+                },
+              });
+            } else if (isRateLimit && consecutiveRateLimits >= 5) {
+              console.log(
+                `[Extract] Pausing background sync cleanly after sustained API quota limit.`,
+              );
+              this.cancelRequested = true;
+              delete this.paperErrors[paper.id];
+              this.broadcast({
+                type: 'paper_error',
+                batch: this.getBatchState(),
+                paper: {
+                  ...paper,
+                  status: 'pending',
+                },
+              });
+              break;
+            } else {
+              console.log(
+                `[Extract] Failed ${paper.year} ${paper.filename}: ${message}`,
+              );
+              this.paperErrors[paper.id] = message;
+              this.batchState.failed += 1;
+              this.broadcast({
+                type: 'paper_error',
+                batch: this.getBatchState(),
+                paper: {
+                  ...paper,
+                  status: 'error',
+                  errorMessage: message,
+                },
+                error: message,
+              });
+            }
+          }
+        }
+      };
+
+      await Promise.all(
+        Array.from({ length: Math.min(concurrency, queue.length) }, () => worker()),
+      );
+
+      queue = retryNextPass;
+      if (queue.length > 0 && !this.cancelRequested) {
+        this.rateLimitCooldownUntil = Math.max(
+          this.rateLimitCooldownUntil,
+          Date.now() + 20_000,
+        );
+      }
+    }
+
+    const wasCancelled = this.cancelRequested;
+    this.processingIds.clear();
+    this.batchState.active = false;
+    this.batchState.currentPaperIds = [];
+    this.cancelRequested = false;
+
+    this.broadcast({
+      type: wasCancelled ? 'batch_cancelled' : 'batch_complete',
+      batch: this.getBatchState(),
+    });
+  }
+}
+
+export const chemistryStore = new ChemistryStore();
