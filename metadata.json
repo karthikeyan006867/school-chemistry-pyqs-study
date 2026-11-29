@@ -1,6 +1,6 @@
 {
-  "name": "ChemBank 12",
-  "description": "Class 12 Chemistry question bank and chapter-topic PDF compiler powered by Nextcloud question papers.",
+  "name": "ChemBank 12 — Chemistry Question Bank",
+  "description": "Offline-ready Class 12 Chemistry chapter & topic question bank, classroom quiz, and answers.",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }

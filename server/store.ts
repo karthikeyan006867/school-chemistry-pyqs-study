@@ -9,7 +9,11 @@ import {
   type QuestionAnswer,
 } from '../src/types/chemistry.ts';
 import { downloadChemistryPdf, fetchChemistryCatalog } from './nextcloud.ts';
-import { extractQuestionsFromPdf, GeminiRateLimitError } from './extractor.ts';
+import {
+  extractQuestionsFromPdf,
+  GeminiRateLimitError,
+  generateQuestionAnswersBatch,
+} from './extractor.ts';
 
 interface CachedPaperRecord {
   paperId: string;
@@ -66,6 +70,46 @@ class ChemistryStore {
     } catch (err) {
       console.error('Failed to read chemistry cache from disk:', err);
       this.cache = { version: 1, papers: {} };
+    }
+
+    // Safety recovery: if cache has 0 questions, recover from public/offline-chemistry-bank.json
+    if (this.getAllQuestions().length === 0 && fs.existsSync(PUBLIC_OFFLINE_FILE)) {
+      try {
+        const rawBundle = fs.readFileSync(PUBLIC_OFFLINE_FILE, 'utf8');
+        const bundle = JSON.parse(rawBundle) as {
+          questions?: ExtractedQuestion[];
+          answers?: Record<string, QuestionAnswer>;
+          extractedPaperStats?: Array<{ paperId: string; extractedAt: string }>;
+        };
+        if (Array.isArray(bundle.questions) && bundle.questions.length > 0) {
+          const statsMap = new Map(
+            (bundle.extractedPaperStats ?? []).map((s) => [s.paperId, s.extractedAt]),
+          );
+          const grouped = new Map<string, ExtractedQuestion[]>();
+          for (const q of bundle.questions) {
+            const list = grouped.get(q.paperId) ?? [];
+            list.push(q);
+            grouped.set(q.paperId, list);
+          }
+          for (const [paperId, questions] of grouped.entries()) {
+            this.cache.papers[paperId] = {
+              paperId,
+              path: '',
+              etag: 'recovered',
+              extractedAt: statsMap.get(paperId) ?? new Date().toISOString(),
+              questions,
+            };
+          }
+          if (bundle.answers && typeof bundle.answers === 'object') {
+            this.cache.answers = { ...(this.cache.answers ?? {}), ...bundle.answers };
+          }
+          console.log(
+            `Recovered ${bundle.questions.length} questions from public/offline-chemistry-bank.json`,
+          );
+        }
+      } catch (err) {
+        console.error('Failed to recover from public offline bundle:', err);
+      }
     }
   }
 
@@ -188,6 +232,141 @@ class ChemistryStore {
     }
     this.cache.answers[answer.questionId] = answer;
     this.saveToDisk();
+  }
+
+  saveAnswersBatch(answers: QuestionAnswer[]): void {
+    if (answers.length === 0) return;
+    if (!this.cache.answers) {
+      this.cache.answers = {};
+    }
+    for (const ans of answers) {
+      this.cache.answers[ans.questionId] = ans;
+    }
+    this.saveToDisk();
+  }
+
+  private prebakeState = {
+    active: false,
+    totalQuestions: 0,
+    cachedAnswers: 0,
+    newlyGenerated: 0,
+    failedBatches: 0,
+    lastError: null as string | null,
+  };
+
+  getPrebakeStatus() {
+    const totalQuestions = this.getAllQuestions().length;
+    const cachedAnswers = Object.keys(this.cache.answers ?? {}).length;
+    return {
+      ...this.prebakeState,
+      totalQuestions,
+      cachedAnswers,
+    };
+  }
+
+  async startAnswerPrebake(): Promise<{ started: boolean; status: ReturnType<ChemistryStore['getPrebakeStatus']> }> {
+    if (this.prebakeState.active) {
+      return { started: false, status: this.getPrebakeStatus() };
+    }
+    const allQuestions = this.getAllQuestions();
+    const existing = this.cache.answers ?? {};
+    const missing = allQuestions.filter((q) => !existing[q.id]);
+
+    this.prebakeState = {
+      active: missing.length > 0,
+      totalQuestions: allQuestions.length,
+      cachedAnswers: Object.keys(existing).length,
+      newlyGenerated: 0,
+      failedBatches: 0,
+      lastError: null,
+    };
+
+    if (missing.length === 0) {
+      return { started: false, status: this.getPrebakeStatus() };
+    }
+
+    void this.runPrebakeWorker(missing);
+    return { started: true, status: this.getPrebakeStatus() };
+  }
+
+  private async runPrebakeWorker(missing: ExtractedQuestion[]): Promise<void> {
+    const batchSize = 15;
+    const batches: ExtractedQuestion[][] = [];
+    for (let i = 0; i < missing.length; i += batchSize) {
+      batches.push(missing.slice(i, i + batchSize));
+    }
+
+    let cursor = 0;
+    const concurrency = 3;
+    let cooldownUntil = 0;
+
+    const worker = async () => {
+      while (true) {
+        const idx = cursor++;
+        if (idx >= batches.length) break;
+
+        const now = Date.now();
+        if (cooldownUntil > now) {
+          await new Promise((r) => setTimeout(r, cooldownUntil - now));
+        }
+
+        const chunk = batches[idx];
+        let succeeded = false;
+        for (let retry = 0; retry < 3 && !succeeded; retry++) {
+          try {
+            const generated = await generateQuestionAnswersBatch(chunk);
+            this.saveAnswersBatch(generated);
+            this.prebakeState.newlyGenerated += generated.length;
+            this.prebakeState.cachedAnswers = Object.keys(this.cache.answers ?? {}).length;
+            succeeded = true;
+            if ((idx + 1) % 5 === 0 || idx === batches.length - 1) {
+              console.log(
+                `[Prebake] Progress: ${this.prebakeState.cachedAnswers}/${this.prebakeState.totalQuestions} answers cached`,
+              );
+            }
+          } catch (err) {
+            const msg = err instanceof Error ? err.message : String(err);
+            this.prebakeState.lastError = msg;
+            if (err instanceof GeminiRateLimitError) {
+              cooldownUntil = Math.max(cooldownUntil, Date.now() + err.retryAfterMs);
+              await new Promise((r) => setTimeout(r, err.retryAfterMs));
+            } else {
+              await new Promise((r) => setTimeout(r, 2500 * (retry + 1)));
+            }
+          }
+        }
+        if (!succeeded) {
+          this.prebakeState.failedBatches += 1;
+        }
+      }
+    };
+
+    try {
+      await Promise.all(
+        Array.from({ length: Math.min(concurrency, batches.length) }, () => worker()),
+      );
+      // Second sweep for any stragglers that a batch skipped
+      const remaining = this.getAllQuestions().filter((q) => !(this.cache.answers ?? {})[q.id]);
+      if (remaining.length > 0 && remaining.length < missing.length) {
+        console.log(`[Prebake] Sweep for ${remaining.length} remaining questions...`);
+        for (let i = 0; i < remaining.length; i += 10) {
+          try {
+            const sub = remaining.slice(i, i + 10);
+            const generated = await generateQuestionAnswersBatch(sub);
+            this.saveAnswersBatch(generated);
+            this.prebakeState.cachedAnswers = Object.keys(this.cache.answers ?? {}).length;
+          } catch (err) {
+            this.prebakeState.lastError = err instanceof Error ? err.message : String(err);
+          }
+        }
+      }
+    } finally {
+      this.prebakeState.active = false;
+      this.prebakeState.cachedAnswers = Object.keys(this.cache.answers ?? {}).length;
+      console.log(
+        `[Prebake] Complete: ${this.prebakeState.cachedAnswers}/${this.prebakeState.totalQuestions} answers saved.`,
+      );
+    }
   }
 
   getBatchState(): ExtractionBatchState {

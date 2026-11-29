@@ -440,10 +440,10 @@ export async function generateQuestionAnswer(
       const response = await withTimeout(
         ai.models.generateContent({
           model,
-          contents: `Provide an accurate, concise CBSE Class 12 Chemistry board-exam marking-scheme answer for the following question:\n\n${questionContext}`,
+          contents: `Give ONLY the exact, direct actual answer for this specific CBSE Class 12 Chemistry question (no filler, no commentary):\n\n${questionContext}`,
           config: {
             systemInstruction:
-              'You are a CBSE Class 12 Chemistry examiner. Provide crisp, accurate marking-scheme answers with exact formulas, balanced chemical equations, units, and step-by-step points matching the marks.',
+              'You are a CBSE Class 12 Chemistry board examiner. Output ONLY the exact actual answer unique to this specific question. Keep MCQ/Assertion-Reason answers to the exact option plus 1 direct scientific reason. For numericals include substitution and final answer with units. For multi-part or OR questions answer every part directly. Never write generic templates or meta remarks.',
             thinkingConfig: { thinkingLevel },
             responseMimeType: 'application/json',
             responseSchema: {
@@ -451,20 +451,20 @@ export async function generateQuestionAnswer(
               properties: {
                 correctOption: {
                   type: Type.STRING,
-                  description: 'For MCQs or Assertion-Reason, e.g. "(B) ...". Empty for subjective.',
+                  description: 'For MCQs or Assertion-Reason, e.g. "(B) ...". Empty string for subjective.',
                 },
                 shortAnswer: {
                   type: Type.STRING,
-                  description: 'Concise final answer or definition in 1-3 crisp sentences.',
+                  description: 'Direct, unique actual answer for this question (exact value/statement/all sub-part answers).',
                 },
                 keyFormulaOrEquation: {
                   type: Type.STRING,
-                  description: 'Key chemical equation, reaction, or mathematical formula if applicable.',
+                  description: 'Exact balanced equation or mathematical formula used, if applicable.',
                 },
                 explanationSteps: {
                   type: Type.ARRAY,
                   items: { type: Type.STRING },
-                  description: 'Clear marking-scheme bullet steps (including sub-part answers (a)/(b)/(c) if present).',
+                  description: 'Direct key steps or sub-part solutions (leave empty array if shortAnswer already gives the complete 1-mark answer).',
                 },
               },
               required: ['shortAnswer', 'explanationSteps'],
@@ -497,7 +497,7 @@ export async function generateQuestionAnswer(
   return {
     questionId: question.id,
     correctOption: parsed.correctOption?.trim() || undefined,
-    shortAnswer: (parsed.shortAnswer || 'Answer generated.').trim(),
+    shortAnswer: (parsed.shortAnswer || 'Answer unavailable.').trim(),
     keyFormulaOrEquation: parsed.keyFormulaOrEquation?.trim() || undefined,
     explanationSteps: Array.isArray(parsed.explanationSteps)
       ? parsed.explanationSteps.map((s) => String(s).trim()).filter(Boolean)
@@ -505,4 +505,124 @@ export async function generateQuestionAnswer(
     generatedAt: new Date().toISOString(),
   };
 }
+
+export async function generateQuestionAnswersBatch(
+  questions: ExtractedQuestion[],
+): Promise<QuestionAnswer[]> {
+  if (questions.length === 0) return [];
+  const ai = getAiClient();
+
+  const itemsPayload = questions.map((q) => ({
+    questionId: q.id,
+    chapter: q.chapter,
+    topic: q.topic,
+    marks: q.marks,
+    type: q.questionType,
+    question: q.fullText,
+    options: q.options ?? [],
+    subParts: (q.subParts ?? []).map((sp) => `${sp.label} ${sp.text}`),
+    orAlternative: q.hasOrChoice && q.orAlternativeText ? q.orAlternativeText : '',
+  }));
+
+  const modelsToTry: Array<{ model: string; thinkingLevel: ThinkingLevel }> = [
+    { model: 'gemini-3.1-flash-lite', thinkingLevel: ThinkingLevel.MINIMAL },
+    { model: 'gemini-4-hydrogen', thinkingLevel: ThinkingLevel.LOW },
+  ];
+
+  let lastErr: Error | null = null;
+  for (let attempt = 0; attempt < modelsToTry.length; attempt++) {
+    const { model, thinkingLevel } = modelsToTry[attempt];
+    try {
+      const response = await withTimeout(
+        ai.models.generateContent({
+          model,
+          contents: `Generate the exact, unique, actual CBSE Class 12 Chemistry board-exam answer for EVERY question in the JSON array below. Return one answer object per input questionId, matching exact chemistry facts, calculations with units, balanced equations, and all sub-parts / OR alternatives. Do NOT include any filler, study tips, or generic text — ONLY the actual answer.\n\nQuestions JSON:\n${JSON.stringify(itemsPayload)}`,
+          config: {
+            systemInstruction:
+              'You are a CBSE Class 12 Chemistry official marking-scheme author. For each questionId, return ONLY the unique, exact actual answer: for MCQ/Assertion-Reason give the exact correctOption and 1-sentence actual chemical reason in shortAnswer; for 2-5M questions give exact values/formulas/balanced reactions/sub-part answers cleanly. Never omit any questionId.',
+            thinkingConfig: { thinkingLevel },
+            responseMimeType: 'application/json',
+            responseSchema: {
+              type: Type.OBJECT,
+              properties: {
+                answers: {
+                  type: Type.ARRAY,
+                  items: {
+                    type: Type.OBJECT,
+                    properties: {
+                      questionId: { type: Type.STRING },
+                      correctOption: { type: Type.STRING },
+                      shortAnswer: { type: Type.STRING },
+                      keyFormulaOrEquation: { type: Type.STRING },
+                      explanationSteps: {
+                        type: Type.ARRAY,
+                        items: { type: Type.STRING },
+                      },
+                    },
+                    required: ['questionId', 'shortAnswer', 'explanationSteps'],
+                  },
+                },
+              },
+              required: ['answers'],
+            },
+          },
+        }),
+        90_000,
+        `Batch answer generation (${questions.length} Qs)`,
+      );
+
+      const rawJson = (response.text ?? '{}').trim();
+      const parsed = JSON.parse(rawJson) as {
+        answers?: Array<{
+          questionId?: string;
+          correctOption?: string;
+          shortAnswer?: string;
+          keyFormulaOrEquation?: string;
+          explanationSteps?: string[];
+        }>;
+      };
+
+      const rawList = Array.isArray(parsed.answers) ? parsed.answers : [];
+      const validIds = new Set(questions.map((q) => q.id));
+      const nowIso = new Date().toISOString();
+      const results: QuestionAnswer[] = [];
+
+      for (const item of rawList) {
+        const qId = String(item.questionId || '').trim();
+        if (!validIds.has(qId)) continue;
+        const shortAnswer = String(item.shortAnswer || '').trim();
+        if (!shortAnswer) continue;
+        results.push({
+          questionId: qId,
+          correctOption: item.correctOption?.trim() || undefined,
+          shortAnswer,
+          keyFormulaOrEquation: item.keyFormulaOrEquation?.trim() || undefined,
+          explanationSteps: Array.isArray(item.explanationSteps)
+            ? item.explanationSteps.map((s) => String(s).trim()).filter(Boolean)
+            : [],
+          generatedAt: nowIso,
+        });
+      }
+
+      if (results.length === 0) {
+        throw new Error('Batch answer model returned zero valid mapped answers');
+      }
+
+      return results;
+    } catch (err) {
+      const info = formatGeminiError(err, attempt + 1);
+      if (info.isRateLimit) {
+        throw new GeminiRateLimitError(info.message, info.retryAfterMs);
+      }
+      lastErr = new Error(info.message);
+      if (!info.retryable || attempt === modelsToTry.length - 1) {
+        throw lastErr;
+      }
+      await sleep(info.retryAfterMs);
+    }
+  }
+
+  throw lastErr || new Error('Failed to batch generate answers');
+}
+
 

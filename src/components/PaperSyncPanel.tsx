@@ -128,10 +128,10 @@ export function PaperSyncPanel({
                   className="px-4 py-2 text-xs font-medium text-sky-800 bg-sky-50 border border-sky-200 rounded-lg hover:bg-sky-100 disabled:opacity-50 whitespace-nowrap shrink-0 cursor-pointer"
                 >
                   {preCachingAnswers
-                    ? 'Caching Answers...'
+                    ? 'Pre-caching Answers...'
                     : cachedAnswerCount >= totalExtractedQuestions
                       ? 'All Answers Cached Offline'
-                      : 'Cache Answers Offline (25)'}
+                      : `Pre-cache Missing Answers (${totalExtractedQuestions - cachedAnswerCount})`}
                 </button>
                 <button
                   type="button"

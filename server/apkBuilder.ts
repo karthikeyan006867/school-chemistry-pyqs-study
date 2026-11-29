@@ -136,10 +136,15 @@ export async function buildOfflineApk(): Promise<ApkBuildStatus> {
       throw new Error('Gradle finished without producing app-debug.apk');
     }
 
+    const publicDownloadsDir = path.resolve(process.cwd(), 'public', 'downloads');
     if (!fs.existsSync(DOWNLOADS_DIR)) {
       fs.mkdirSync(DOWNLOADS_DIR, { recursive: true });
     }
+    if (!fs.existsSync(publicDownloadsDir)) {
+      fs.mkdirSync(publicDownloadsDir, { recursive: true });
+    }
     fs.copyFileSync(GRADLE_APK_PATH, APK_OUTPUT_PATH);
+    fs.copyFileSync(GRADLE_APK_PATH, path.join(publicDownloadsDir, APK_FILENAME));
     return getApkStatus();
   } catch (err) {
     lastBuildError = err instanceof Error ? err.message : String(err);

@@ -1,63 +1,101 @@
-import { BookOpen, Calendar, Clock, Download, FileText, Menu, Sparkles, Trophy, X } from 'lucide-react';
+import {
+  BookOpen,
+  Download,
+  FileDown,
+  FlaskConical,
+  Menu,
+  RefreshCw,
+  Smartphone,
+  Trophy,
+  X,
+} from 'lucide-react';
+import { AnimatePresence, motion } from 'motion/react';
 import { useState } from 'react';
-import { motion, AnimatePresence } from 'motion/react';
+import type { ApkBuildStatus, ExtractionBatchState } from '../types/chemistry';
+import { PWAInstallButton } from './PWAInstallButton';
 
 export type ActiveWorkspaceTab = 'bank' | 'quiz' | 'sync';
 
 interface TopBarProps {
   activeTab: ActiveWorkspaceTab;
   onSelectTab: (tab: ActiveWorkspaceTab) => void;
-  showTimer: boolean;
-  onToggleTimer: () => void;
-  onDownloadPdf: () => void;
-  canDownloadPdf: boolean;
-  questionCount: number;
+  totalQuestions: number;
+  completedCount: number;
+  cachedAnswersCount: number;
+  batch: ExtractionBatchState;
+  apkStatus: ApkBuildStatus | null;
+  onDownloadCompiledPdf: () => void;
 }
 
 export function TopBar({
   activeTab,
   onSelectTab,
-  showTimer,
-  onToggleTimer,
-  onDownloadPdf,
-  canDownloadPdf,
-  questionCount,
+  totalQuestions,
+  completedCount,
+  cachedAnswersCount,
+  batch,
+  apkStatus,
+  onDownloadCompiledPdf,
 }: TopBarProps) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
-  const tabs = [
-    { id: 'bank' as const, label: 'Question Bank', icon: BookOpen, color: 'from-sky-500 to-indigo-600' },
-    { id: 'quiz' as const, label: 'Classroom Quiz', icon: Trophy, color: 'from-amber-500 to-rose-600' },
-    { id: 'sync' as const, label: 'Paper Sync (2022–2026)', icon: Calendar, color: 'from-emerald-500 to-teal-600' },
+  const tabs: Array<{
+    id: ActiveWorkspaceTab;
+    label: string;
+    shortLabel: string;
+    icon: typeof BookOpen;
+    gradient: string;
+  }> = [
+    {
+      id: 'bank',
+      label: 'Question Bank',
+      shortLabel: 'Bank',
+      icon: BookOpen,
+      gradient: 'from-sky-500 via-blue-600 to-indigo-600',
+    },
+    {
+      id: 'quiz',
+      label: 'Classroom Quiz',
+      shortLabel: 'Quiz',
+      icon: Trophy,
+      gradient: 'from-violet-500 via-purple-600 to-fuchsia-600',
+    },
+    {
+      id: 'sync',
+      label: 'Papers & APK',
+      shortLabel: 'Sync & APK',
+      icon: RefreshCw,
+      gradient: 'from-emerald-500 via-teal-600 to-cyan-600',
+    },
   ];
 
+  const handleTabClick = (id: ActiveWorkspaceTab) => {
+    onSelectTab(id);
+    setMobileMenuOpen(false);
+  };
+
   return (
-    <header className="no-print sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-xs">
-      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
-        {/* Brand */}
+    <header className="no-print sticky top-0 z-40 bg-slate-900/95 backdrop-blur-md border-b border-slate-800 text-white shadow-lg">
+      <div className="max-w-[1440px] mx-auto px-3 sm:px-6 h-14 sm:h-16 flex items-center justify-between gap-2 sm:gap-6">
+        {/* Zone 1: Brand wordmark */}
         <button
           type="button"
-          onClick={() => {
-            onSelectTab('bank');
-            setMobileMenuOpen(false);
-          }}
-          className="group flex items-center gap-2.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-600 rounded-lg cursor-pointer"
+          onClick={() => handleTabClick('bank')}
+          className="flex items-center gap-2.5 text-left whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 rounded-xl pr-1"
         >
-          <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-sky-600 via-indigo-600 to-violet-600 flex items-center justify-center text-white shadow-md shadow-sky-500/25 group-hover:scale-105 transition-transform">
-            <Sparkles className="w-5 h-5" aria-hidden="true" />
-          </div>
-          <div className="text-left">
-            <span className="font-display text-base sm:text-lg font-bold tracking-tight bg-gradient-to-r from-slate-900 via-sky-900 to-indigo-900 bg-clip-text text-transparent">
-              ChemBank 12
-            </span>
-            <span className="block text-[10px] font-medium text-sky-700 uppercase tracking-widest">
-              Chemistry Master
-            </span>
-          </div>
+          <span className="w-9 h-9 rounded-xl bg-gradient-to-tr from-cyan-400 via-sky-500 to-fuchsia-500 flex items-center justify-center text-white shadow-md shadow-sky-500/25 shrink-0">
+            <FlaskConical className="w-5 h-5" aria-hidden="true" />
+          </span>
+          <span className="font-display font-extrabold text-base sm:text-lg tracking-tight bg-gradient-to-r from-white via-sky-100 to-indigo-200 bg-clip-text text-transparent whitespace-nowrap">
+            ChemBank 12
+          </span>
         </button>
 
-        {/* Desktop Nav Tabs */}
-        <nav className="hidden md:flex items-center gap-2 bg-slate-100/80 p-1 rounded-xl border border-slate-200/60">
+        {/* Zone 2: Desktop Single-Line Navigation */}
+        <nav
+          aria-label="Primary Workspace Navigation"
+          className="hidden md:flex items-center gap-1.5 bg-slate-800/85 p-1 rounded-2xl border border-slate-700/70"
+        >
           {tabs.map((tab) => {
             const Icon = tab.icon;
             const isActive = activeTab === tab.id;
@@ -65,134 +103,150 @@ export function TopBar({
               <button
                 key={tab.id}
                 type="button"
-                onClick={() => onSelectTab(tab.id)}
-                className={`relative flex items-center gap-2 px-4 py-2 text-xs font-semibold rounded-lg transition-all duration-200 cursor-pointer ${
-                  isActive
-                    ? 'text-white shadow-sm'
-                    : 'text-slate-600 hover:text-slate-900 hover:bg-white/60'
+                onClick={() => handleTabClick(tab.id)}
+                className={`relative flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                  isActive ? 'text-white' : 'text-slate-300 hover:text-white'
                 }`}
               >
                 {isActive && (
-                  <motion.div
-                    layoutId="activeTabPill"
-                    className={`absolute inset-0 rounded-lg bg-gradient-to-r ${tab.color} shadow-sm`}
-                    transition={{ type: 'spring', stiffness: 400, damping: 30 }}
+                  <motion.span
+                    layoutId="topbar-active-pill"
+                    transition={{ type: 'spring', stiffness: 420, damping: 32 }}
+                    className={`absolute inset-0 rounded-xl bg-gradient-to-r ${tab.gradient} shadow-md`}
                   />
                 )}
-                <Icon className={`w-3.5 h-3.5 relative z-10 ${isActive ? 'text-white' : 'text-slate-500'}`} aria-hidden="true" />
+                <Icon className="relative z-10 w-3.5 h-3.5" aria-hidden="true" />
                 <span className="relative z-10">{tab.label}</span>
+                {tab.id === 'sync' && batch.active && (
+                  <span className="relative z-10 font-mono text-[10px] px-1.5 py-0.5 rounded bg-black/25 tabular-nums">
+                    {batch.completed}/{batch.total}
+                  </span>
+                )}
               </button>
             );
           })}
-
-          <button
-            type="button"
-            onClick={onToggleTimer}
-            className={`relative flex items-center gap-2 px-4 py-2 text-xs font-semibold rounded-lg transition-all duration-200 cursor-pointer ${
-              showTimer
-                ? 'bg-gradient-to-r from-violet-600 to-purple-600 text-white shadow-sm'
-                : 'text-slate-600 hover:text-slate-900 hover:bg-white/60'
-            }`}
-          >
-            <Clock className="w-3.5 h-3.5" aria-hidden="true" />
-            <span>Practice Timer</span>
-          </button>
         </nav>
 
-        {/* Right Actions */}
-        <div className="flex items-center gap-2.5">
+        {/* Zone 3: Compact Mobile Switcher + Primary Action */}
+        <div className="flex items-center gap-2 shrink-0">
+          {/* Quick single-line mobile tab buttons right in bar for thumb switching? Compact Drawer keeps height < 15% and avoids crowding */}
+          <div className="hidden sm:flex items-center gap-2">
+            <PWAInstallButton />
+            {apkStatus?.ready && (
+              <a
+                href={apkStatus.url}
+                download="ChemBank12-offline.apk"
+                className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-bold text-white bg-gradient-to-r from-emerald-500 to-teal-600 rounded-xl hover:from-emerald-600 hover:to-teal-700 shadow-sm whitespace-nowrap shrink-0 transition-transform active:scale-95"
+              >
+                <Smartphone className="w-3.5 h-3.5" aria-hidden="true" />
+                <span>APK</span>
+              </a>
+            )}
+          </div>
+
           <button
             type="button"
-            onClick={onDownloadPdf}
-            disabled={!canDownloadPdf}
-            title={
-              canDownloadPdf
-                ? `Export ${questionCount} questions by Chapter and Topic as PDF`
-                : 'Extract at least one paper to compile PDF'
-            }
-            className="hidden sm:inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold text-white bg-gradient-to-r from-sky-600 to-indigo-600 rounded-xl hover:from-sky-700 hover:to-indigo-700 disabled:opacity-50 disabled:cursor-not-allowed shadow-sm transition-all shadow-sky-500/20 cursor-pointer"
+            onClick={onDownloadCompiledPdf}
+            disabled={totalQuestions === 0}
+            className="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-bold text-white bg-gradient-to-r from-sky-500 to-indigo-600 rounded-xl hover:from-sky-600 hover:to-indigo-700 disabled:opacity-40 shadow-sm whitespace-nowrap shrink-0 cursor-pointer transition-transform active:scale-95"
           >
-            <Download className="w-3.5 h-3.5" aria-hidden="true" />
-            <span>Download PDF</span>
+            <FileDown className="w-3.5 h-3.5" aria-hidden="true" />
+            <span>Export PDF</span>
           </button>
 
-          {/* Mobile Hamburger Toggle Button */}
+          {/* Mobile quick tab pill indicator + menu toggle */}
           <button
             type="button"
-            onClick={() => setMobileMenuOpen((o) => !o)}
-            aria-label="Toggle mobile menu"
-            className="md:hidden p-2 text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-xl transition-colors cursor-pointer"
+            onClick={() => setMobileMenuOpen((prev) => !prev)}
+            aria-expanded={mobileMenuOpen}
+            aria-label="Open workspace navigation menu"
+            className="md:hidden inline-flex items-center gap-2 px-3 min-h-[40px] text-xs font-bold bg-slate-800 hover:bg-slate-700 text-slate-100 border border-slate-700 rounded-xl whitespace-nowrap shrink-0 cursor-pointer transition-colors"
           >
-            {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+            <span className="truncate max-w-[90px]">
+              {tabs.find((t) => t.id === activeTab)?.shortLabel}
+            </span>
+            {mobileMenuOpen ? (
+              <X className="w-4 h-4 text-sky-400" aria-hidden="true" />
+            ) : (
+              <Menu className="w-4 h-4 text-sky-400" aria-hidden="true" />
+            )}
           </button>
         </div>
       </div>
 
-      {/* Mobile Drawer Dropdown */}
+      {/* Animated Mobile Navigation Drawer */}
       <AnimatePresence>
         {mobileMenuOpen && (
           <motion.div
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: 'auto' }}
-            exit={{ opacity: 0, height: 0 }}
-            className="md:hidden border-t border-slate-200 bg-white px-4 py-4 space-y-2 shadow-lg"
+            initial={{ opacity: 0, y: -8 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -8 }}
+            transition={{ duration: 0.16, ease: 'easeOut' }}
+            className="md:hidden border-t border-slate-800 bg-slate-900 px-3 py-3.5 space-y-2.5 shadow-2xl"
           >
-            {tabs.map((tab) => {
-              const Icon = tab.icon;
-              const isActive = activeTab === tab.id;
-              return (
-                <button
-                  key={tab.id}
-                  type="button"
-                  onClick={() => {
-                    onSelectTab(tab.id);
-                    setMobileMenuOpen(false);
-                  }}
-                  className={`w-full flex items-center justify-between px-4 py-3 rounded-xl text-sm font-semibold transition-all ${
-                    isActive
-                      ? 'bg-gradient-to-r from-sky-600 to-indigo-600 text-white shadow-sm'
-                      : 'bg-slate-50 text-slate-800 hover:bg-slate-100'
-                  }`}
-                >
-                  <div className="flex items-center gap-3">
-                    <Icon className="w-4 h-4" />
-                    <span>{tab.label}</span>
-                  </div>
-                  {isActive && <span className="text-xs bg-white/20 px-2 py-0.5 rounded-full">Active</span>}
-                </button>
-              );
-            })}
+            <div className="flex items-center justify-between text-xs text-slate-400 px-1 pb-1.5 border-b border-slate-800/80">
+              <span>
+                {completedCount}/{totalQuestions} done · {cachedAnswersCount} answers ready
+              </span>
+            </div>
 
-            <button
-              type="button"
-              onClick={() => {
-                onToggleTimer();
-                setMobileMenuOpen(false);
-              }}
-              className={`w-full flex items-center justify-between px-4 py-3 rounded-xl text-sm font-semibold transition-all ${
-                showTimer
-                  ? 'bg-gradient-to-r from-violet-600 to-purple-600 text-white'
-                  : 'bg-slate-50 text-slate-800 hover:bg-slate-100'
-              }`}
-            >
-              <div className="flex items-center gap-3">
-                <Clock className="w-4 h-4" />
-                <span>Practice Timer</span>
-              </div>
-            </button>
+            <div className="grid grid-cols-1 gap-2">
+              {tabs.map((tab) => {
+                const Icon = tab.icon;
+                const isActive = activeTab === tab.id;
+                return (
+                  <button
+                    key={tab.id}
+                    type="button"
+                    onClick={() => handleTabClick(tab.id)}
+                    className={`w-full min-h-[44px] flex items-center justify-between px-4 py-2.5 rounded-xl text-sm font-bold transition-all cursor-pointer ${
+                      isActive
+                        ? `bg-gradient-to-r ${tab.gradient} text-white shadow-md`
+                        : 'bg-slate-800/80 text-slate-200 hover:bg-slate-800'
+                    }`}
+                  >
+                    <span className="flex items-center gap-3">
+                      <Icon className="w-4 h-4" aria-hidden="true" />
+                      <span>{tab.label}</span>
+                    </span>
+                    {tab.id === 'bank' && (
+                      <span className="font-mono text-xs bg-black/25 px-2 py-0.5 rounded-md tabular-nums">
+                        {totalQuestions} Qs
+                      </span>
+                    )}
+                  </button>
+                );
+              })}
+            </div>
 
-            <button
-              type="button"
-              onClick={() => {
-                onDownloadPdf();
-                setMobileMenuOpen(false);
-              }}
-              disabled={!canDownloadPdf}
-              className="w-full flex items-center justify-center gap-2 px-4 py-3 text-sm font-semibold text-white bg-gradient-to-r from-sky-600 to-indigo-600 rounded-xl hover:from-sky-700 hover:to-indigo-700 disabled:opacity-50 shadow-sm"
-            >
-              <Download className="w-4 h-4" />
-              <span>Download PDF ({questionCount} Qs)</span>
-            </button>
+            <div className="grid grid-cols-2 gap-2 pt-1">
+              <button
+                type="button"
+                onClick={() => {
+                  onDownloadCompiledPdf();
+                  setMobileMenuOpen(false);
+                }}
+                disabled={totalQuestions === 0}
+                className="min-h-[44px] flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold text-white bg-gradient-to-r from-sky-500 to-indigo-600 disabled:opacity-40 cursor-pointer"
+              >
+                <FileDown className="w-4 h-4" aria-hidden="true" />
+                <span>Compile PDF</span>
+              </button>
+
+              <a
+                href={apkStatus?.url || '/downloads/ChemBank12-offline.apk'}
+                download="ChemBank12-offline.apk"
+                onClick={() => setMobileMenuOpen(false)}
+                className="min-h-[44px] flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold text-white bg-gradient-to-r from-emerald-500 to-teal-600"
+              >
+                <Download className="w-4 h-4" aria-hidden="true" />
+                <span>Download APK</span>
+              </a>
+            </div>
+
+            <div className="pt-1 flex justify-center">
+              <PWAInstallButton />
+            </div>
           </motion.div>
         )}
       </AnimatePresence>

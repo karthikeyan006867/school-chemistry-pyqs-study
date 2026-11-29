@@ -87,10 +87,10 @@ define(['./workbox-afac4cd2'], (function (workbox) { 'use strict';
     "revision": "20f0aa92fd714ff13489deb0ca8f1e46"
   }, {
     "url": "offline-chemistry-bank.json",
-    "revision": "c805577ea10b886d76b6280a14fb2b5f"
+    "revision": "7a470c3da6e42d2e77616b0bd3350131"
   }, {
     "url": "index.html",
-    "revision": "7d11f9201823e7cb345d0294445d3578"
+    "revision": "c294c47cd6b807de44b875d5f40be70b"
   }, {
     "url": "icon.svg",
     "revision": "92fac175d529d3422b0e89f85d803ad1"
@@ -122,16 +122,16 @@ define(['./workbox-afac4cd2'], (function (workbox) { 'use strict';
     "url": "assets/purify.es-BQJV6A36.js",
     "revision": null
   }, {
-    "url": "assets/index.es-CFISqgI1.js",
+    "url": "assets/index.es-DfjY03dY.js",
     "revision": null
   }, {
-    "url": "assets/index-DOP6iIyT.css",
+    "url": "assets/index-Dwqyzagh.js",
     "revision": null
   }, {
-    "url": "assets/index-Cg8skAtW.js",
+    "url": "assets/index-2vovtd_Z.css",
     "revision": null
   }, {
-    "url": "assets/html2canvas-BhW2oWtS.js",
+    "url": "assets/html2canvas-RcALBx5h.js",
     "revision": null
   }, {
     "url": "apple-touch-icon.png",

@@ -4,5 +4,5 @@
     <string name="title_activity_main">ChemBank 12</string>
     <string name="package_name">com.chembank12.chemistry</string>
     <string name="custom_url_scheme">com.chembank12.chemistry</string>
-    <string name="widget_description">Quick offline Class 12 Chemistry formula cards and one-tap launcher.</string>
+    <string name="widget_description">Quick offline Class 12 Chemistry formulas and reactions reference widget.</string>
 </resources>

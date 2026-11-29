@@ -1,815 +1,451 @@
-import { Award, CheckCircle2, Clock, Eye, EyeOff, Flag, Image as ImageIcon, Loader2, Play, RotateCcw } from 'lucide-react';
+import {
+  Award,
+  CheckCircle2,
+  ChevronRight,
+  Clock,
+  Play,
+  RotateCcw,
+  XCircle,
+} from 'lucide-react';
+import { motion } from 'motion/react';
 import { useEffect, useMemo, useState } from 'react';
 import {
-  getVisualSheetForChapter,
-  isDefinitionQuestion,
-  SUBJECT_BRANCHES,
-  type ChemistrySubjectBranch,
+  CANONICAL_CHAPTERS,
   type ExtractedQuestion,
   type QuestionAnswer,
   type QuizAttemptRecord,
 } from '../types/chemistry';
-import { renderAnswerSheetImage } from '../utils/answerImageRenderer';
-import type { ChapterBucket } from '../utils/grouping';
 
 interface ClassroomQuizViewProps {
-  chapters: ChapterBucket[];
+  questions: ExtractedQuestion[];
   answers: Record<string, QuestionAnswer>;
-  typedAnswers: Record<string, string>;
   quizAttempts: QuizAttemptRecord[];
-  onChangeTypedAnswer: (questionId: string, text: string) => void;
-  onRequestAnswer: (question: ExtractedQuestion) => Promise<QuestionAnswer>;
-  onSaveQuizAttempt: (attempt: QuizAttemptRecord) => void;
+  onSaveAttempt: (attempt: QuizAttemptRecord) => void;
 }
 
-type PaceMode = 'auto_marks' | 'fixed_60' | 'fixed_180' | 'untimed';
-
-function getQuestionPaceSeconds(q: ExtractedQuestion, mode: PaceMode): number | null {
-  if (mode === 'untimed') return null;
-  if (mode === 'fixed_60') return 60;
-  if (mode === 'fixed_180') return 180;
-  if (q.marks <= 1) return 90;
-  if (q.marks === 2) return 180;
-  if (q.marks === 3) return 300;
-  return 480;
-}
-
-function formatDuration(sec: number): string {
-  const safe = Math.max(0, Math.floor(sec));
-  const m = Math.floor(safe / 60);
-  const s = safe % 60;
-  return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+function optionLetter(val: string | undefined): string {
+  if (!val) return '';
+  const m = val.trim().match(/^\(?([A-Da-d])\)?(?:[\s.):-]|$)/);
+  return m ? m[1].toUpperCase() : '';
 }
 
 export function ClassroomQuizView({
-  chapters,
+  questions,
   answers,
-  typedAnswers,
   quizAttempts,
-  onChangeTypedAnswer,
-  onRequestAnswer,
-  onSaveQuizAttempt,
+  onSaveAttempt,
 }: ClassroomQuizViewProps) {
-  const [selectedBranch, setSelectedBranch] = useState<ChemistrySubjectBranch | 'All'>('All');
-  const [selectedChapterName, setSelectedChapterName] = useState<string>('');
-  const [selectedTopicName, setSelectedTopicName] = useState<string>('ALL_TOPICS');
-  const [paceMode, setPaceMode] = useState<PaceMode>('auto_marks');
+  const [selectedChapter, setSelectedChapter] = useState<string>('All');
+  const [selectedTopic, setSelectedTopic] = useState<string>('All');
+  const [modeFilter, setModeFilter] = useState<'objective' | 'all'>('objective');
+  const [questionLimit, setQuestionLimit] = useState<number>(10);
 
-  // Active quiz session state
-  const [quizQuestions, setQuizQuestions] = useState<ExtractedQuestion[]>([]);
-  const [quizTitle, setQuizTitle] = useState<string>('');
-  const [currentIdx, setCurrentIdx] = useState<number>(0);
-  const [selectedMcqOptions, setSelectedMcqOptions] = useState<Record<string, string>>({});
-  const [awardedMarks, setAwardedMarks] = useState<Record<string, number>>({});
-  const [perQuestionSeconds, setPerQuestionSeconds] = useState<Record<string, number>>({});
-  const [flaggedIds, setFlaggedIds] = useState<Record<string, boolean>>({});
-  const [revealedIds, setRevealedIds] = useState<Record<string, boolean>>({});
-  const [showChapterVisual, setShowChapterVisual] = useState<boolean>(false);
-  const [loadingAnsId, setLoadingAnsId] = useState<string | null>(null);
-  const [answerError, setAnswerError] = useState<string | null>(null);
-  const [isFinished, setIsFinished] = useState<boolean>(false);
+  const [quizActive, setQuizActive] = useState(false);
+  const [quizCompleted, setQuizCompleted] = useState(false);
+  const [quizPool, setQuizPool] = useState<ExtractedQuestion[]>([]);
+  const [currentIdx, setCurrentIdx] = useState(0);
+  const [userSelections, setUserSelections] = useState<Record<string, string>>({});
+  const [selfMarked, setSelfMarked] = useState<Record<string, boolean>>({});
+  const [elapsedSec, setElapsedSec] = useState(0);
 
-  const branchChapters = useMemo(() => {
-    if (selectedBranch === 'All') return chapters;
-    return chapters.filter((c) => c.branch === selectedBranch);
-  }, [chapters, selectedBranch]);
+  const availableChapters = useMemo(() => {
+    const present = new Set(questions.map((q) => q.chapter));
+    return CANONICAL_CHAPTERS.filter((ch) => present.has(ch));
+  }, [questions]);
 
-  const activeChapterObj = useMemo(() => {
-    return (
-      branchChapters.find((c) => c.chapter === selectedChapterName) || branchChapters[0] || null
-    );
-  }, [branchChapters, selectedChapterName]);
+  const availableTopics = useMemo(() => {
+    const subset =
+      selectedChapter === 'All'
+        ? questions
+        : questions.filter((q) => q.chapter === selectedChapter);
+    return Array.from(new Set(subset.map((q) => q.topic))).sort();
+  }, [questions, selectedChapter]);
 
-  const availableTopics = useMemo(
-    () => activeChapterObj?.topics || [],
-    [activeChapterObj],
-  );
+  const matchingCount = useMemo(() => {
+    return questions.filter((q) => {
+      if (selectedChapter !== 'All' && q.chapter !== selectedChapter) return false;
+      if (selectedTopic !== 'All' && q.topic !== selectedTopic) return false;
+      if (
+        modeFilter === 'objective' &&
+        q.questionType !== 'MCQ' &&
+        q.questionType !== 'Assertion-Reason'
+      ) {
+        return false;
+      }
+      return true;
+    }).length;
+  }, [questions, selectedChapter, selectedTopic, modeFilter]);
 
-  const setupQuestions = useMemo(() => {
-    if (!activeChapterObj) return [];
-    if (selectedTopicName === 'ALL_TOPICS') {
-      return activeChapterObj.topics.flatMap((t) => t.questions);
-    }
-    const topicBucket = activeChapterObj.topics.find((t) => t.topic === selectedTopicName);
-    return topicBucket ? topicBucket.questions : [];
-  }, [activeChapterObj, selectedTopicName]);
-
-  const activeQuestion = quizQuestions[currentIdx] || null;
-  const isQuizActive = quizQuestions.length > 0 && !isFinished;
-
-  // Tick per-question elapsed time every second while quiz is active
   useEffect(() => {
-    if (!isQuizActive || !activeQuestion) return;
-    const qId = activeQuestion.id;
-    const interval = window.setInterval(() => {
-      setPerQuestionSeconds((prev) => ({
-        ...prev,
-        [qId]: (prev[qId] || 0) + 1,
-      }));
+    if (!quizActive || quizCompleted) return;
+    const id = window.setInterval(() => {
+      setElapsedSec((prev) => prev + 1);
     }, 1000);
-    return () => window.clearInterval(interval);
-  }, [isQuizActive, activeQuestion]);
+    return () => window.clearInterval(id);
+  }, [quizActive, quizCompleted]);
 
   const startQuiz = () => {
-    if (setupQuestions.length === 0 || !activeChapterObj) return;
-    const title =
-      selectedTopicName === 'ALL_TOPICS'
-        ? `${activeChapterObj.chapter} — Full Chapter Quiz`
-        : `${activeChapterObj.chapter} · ${selectedTopicName}`;
-    setQuizQuestions(setupQuestions);
-    setQuizTitle(title);
-    setCurrentIdx(0);
-    setSelectedMcqOptions({});
-    setAwardedMarks({});
-    setPerQuestionSeconds({});
-    setFlaggedIds({});
-    setRevealedIds({});
-    setShowChapterVisual(false);
-    setAnswerError(null);
-    setIsFinished(false);
-  };
-
-  const handleRevealQuizAnswer = async (q: ExtractedQuestion) => {
-    if (revealedIds[q.id]) {
-      setRevealedIds((prev) => ({ ...prev, [q.id]: false }));
-      return;
-    }
-    setAnswerError(null);
-    let ans = answers[q.id];
-    if (!ans) {
-      setLoadingAnsId(q.id);
-      try {
-        ans = await onRequestAnswer(q);
-      } catch (err) {
-        setAnswerError(
-          err instanceof Error ? err.message : 'Unable to fetch answer while offline',
-        );
-        setLoadingAnsId(null);
-        return;
+    const candidates = questions.filter((q) => {
+      if (selectedChapter !== 'All' && q.chapter !== selectedChapter) return false;
+      if (selectedTopic !== 'All' && q.topic !== selectedTopic) return false;
+      if (
+        modeFilter === 'objective' &&
+        q.questionType !== 'MCQ' &&
+        q.questionType !== 'Assertion-Reason'
+      ) {
+        return false;
       }
-      setLoadingAnsId(null);
-    }
-    setRevealedIds((prev) => ({ ...prev, [q.id]: true }));
-
-    // Auto-suggest MCQ score if option was picked
-    if (ans.correctOption && selectedMcqOptions[q.id] && awardedMarks[q.id] === undefined) {
-      const pickedLetter = selectedMcqOptions[q.id].trim().slice(0, 3).toUpperCase();
-      const correctLetter = ans.correctOption.trim().slice(0, 3).toUpperCase();
-      const isMatch =
-        pickedLetter === correctLetter ||
-        ans.correctOption.toLowerCase().includes(selectedMcqOptions[q.id].toLowerCase().slice(0, 12));
-      setAwardedMarks((prev) => ({ ...prev, [q.id]: isMatch ? q.marks : 0 }));
-    }
+      return true;
+    });
+    const shuffled = [...candidates].sort(() => Math.random() - 0.5).slice(0, questionLimit);
+    setQuizPool(shuffled);
+    setUserSelections({});
+    setSelfMarked({});
+    setCurrentIdx(0);
+    setElapsedSec(0);
+    setQuizCompleted(false);
+    setQuizActive(true);
   };
 
-  const handleFinishQuiz = () => {
-    const maxMarks = quizQuestions.reduce((s, q) => s + q.marks, 0);
-    const scoredMarks = quizQuestions.reduce((s, q) => s + (awardedMarks[q.id] ?? 0), 0);
-    const totalSeconds = quizQuestions.reduce(
-      (s, q) => s + (perQuestionSeconds[q.id] || 0),
-      0,
-    );
+  const finishQuiz = () => {
+    let earnedMarks = 0;
+    let totalMarks = 0;
+    for (const q of quizPool) {
+      totalMarks += q.marks;
+      const ans = answers[q.id];
+      const isObj = q.questionType === 'MCQ' || q.questionType === 'Assertion-Reason';
+      if (isObj) {
+        const picked = optionLetter(userSelections[q.id]);
+        const target = optionLetter(ans?.correctOption);
+        if (picked && target && picked === target) {
+          earnedMarks += q.marks;
+        }
+      } else if (selfMarked[q.id]) {
+        earnedMarks += q.marks;
+      }
+    }
 
-    const record: QuizAttemptRecord = {
+    onSaveAttempt({
       id: `quiz_${Date.now()}`,
-      title: quizTitle,
-      scopeLabel:
-        selectedTopicName === 'ALL_TOPICS' ? 'Chapter Quiz' : `Topic: ${selectedTopicName}`,
-      branch: selectedBranch,
-      chapter: activeChapterObj?.chapter,
-      topic: selectedTopicName === 'ALL_TOPICS' ? undefined : selectedTopicName,
-      totalQuestions: quizQuestions.length,
-      maxMarks,
-      scoredMarks,
-      totalSeconds,
-      avgSecondsPerQuestion:
-        quizQuestions.length > 0 ? Math.round(totalSeconds / quizQuestions.length) : 0,
-      completedAt: Date.now(),
-    };
+      completedAt: new Date().toISOString(),
+      chapter: selectedChapter === 'All' ? 'Mixed Chemistry' : selectedChapter,
+      questionCount: quizPool.length,
+      totalMarks,
+      earnedMarks,
+      durationSec: elapsedSec,
+    });
 
-    onSaveQuizAttempt(record);
-    setIsFinished(true);
+    setQuizCompleted(true);
+    setQuizActive(false);
   };
 
-  const resetQuiz = () => {
-    setQuizQuestions([]);
-    setIsFinished(false);
+  const currentQ = quizPool[currentIdx];
+
+  const formatTimer = (sec: number) => {
+    const m = Math.floor(sec / 60);
+    const s = sec % 60;
+    return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
   };
 
-  if (chapters.length === 0) {
-    return (
-      <div className="bg-white border border-slate-200 rounded-xl p-10 text-center max-w-2xl mx-auto mt-6">
-        <h2 className="font-display text-xl font-bold text-slate-900">
-          Classroom Quiz Ready After Paper Extraction
-        </h2>
-        <p className="mt-2 text-sm text-slate-600">
-          Extract at least one Chemistry question paper from Paper Sync to launch timed
-          Chapter-wise and Topic-wise Classroom Marks quizzes.
-        </p>
-      </div>
-    );
-  }
-
-  // Results Screen
-  if (isFinished && quizQuestions.length > 0) {
-    const maxMarks = quizQuestions.reduce((s, q) => s + q.marks, 0);
-    const scoredMarks = quizQuestions.reduce((s, q) => s + (awardedMarks[q.id] ?? 0), 0);
-    const totalSeconds = quizQuestions.reduce(
-      (s, q) => s + (perQuestionSeconds[q.id] || 0),
-      0,
-    );
-    const pct = maxMarks > 0 ? Math.round((scoredMarks / maxMarks) * 100) : 0;
-
-    return (
-      <div className="max-w-4xl mx-auto space-y-6">
-        <div className="bg-white border border-slate-200 rounded-xl p-6">
-          <div className="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-slate-200">
-            <div>
-              <p className="text-xs font-mono font-semibold text-sky-700 uppercase">
-                Classroom Marks Report
-              </p>
-              <h1 className="font-display text-2xl font-bold text-slate-900 mt-1">
-                {quizTitle}
-              </h1>
+  return (
+    <div className="space-y-6">
+      {!quizActive && !quizCompleted && (
+        <motion.div
+          initial={{ opacity: 0, y: 8 }}
+          animate={{ opacity: 1, y: 0 }}
+          className="bg-gradient-to-br from-slate-900 via-indigo-950 to-purple-950 text-white rounded-3xl p-5 sm:p-8 border border-indigo-500/30 shadow-xl space-y-6"
+        >
+          <div className="space-y-2 max-w-2xl">
+            <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-cyan-300">
+              <Award className="w-4 h-4" aria-hidden="true" />
+              <span>Offline Classroom Timed Quiz</span>
             </div>
-
-            <button
-              type="button"
-              onClick={resetQuiz}
-              className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold text-white bg-sky-600 rounded-lg hover:bg-sky-700 cursor-pointer"
-            >
-              <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
-              <span>New Quiz</span>
-            </button>
-          </div>
-
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-6 pt-5">
-            <div>
-              <p className="text-xs text-slate-500">Marks Scored</p>
-              <p className="mt-1 font-mono text-2xl font-bold text-slate-900 tabular-nums">
-                {scoredMarks} / {maxMarks}
-              </p>
-            </div>
-            <div>
-              <p className="text-xs text-slate-500">Accuracy</p>
-              <p className="mt-1 font-mono text-2xl font-bold text-sky-700 tabular-nums">
-                {pct}%
-              </p>
-            </div>
-            <div>
-              <p className="text-xs text-slate-500">Total Time</p>
-              <p className="mt-1 font-mono text-2xl font-bold text-slate-900 tabular-nums">
-                {formatDuration(totalSeconds)}
-              </p>
-            </div>
-            <div>
-              <p className="text-xs text-slate-500">Avg / Question</p>
-              <p className="mt-1 font-mono text-2xl font-bold text-slate-900 tabular-nums">
-                {formatDuration(Math.round(totalSeconds / quizQuestions.length))}
-              </p>
-            </div>
-          </div>
-        </div>
-
-        <div className="bg-white border border-slate-200 rounded-xl overflow-hidden">
-          <table className="w-full text-left border-collapse">
-            <thead>
-              <tr className="border-b border-slate-200 bg-slate-50 text-xs font-semibold text-slate-600">
-                <th className="py-2.5 px-4">#</th>
-                <th className="py-2.5 px-4">Topic</th>
-                <th className="py-2.5 px-4">Type</th>
-                <th className="py-2.5 px-4 text-right">Time</th>
-                <th className="py-2.5 px-4 text-right">Marks Awarded</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-slate-100 text-xs">
-              {quizQuestions.map((q, idx) => (
-                <tr key={q.id}>
-                  <td className="py-2.5 px-4 font-mono tabular-nums text-slate-900">
-                    Q{idx + 1}
-                  </td>
-                  <td className="py-2.5 px-4 text-slate-700">{q.topic}</td>
-                  <td className="py-2.5 px-4 text-slate-500">{q.questionType}</td>
-                  <td className="py-2.5 px-4 text-right font-mono tabular-nums text-slate-700">
-                    {formatDuration(perQuestionSeconds[q.id] || 0)}
-                  </td>
-                  <td className="py-2.5 px-4 text-right font-mono font-semibold tabular-nums text-slate-900">
-                    {awardedMarks[q.id] ?? 0} / {q.marks}
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      </div>
-    );
-  }
-
-  // Active Classroom Focus Mode
-  if (isQuizActive && activeQuestion) {
-    const qElapsed = perQuestionSeconds[activeQuestion.id] || 0;
-    const paceLimit = getQuestionPaceSeconds(activeQuestion, paceMode);
-    const overPace = paceLimit !== null && qElapsed > paceLimit;
-    const totalElapsed = Object.values(perQuestionSeconds).reduce((a, b) => a + b, 0);
-    const totalScoredSoFar = quizQuestions.reduce(
-      (s, q) => s + (awardedMarks[q.id] ?? 0),
-      0,
-    );
-    const totalMaxMarks = quizQuestions.reduce((s, q) => s + q.marks, 0);
-
-    const isDefinition = isDefinitionQuestion(activeQuestion);
-    const isObjective =
-      activeQuestion.questionType === 'MCQ' ||
-      activeQuestion.questionType === 'Assertion-Reason';
-    const currentAnswer = answers[activeQuestion.id];
-    const isRevealed = Boolean(revealedIds[activeQuestion.id]);
-    const answerPng =
-      isRevealed && currentAnswer
-        ? renderAnswerSheetImage(activeQuestion, currentAnswer)
-        : '';
-    const chapterSheet = getVisualSheetForChapter(activeQuestion.chapter);
-
-    const markSteps: number[] = [];
-    for (let m = 0; m <= activeQuestion.marks; m += 0.5) {
-      markSteps.push(m);
-    }
-
-    return (
-      <div className="max-w-5xl mx-auto space-y-5">
-        <div className="bg-white border border-slate-200 rounded-xl p-4 flex flex-wrap items-center justify-between gap-4">
-          <div>
-            <p className="text-xs font-mono text-slate-500">
-              {activeQuestion.chapter} · {activeQuestion.topic}
-            </p>
-            <h1 className="font-display text-lg font-bold text-slate-900">
-              Question {currentIdx + 1} of {quizQuestions.length}
+            <h1 className="font-display text-2xl sm:text-3xl font-extrabold tracking-tight">
+              CBSE Class 12 Chemistry Test Arena
             </h1>
+            <p className="text-sm text-slate-300">
+              Practice MCQs, Assertion-Reason, or full-marks questions offline with instant actual answer verification.
+            </p>
           </div>
 
-          <div className="flex flex-wrap items-center gap-6">
-            <div>
-              <p className="text-[11px] text-slate-500">Question Time</p>
-              <div className="flex items-center gap-1.5">
-                <Clock className="w-3.5 h-3.5 text-sky-700" aria-hidden="true" />
-                <span
-                  className={`font-mono text-base font-semibold tabular-nums ${
-                    overPace ? 'text-amber-700' : 'text-slate-900'
-                  }`}
-                >
-                  {formatDuration(qElapsed)}
-                </span>
-                {paceLimit !== null && (
-                  <span className="font-mono text-xs text-slate-500 tabular-nums">
-                    / {formatDuration(paceLimit)} {overPace ? 'Over Pace' : ''}
-                  </span>
-                )}
-              </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+            <div className="space-y-1.5">
+              <label className="text-xs font-bold text-slate-300">Chapter</label>
+              <select
+                value={selectedChapter}
+                onChange={(e) => {
+                  setSelectedChapter(e.target.value);
+                  setSelectedTopic('All');
+                }}
+                className="w-full min-h-[44px] px-3 py-2 rounded-xl bg-slate-800 border border-slate-700 text-sm text-white focus:outline-none focus:ring-2 focus:ring-sky-400"
+              >
+                <option value="All">All Chapters</option>
+                {availableChapters.map((ch) => (
+                  <option key={ch} value={ch}>
+                    {ch}
+                  </option>
+                ))}
+              </select>
             </div>
 
-            <div>
-              <p className="text-[11px] text-slate-500">Quiz Total</p>
-              <p className="font-mono text-base font-semibold text-slate-900 tabular-nums">
-                {formatDuration(totalElapsed)}
-              </p>
+            <div className="space-y-1.5">
+              <label className="text-xs font-bold text-slate-300">Topic</label>
+              <select
+                value={selectedTopic}
+                onChange={(e) => setSelectedTopic(e.target.value)}
+                className="w-full min-h-[44px] px-3 py-2 rounded-xl bg-slate-800 border border-slate-700 text-sm text-white focus:outline-none focus:ring-2 focus:ring-sky-400"
+              >
+                <option value="All">All Topics</option>
+                {availableTopics.map((tp) => (
+                  <option key={tp} value={tp}>
+                    {tp}
+                  </option>
+                ))}
+              </select>
             </div>
 
-            <div>
-              <p className="text-[11px] text-slate-500">Marks Entered</p>
-              <p className="font-mono text-base font-semibold text-sky-700 tabular-nums">
-                {totalScoredSoFar} / {totalMaxMarks}
-              </p>
+            <div className="space-y-1.5">
+              <label className="text-xs font-bold text-slate-300">Format</label>
+              <select
+                value={modeFilter}
+                onChange={(e) => setModeFilter(e.target.value as 'objective' | 'all')}
+                className="w-full min-h-[44px] px-3 py-2 rounded-xl bg-slate-800 border border-slate-700 text-sm text-white focus:outline-none focus:ring-2 focus:ring-sky-400"
+              >
+                <option value="objective">MCQ & Assertion-Reason</option>
+                <option value="all">All Question Types</option>
+              </select>
             </div>
 
+            <div className="space-y-1.5">
+              <label className="text-xs font-bold text-slate-300">Questions</label>
+              <select
+                value={questionLimit}
+                onChange={(e) => setQuestionLimit(Number(e.target.value))}
+                className="w-full min-h-[44px] px-3 py-2 rounded-xl bg-slate-800 border border-slate-700 text-sm text-white focus:outline-none focus:ring-2 focus:ring-sky-400"
+              >
+                {[5, 10, 15, 20, 30].map((n) => (
+                  <option key={n} value={n}>
+                    {n} Questions
+                  </option>
+                ))}
+              </select>
+            </div>
+          </div>
+
+          <div className="flex flex-wrap items-center justify-between gap-4 pt-4 border-t border-white/10">
+            <p className="text-xs font-mono text-slate-300 tabular-nums">
+              Available pool: <strong className="text-sky-300">{matchingCount}</strong> questions
+            </p>
             <button
               type="button"
-              onClick={handleFinishQuiz}
-              className="px-4 py-2 text-xs font-semibold text-white bg-emerald-600 rounded-lg hover:bg-emerald-700 whitespace-nowrap shrink-0 cursor-pointer"
+              onClick={startQuiz}
+              disabled={matchingCount === 0}
+              className="min-h-[44px] inline-flex items-center gap-2 px-6 py-2.5 rounded-xl font-bold text-sm text-white bg-gradient-to-r from-sky-500 via-indigo-500 to-fuchsia-600 hover:brightness-110 disabled:opacity-40 shadow-lg cursor-pointer transition-transform active:scale-98"
             >
-              Finish & Score
+              <Play className="w-4 h-4 fill-white" aria-hidden="true" />
+              <span>Start Quiz ({Math.min(questionLimit, matchingCount)} Qs)</span>
             </button>
           </div>
-        </div>
+        </motion.div>
+      )}
 
-        <div className="grid grid-cols-1 lg:grid-cols-4 gap-6 items-start">
-          <div className="lg:col-span-3 bg-white border border-slate-200 rounded-xl p-6 space-y-5">
-            <div className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-slate-100">
-              <div className="flex flex-wrap items-center gap-2 text-xs font-mono text-slate-500 tabular-nums">
-                <span>
-                  {activeQuestion.year} {activeQuestion.examType}
-                </span>
-                <span aria-hidden="true">·</span>
-                <span>Set {activeQuestion.setCode}</span>
-                <span aria-hidden="true">·</span>
-                <span>
-                  {activeQuestion.marks} Mark{activeQuestion.marks === 1 ? '' : 's'}
-                </span>
-                <span aria-hidden="true">·</span>
-                <span>{isDefinition ? 'Definition' : activeQuestion.questionType}</span>
-              </div>
-
-              <button
-                type="button"
-                onClick={() =>
-                  setFlaggedIds((prev) => ({
-                    ...prev,
-                    [activeQuestion.id]: !prev[activeQuestion.id],
-                  }))
-                }
-                className={`inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-medium rounded-lg border cursor-pointer ${
-                  flaggedIds[activeQuestion.id]
-                    ? 'border-amber-300 bg-amber-50 text-amber-800'
-                    : 'border-slate-200 text-slate-600 hover:bg-slate-50'
-                }`}
-              >
-                <Flag className="w-3.5 h-3.5" aria-hidden="true" />
-                <span>{flaggedIds[activeQuestion.id] ? 'Flagged' : 'Flag'}</span>
-              </button>
-            </div>
-
-            <div className="max-w-[75ch] text-[15.5px] leading-[1.7] text-slate-900 whitespace-pre-line">
-              {activeQuestion.fullText}
-            </div>
-
-            {activeQuestion.options && activeQuestion.options.length > 0 && (
-              <div className="grid grid-cols-1 gap-2.5">
-                {activeQuestion.options.map((opt, idx) => {
-                  const isPicked = selectedMcqOptions[activeQuestion.id] === opt;
-                  return (
-                    <button
-                      key={idx}
-                      type="button"
-                      onClick={() =>
-                        setSelectedMcqOptions((prev) => ({
-                          ...prev,
-                          [activeQuestion.id]: opt,
-                        }))
-                      }
-                      className={`w-full text-left px-4 py-3 text-sm rounded-lg border transition-colors cursor-pointer ${
-                        isPicked
-                          ? 'border-sky-600 bg-sky-50 text-sky-950 font-medium'
-                          : 'border-slate-200 text-slate-800 hover:bg-slate-50'
-                      }`}
-                    >
-                      {opt}
-                    </button>
-                  );
-                })}
-              </div>
-            )}
-
-            {activeQuestion.subParts && activeQuestion.subParts.length > 0 && (
-              <div className="space-y-2 pl-4 border-t border-slate-100 pt-3">
-                {activeQuestion.subParts.map((sp, i) => (
-                  <div key={i} className="text-sm leading-relaxed text-slate-800">
-                    <span className="font-semibold text-slate-900 mr-1.5">{sp.label}</span>
-                    <span>{sp.text}</span>
-                  </div>
-                ))}
-              </div>
-            )}
-
-            {!isObjective && !isDefinition && (
-              <div className="pt-2">
-                <label className="block text-xs font-medium text-slate-500 mb-1.5">
-                  Classroom Answer Space
-                </label>
-                <textarea
-                  rows={5}
-                  value={typedAnswers[activeQuestion.id] || ''}
-                  onChange={(e) => onChangeTypedAnswer(activeQuestion.id, e.target.value)}
-                  placeholder="Write your full solution here before checking the answer..."
-                  className="w-full px-3.5 py-2.5 text-sm leading-relaxed bg-slate-50/70 border border-slate-200 rounded-lg focus:outline-none focus:bg-white focus:ring-2 focus:ring-sky-600"
-                />
-              </div>
-            )}
-
-            {/* Self-Assessment Classroom Marks Bar */}
-            <div className="pt-4 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3">
-              <div className="flex flex-wrap items-center gap-2">
-                <span className="text-xs font-semibold text-slate-700">
-                  Award Marks:
-                </span>
-                {markSteps.map((val) => (
-                  <button
-                    key={val}
-                    type="button"
-                    onClick={() =>
-                      setAwardedMarks((prev) => ({
-                        ...prev,
-                        [activeQuestion.id]: val,
-                      }))
-                    }
-                    className={`px-2.5 py-1 text-xs font-mono tabular-nums rounded-md border transition-colors cursor-pointer ${
-                      awardedMarks[activeQuestion.id] === val
-                        ? 'border-sky-600 bg-sky-600 text-white font-semibold'
-                        : 'border-slate-200 text-slate-700 hover:bg-slate-50'
-                    }`}
-                  >
-                    {val}
-                  </button>
-                ))}
-              </div>
-
-              <div className="flex items-center gap-2">
-                <button
-                  type="button"
-                  onClick={() => void handleRevealQuizAnswer(activeQuestion)}
-                  disabled={loadingAnsId === activeQuestion.id}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-sky-800 bg-sky-50 border border-sky-200 rounded-lg hover:bg-sky-100 cursor-pointer"
-                >
-                  {loadingAnsId === activeQuestion.id ? (
-                    <Loader2 className="w-3.5 h-3.5 animate-spin" aria-hidden="true" />
-                  ) : isRevealed ? (
-                    <EyeOff className="w-3.5 h-3.5" aria-hidden="true" />
-                  ) : (
-                    <Eye className="w-3.5 h-3.5" aria-hidden="true" />
-                  )}
-                  <span>{isRevealed ? 'Hide Answer' : 'Show Answer'}</span>
-                </button>
-
-                <button
-                  type="button"
-                  onClick={() => setShowChapterVisual((v) => !v)}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-slate-600 border border-slate-200 rounded-lg hover:bg-slate-50 cursor-pointer"
-                >
-                  <ImageIcon className="w-3.5 h-3.5" aria-hidden="true" />
-                  <span>Chapter Sheet</span>
-                </button>
-              </div>
-            </div>
-
-            {answerError && <p className="text-xs text-rose-700">{answerError}</p>}
-
-            {isRevealed && answerPng && (
-              <div className="pt-3 border-t border-slate-100">
-                <img
-                  src={answerPng}
-                  alt={`Answer image for ${activeQuestion.topic}`}
-                  referrerPolicy="no-referrer"
-                  className="w-full rounded-lg border border-slate-200"
-                />
-              </div>
-            )}
-
-            {showChapterVisual && (
-              <div className="pt-3 border-t border-slate-100 space-y-2">
-                <p className="text-xs font-semibold text-slate-700">{chapterSheet.title}</p>
-                <img
-                  src={chapterSheet.imagePath}
-                  alt={chapterSheet.title}
-                  referrerPolicy="no-referrer"
-                  className="w-full rounded-lg border border-slate-200"
-                />
-              </div>
-            )}
-
-            <div className="pt-4 border-t border-slate-200 flex items-center justify-between">
-              <button
-                type="button"
-                disabled={currentIdx === 0}
-                onClick={() => setCurrentIdx((i) => Math.max(0, i - 1))}
-                className="px-4 py-2 text-xs font-medium text-slate-700 border border-slate-200 rounded-lg hover:bg-slate-50 disabled:opacity-40 cursor-pointer"
-              >
-                Previous
-              </button>
-
-              {currentIdx < quizQuestions.length - 1 ? (
-                <button
-                  type="button"
-                  onClick={() => setCurrentIdx((i) => Math.min(quizQuestions.length - 1, i + 1))}
-                  className="px-4 py-2 text-xs font-semibold text-white bg-sky-600 rounded-lg hover:bg-sky-700 cursor-pointer"
-                >
-                  Next Question
-                </button>
-              ) : (
-                <button
-                  type="button"
-                  onClick={handleFinishQuiz}
-                  className="px-4 py-2 text-xs font-semibold text-white bg-emerald-600 rounded-lg hover:bg-emerald-700 cursor-pointer"
-                >
-                  Submit Classroom Quiz
-                </button>
-              )}
-            </div>
-          </div>
-
-          <aside className="bg-white border border-slate-200 rounded-xl p-4 space-y-4">
-            <div className="flex items-center justify-between">
-              <h2 className="font-display text-sm font-semibold text-slate-900">
-                Question Palette
-              </h2>
-              <span className="font-mono text-xs text-slate-500 tabular-nums">
-                {Object.keys(awardedMarks).length}/{quizQuestions.length}
+      {quizActive && currentQ && (
+        <div className="bg-white rounded-3xl p-5 sm:p-7 border border-slate-200 shadow-sm space-y-5">
+          <div className="flex flex-wrap items-center justify-between gap-3 pb-3.5 border-b border-slate-100">
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="font-mono font-bold px-3 py-1 rounded-xl bg-indigo-600 text-white text-xs tabular-nums">
+                Q{currentIdx + 1} / {quizPool.length}
+              </span>
+              <span className="text-xs font-semibold text-slate-600">
+                {currentQ.chapter} · {currentQ.marks}M · {currentQ.year} Set {currentQ.setCode}
               </span>
             </div>
 
-            <div className="grid grid-cols-5 gap-1.5">
-              {quizQuestions.map((q, idx) => {
-                const isCurrent = idx === currentIdx;
-                const isScored = awardedMarks[q.id] !== undefined;
-                const isFlagged = Boolean(flaggedIds[q.id]);
+            <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-sky-50 border border-sky-200 text-sky-900 font-mono text-xs font-bold tabular-nums">
+              <Clock className="w-3.5 h-3.5 text-sky-600" aria-hidden="true" />
+              <span>{formatTimer(elapsedSec)}</span>
+            </div>
+          </div>
+
+          <p className="text-base sm:text-lg font-medium text-slate-900 leading-relaxed whitespace-pre-line">
+            {currentQ.fullText}
+          </p>
+
+          {currentQ.options && currentQ.options.length > 0 ? (
+            <div className="grid grid-cols-1 gap-2.5">
+              {currentQ.options.map((opt, oIdx) => {
+                const selected = userSelections[currentQ.id] === opt;
                 return (
                   <button
-                    key={q.id}
+                    key={oIdx}
                     type="button"
-                    onClick={() => setCurrentIdx(idx)}
-                    className={`py-2 text-xs font-mono tabular-nums rounded-lg border transition-colors cursor-pointer ${
-                      isCurrent
-                        ? 'border-sky-600 bg-sky-600 text-white font-semibold'
-                        : isFlagged
-                          ? 'border-amber-300 bg-amber-50 text-amber-800'
-                          : isScored
-                            ? 'border-emerald-300 bg-emerald-50 text-emerald-800'
-                            : 'border-slate-200 text-slate-700 hover:bg-slate-50'
+                    onClick={() =>
+                      setUserSelections((prev) => ({ ...prev, [currentQ.id]: opt }))
+                    }
+                    className={`min-h-[44px] w-full text-left p-3.5 rounded-xl border text-sm font-medium transition-all cursor-pointer ${
+                      selected
+                        ? 'border-indigo-600 bg-indigo-50 text-indigo-950 ring-2 ring-indigo-500/25'
+                        : 'border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-800'
                     }`}
                   >
-                    {idx + 1}
+                    {opt}
                   </button>
                 );
               })}
             </div>
+          ) : (
+            <div className="p-4 rounded-xl bg-amber-50 border border-amber-200 flex flex-wrap items-center justify-between gap-3">
+              <span className="text-xs font-medium text-amber-900">
+                Subjective prompt — check your steps mentally or on paper before grading.
+              </span>
+              <label className="inline-flex items-center gap-2 text-xs font-bold text-amber-900 cursor-pointer">
+                <input
+                  type="checkbox"
+                  checked={Boolean(selfMarked[currentQ.id])}
+                  onChange={(e) =>
+                    setSelfMarked((prev) => ({ ...prev, [currentQ.id]: e.target.checked }))
+                  }
+                  className="rounded border-amber-400 text-emerald-600 focus:ring-emerald-500"
+                />
+                <span>Solved Correctly (+{currentQ.marks}M)</span>
+              </label>
+            </div>
+          )}
+
+          <div className="flex items-center justify-between pt-3 border-t border-slate-100">
+            <button
+              type="button"
+              disabled={currentIdx === 0}
+              onClick={() => setCurrentIdx((i) => i - 1)}
+              className="min-h-[42px] px-4 py-2 rounded-xl text-xs font-bold text-slate-700 border border-slate-200 hover:bg-slate-50 disabled:opacity-40 cursor-pointer"
+            >
+              Previous
+            </button>
+
+            {currentIdx < quizPool.length - 1 ? (
+              <button
+                type="button"
+                onClick={() => setCurrentIdx((i) => i + 1)}
+                className="min-h-[42px] inline-flex items-center gap-1.5 px-5 py-2 rounded-xl text-xs font-bold text-white bg-indigo-600 hover:bg-indigo-700 cursor-pointer"
+              >
+                <span>Next</span>
+                <ChevronRight className="w-4 h-4" aria-hidden="true" />
+              </button>
+            ) : (
+              <button
+                type="button"
+                onClick={finishQuiz}
+                className="min-h-[42px] px-5 py-2 rounded-xl text-xs font-bold text-white bg-gradient-to-r from-emerald-500 to-teal-600 hover:brightness-105 cursor-pointer"
+              >
+                Submit & View Answers
+              </button>
+            )}
+          </div>
+        </div>
+      )}
+
+      {quizCompleted && (
+        <div className="bg-white rounded-3xl p-5 sm:p-7 border border-slate-200 shadow-sm space-y-5">
+          <div className="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-slate-100">
+            <div>
+              <p className="text-xs font-bold uppercase tracking-wider text-emerald-700">
+                Quiz Summary
+              </p>
+              <h2 className="font-display text-2xl font-extrabold text-slate-900 tabular-nums">
+                Score: {quizAttempts[0]?.earnedMarks ?? 0} / {quizAttempts[0]?.totalMarks ?? 0} Marks ({formatTimer(elapsedSec)})
+              </h2>
+            </div>
 
             <button
               type="button"
-              onClick={resetQuiz}
-              className="w-full py-2 text-xs font-medium text-slate-600 border border-slate-200 rounded-lg hover:bg-slate-50 cursor-pointer"
+              onClick={() => {
+                setQuizCompleted(false);
+                setQuizActive(false);
+              }}
+              className="min-h-[42px] inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold text-white bg-indigo-600 hover:bg-indigo-700 cursor-pointer"
             >
-              Exit Quiz
+              <RotateCcw className="w-4 h-4" aria-hidden="true" />
+              <span>New Quiz</span>
             </button>
-          </aside>
-        </div>
-      </div>
-    );
-  }
-
-  // Classroom Quiz Setup & Recent Attempts
-  return (
-    <div className="max-w-5xl mx-auto space-y-6">
-      <section className="bg-white border border-slate-200 rounded-xl p-6 space-y-6">
-        <div>
-          <h1 className="font-display text-2xl font-bold text-slate-900">
-            Classroom Focus Quiz & Marks Tracker
-          </h1>
-          <p className="mt-1 text-sm text-slate-600">
-            Run a timed per-question quiz by Subject Branch, Chapter, or individual Topic,
-            check answers as visual answer sheets, and record your marks offline.
-          </p>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-          <div>
-            <label className="block text-xs font-semibold text-slate-700 mb-1.5">
-              1. Chemistry Subject Branch
-            </label>
-            <select
-              value={selectedBranch}
-              onChange={(e) => {
-                setSelectedBranch(e.target.value as ChemistrySubjectBranch | 'All');
-                setSelectedChapterName('');
-                setSelectedTopicName('ALL_TOPICS');
-              }}
-              className="w-full px-3 py-2 text-sm border border-slate-200 rounded-lg bg-white text-slate-900 focus:outline-none focus:ring-2 focus:ring-sky-600"
-            >
-              <option value="All">All Chemistry Branches</option>
-              {SUBJECT_BRANCHES.map((b) => (
-                <option key={b} value={b}>
-                  {b}
-                </option>
-              ))}
-            </select>
           </div>
 
-          <div>
-            <label className="block text-xs font-semibold text-slate-700 mb-1.5">
-              2. Chapter (Lesson)
-            </label>
-            <select
-              value={activeChapterObj?.chapter || ''}
-              onChange={(e) => {
-                setSelectedChapterName(e.target.value);
-                setSelectedTopicName('ALL_TOPICS');
-              }}
-              className="w-full px-3 py-2 text-sm border border-slate-200 rounded-lg bg-white text-slate-900 focus:outline-none focus:ring-2 focus:ring-sky-600"
-            >
-              {branchChapters.map((c) => (
-                <option key={c.chapter} value={c.chapter}>
-                  {c.chapter} ({c.totalQuestions} Qs)
-                </option>
-              ))}
-            </select>
-          </div>
+          <div className="space-y-3.5">
+            {quizPool.map((q, idx) => {
+              const ans = answers[q.id];
+              const isObj = q.questionType === 'MCQ' || q.questionType === 'Assertion-Reason';
+              const picked = optionLetter(userSelections[q.id]);
+              const target = optionLetter(ans?.correctOption);
+              const isCorrect = isObj ? Boolean(picked && target && picked === target) : Boolean(selfMarked[q.id]);
 
-          <div>
-            <label className="block text-xs font-semibold text-slate-700 mb-1.5">
-              3. Topic inside Chapter
-            </label>
-            <select
-              value={selectedTopicName}
-              onChange={(e) => setSelectedTopicName(e.target.value)}
-              className="w-full px-3 py-2 text-sm border border-slate-200 rounded-lg bg-white text-slate-900 focus:outline-none focus:ring-2 focus:ring-sky-600"
-            >
-              <option value="ALL_TOPICS">
-                All Topics in Chapter ({activeChapterObj?.totalQuestions || 0} Qs)
-              </option>
-              {availableTopics.map((t) => (
-                <option key={t.topic} value={t.topic}>
-                  {t.topic} ({t.questions.length} Qs)
-                </option>
-              ))}
-            </select>
+              return (
+                <div
+                  key={q.id}
+                  className="p-4 rounded-2xl border border-slate-200 bg-slate-50 space-y-2.5"
+                >
+                  <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+                    <span className="font-mono font-bold text-slate-800">
+                      Q{idx + 1} · {q.chapter} ({q.marks}M)
+                    </span>
+                    {isCorrect ? (
+                      <span className="inline-flex items-center gap-1 font-bold text-emerald-700">
+                        <CheckCircle2 className="w-4 h-4" aria-hidden="true" />
+                        <span>Correct</span>
+                      </span>
+                    ) : (
+                      <span className="inline-flex items-center gap-1 font-bold text-rose-700">
+                        <XCircle className="w-4 h-4" aria-hidden="true" />
+                        <span>Needs Review</span>
+                      </span>
+                    )}
+                  </div>
+
+                  <p className="text-sm font-medium text-slate-900 whitespace-pre-line">
+                    {q.fullText}
+                  </p>
+
+                  {ans ? (
+                    <div className="p-3 rounded-xl bg-slate-900 text-slate-100 text-xs sm:text-sm space-y-1.5">
+                      {ans.correctOption && (
+                        <p className="font-bold text-emerald-300">
+                          Correct Option: {ans.correctOption}
+                        </p>
+                      )}
+                      <p className="whitespace-pre-line leading-relaxed">{ans.shortAnswer}</p>
+                    </div>
+                  ) : (
+                    <p className="text-xs text-slate-500">Answer loading...</p>
+                  )}
+                </div>
+              );
+            })}
           </div>
         </div>
+      )}
 
-        <div className="flex flex-wrap items-center justify-between gap-4 pt-4 border-t border-slate-100">
-          <div className="flex flex-wrap items-center gap-2">
-            <span className="text-xs font-semibold text-slate-700 mr-1">
-              Per-Question Timer:
-            </span>
-            {(
-              [
-                { id: 'auto_marks', label: 'Auto by Marks (1.5m–8m)' },
-                { id: 'fixed_60', label: '60s / Q' },
-                { id: 'fixed_180', label: '3m / Q' },
-                { id: 'untimed', label: 'Stopwatch Only' },
-              ] as const
-            ).map((opt) => (
-              <button
-                key={opt.id}
-                type="button"
-                onClick={() => setPaceMode(opt.id)}
-                className={`px-3 py-1.5 text-xs font-medium rounded-lg border transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
-                  paceMode === opt.id
-                    ? 'border-sky-600 bg-sky-50 text-sky-900'
-                    : 'border-slate-200 text-slate-700 hover:bg-slate-50'
-                }`}
+      {quizAttempts.length > 0 && !quizActive && (
+        <div className="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 space-y-3">
+          <h3 className="text-xs font-bold uppercase tracking-wider text-slate-500">
+            Recent Offline Quiz Attempts
+          </h3>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
+            {quizAttempts.slice(0, 6).map((a) => (
+              <div
+                key={a.id}
+                className="p-3 rounded-xl bg-slate-50 border border-slate-200/80 flex items-center justify-between text-xs"
               >
-                {opt.label}
-              </button>
+                <div className="min-w-0 pr-2">
+                  <p className="font-bold text-slate-800 truncate">{a.chapter}</p>
+                  <p className="text-slate-500">
+                    {a.questionCount} Qs · {formatTimer(a.durationSec)}
+                  </p>
+                </div>
+                <span className="font-mono font-bold text-indigo-700 tabular-nums shrink-0">
+                  {a.earnedMarks}/{a.totalMarks}
+                </span>
+              </div>
             ))}
           </div>
-
-          <button
-            type="button"
-            disabled={setupQuestions.length === 0}
-            onClick={startQuiz}
-            className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-semibold text-white bg-sky-600 rounded-lg hover:bg-sky-700 disabled:opacity-40 whitespace-nowrap shrink-0 cursor-pointer"
-          >
-            <Play className="w-4 h-4" aria-hidden="true" />
-            <span>
-              Start Classroom Quiz ({setupQuestions.length} Qs ·{' '}
-              {setupQuestions.reduce((s, q) => s + q.marks, 0)} Marks)
-            </span>
-          </button>
         </div>
-      </section>
-
-      {quizAttempts.length > 0 && (
-        <section className="bg-white border border-slate-200 rounded-xl overflow-hidden">
-          <div className="p-4 border-b border-slate-200 flex items-center gap-2">
-            <Award className="w-4 h-4 text-sky-700" aria-hidden="true" />
-            <h2 className="font-display text-sm font-semibold text-slate-900">
-              Recorded Classroom Quiz Scores (Saved Offline)
-            </h2>
-          </div>
-
-          <div className="overflow-x-auto">
-            <table className="w-full text-left border-collapse">
-              <thead>
-                <tr className="border-b border-slate-200 bg-slate-50 text-xs font-semibold text-slate-600">
-                  <th className="py-2.5 px-4">Quiz Scope</th>
-                  <th className="py-2.5 px-4 text-right">Questions</th>
-                  <th className="py-2.5 px-4 text-right">Score</th>
-                  <th className="py-2.5 px-4 text-right">Avg Time / Q</th>
-                  <th className="py-2.5 px-4 text-right">Date</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-slate-100 text-xs">
-                {quizAttempts.slice(0, 15).map((att) => (
-                  <tr key={att.id}>
-                    <td className="py-2.5 px-4 font-medium text-slate-900">
-                      {att.title}
-                    </td>
-                    <td className="py-2.5 px-4 text-right font-mono tabular-nums text-slate-600">
-                      {att.totalQuestions}
-                    </td>
-                    <td className="py-2.5 px-4 text-right font-mono font-semibold tabular-nums text-emerald-700">
-                      <span className="inline-flex items-center gap-1">
-                        <CheckCircle2 className="w-3.5 h-3.5" aria-hidden="true" />
-                        {att.scoredMarks}/{att.maxMarks}
-                      </span>
-                    </td>
-                    <td className="py-2.5 px-4 text-right font-mono tabular-nums text-slate-600">
-                      {formatDuration(att.avgSecondsPerQuestion)}
-                    </td>
-                    <td className="py-2.5 px-4 text-right font-mono tabular-nums text-slate-500">
-                      {new Date(att.completedAt).toLocaleDateString()}
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        </section>
       )}
     </div>
   );

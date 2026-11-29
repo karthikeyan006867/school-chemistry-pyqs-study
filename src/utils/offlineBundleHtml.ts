@@ -276,14 +276,14 @@ export function downloadStandaloneOfflineHtml(
                 }
                 var a = answers[q.id];
                 if (!a) {
-                  ansBox.textContent = 'Answer not pre-cached yet for this question before offline export. Click "Cache Answers Offline" in Paper Sync before downloading.';
+                  ansBox.textContent = 'Answer not cached for this question yet.';
                 } else {
                   var lines = [];
                   if (a.correctOption) lines.push('Correct Option: ' + a.correctOption);
                   if (a.shortAnswer) lines.push(a.shortAnswer);
-                  if (a.keyFormulaOrEquation) lines.push('Formula / Reaction: ' + a.keyFormulaOrEquation);
+                  if (a.keyFormulaOrEquation) lines.push(a.keyFormulaOrEquation);
                   if (a.explanationSteps && a.explanationSteps.length) {
-                    lines.push('Steps:\n- ' + a.explanationSteps.join('\n- '));
+                    lines.push(a.explanationSteps.map(function (s, i) { return (i + 1) + '. ' + s; }).join('\n'));
                   }
                   ansBox.textContent = lines.join('\n\n');
                 }

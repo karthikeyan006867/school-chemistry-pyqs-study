@@ -1,75 +1,96 @@
-import { ChevronDown, ChevronRight } from 'lucide-react';
-import { useState } from 'react';
-import { SUBJECT_BRANCHES, type ChemistrySubjectBranch } from '../types/chemistry';
+import { Atom, CheckCircle2, ChevronRight, Layers } from 'lucide-react';
+import { AnimatePresence, motion } from 'motion/react';
+import {
+  SUBJECT_BRANCHES,
+  type ChemistrySubjectBranch,
+  type ProgressMap,
+} from '../types/chemistry';
 import type { ChapterBucket } from '../utils/grouping';
-import { PWAInstallButton } from './PWAInstallButton';
 
 interface ChapterSidebarProps {
   chapters: ChapterBucket[];
   selectedBranch: ChemistrySubjectBranch | 'All';
   selectedChapter: string | null;
   selectedTopic: string | null;
+  progress: ProgressMap;
   onSelectBranch: (branch: ChemistrySubjectBranch | 'All') => void;
   onSelectChapter: (chapter: string | null) => void;
-  onSelectTopic: (chapter: string, topic: string) => void;
-  totalQuestions: number;
-  totalCompleted: number;
+  onSelectTopic: (chapter: string, topic: string | null) => void;
 }
+
+const BRANCH_STYLES: Record<
+  string,
+  {
+    active: string;
+    ring: string;
+    bar: string;
+    soft: string;
+    text: string;
+  }
+> = {
+  All: {
+    active: 'from-slate-800 to-indigo-900',
+    ring: 'border-indigo-400 bg-indigo-50/70',
+    bar: 'bg-indigo-600',
+    soft: 'bg-indigo-100 text-indigo-700',
+    text: 'text-indigo-700',
+  },
+  'Physical Chemistry': {
+    active: 'from-sky-500 to-blue-600',
+    ring: 'border-sky-400 bg-sky-50/75',
+    bar: 'bg-sky-500',
+    soft: 'bg-sky-100 text-sky-700',
+    text: 'text-sky-700',
+  },
+  'Inorganic Chemistry': {
+    active: 'from-violet-500 to-purple-600',
+    ring: 'border-violet-400 bg-violet-50/75',
+    bar: 'bg-violet-500',
+    soft: 'bg-violet-100 text-violet-700',
+    text: 'text-violet-700',
+  },
+  'Organic Chemistry': {
+    active: 'from-amber-500 to-rose-600',
+    ring: 'border-amber-400 bg-amber-50/75',
+    bar: 'bg-amber-500',
+    soft: 'bg-amber-100 text-amber-800',
+    text: 'text-amber-800',
+  },
+};
 
 export function ChapterSidebar({
   chapters,
   selectedBranch,
   selectedChapter,
   selectedTopic,
+  progress,
   onSelectBranch,
   onSelectChapter,
   onSelectTopic,
-  totalQuestions,
-  totalCompleted,
 }: ChapterSidebarProps) {
-  const [expandedChapters, setExpandedChapters] = useState<Record<string, boolean>>({});
+  const branches: Array<ChemistrySubjectBranch | 'All'> = [
+    'All',
+    ...SUBJECT_BRANCHES,
+  ];
 
-  const toggleExpand = (chapter: string) => {
-    setExpandedChapters((prev) => ({
-      ...prev,
-      [chapter]: !prev[chapter],
-    }));
-  };
-
-  const branchFilteredChapters =
+  const visibleChapters =
     selectedBranch === 'All'
       ? chapters
-      : chapters.filter((ch) => ch.branch === selectedBranch);
+      : chapters.filter((c) => c.branch === selectedBranch);
 
   return (
-    <aside className="no-print w-full lg:w-[280px] shrink-0 bg-white border border-slate-200 rounded-xl p-4 h-fit lg:sticky lg:top-22 space-y-4">
-      <div>
-        <div className="flex items-center justify-between pb-3 mb-3 border-b border-slate-200">
-          <h2 className="font-display text-sm font-semibold text-slate-900">
-            Subjects & Chapters
-          </h2>
-          <span className="font-mono text-xs text-slate-500 tabular-nums">
-            {totalCompleted}/{totalQuestions}
-          </span>
+    <div className="space-y-4">
+      {/* Branch Switcher */}
+      <div className="bg-white rounded-2xl p-4 border border-slate-200/90 shadow-xs space-y-3">
+        <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-slate-500">
+          <Atom className="w-4 h-4 text-sky-600" aria-hidden="true" />
+          <span>Subject Branches</span>
         </div>
 
-        <div className="grid grid-cols-2 gap-1 p-1 bg-slate-100 rounded-lg mb-3">
-          <button
-            type="button"
-            onClick={() => {
-              onSelectBranch('All');
-              onSelectChapter(null);
-            }}
-            className={`px-2 py-1 text-xs font-medium rounded-md transition-colors whitespace-nowrap truncate cursor-pointer ${
-              selectedBranch === 'All'
-                ? 'bg-white text-slate-900 shadow-xs'
-                : 'text-slate-600 hover:text-slate-900'
-            }`}
-          >
-            All Branches
-          </button>
-          {SUBJECT_BRANCHES.map((branch) => {
-            const shortLabel = branch.replace(' Chemistry', '');
+        <div className="grid grid-cols-2 gap-2">
+          {branches.map((branch) => {
+            const isSelected = selectedBranch === branch;
+            const style = BRANCH_STYLES[branch] ?? BRANCH_STYLES.All;
             return (
               <button
                 key={branch}
@@ -78,124 +99,158 @@ export function ChapterSidebar({
                   onSelectBranch(branch);
                   onSelectChapter(null);
                 }}
-                className={`px-2 py-1 text-xs font-medium rounded-md transition-colors whitespace-nowrap truncate cursor-pointer ${
-                  selectedBranch === branch
-                    ? 'bg-white text-slate-900 shadow-xs'
-                    : 'text-slate-600 hover:text-slate-900'
+                className={`min-h-[40px] px-3 py-2 rounded-xl text-left font-bold text-xs transition-all cursor-pointer ${
+                  isSelected
+                    ? `bg-gradient-to-r ${style.active} text-white shadow-sm`
+                    : 'bg-slate-50 hover:bg-slate-100 text-slate-700 border border-slate-200/80'
                 }`}
               >
-                {shortLabel}
+                <span className="block truncate">
+                  {branch === 'All' ? 'All Branches' : branch.replace(' Chemistry', '')}
+                </span>
               </button>
             );
           })}
         </div>
+      </div>
 
-        <button
-          type="button"
-          onClick={() => onSelectChapter(null)}
-          className={`w-full flex items-center justify-between px-3 py-2 rounded-lg text-left text-sm transition-colors mb-2 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-600 ${
-            selectedChapter === null
-              ? 'bg-sky-50 text-sky-900 font-semibold'
-              : 'text-slate-700 hover:bg-slate-50 font-medium'
-          }`}
-        >
-          <span className="truncate">
-            {selectedBranch === 'All' ? 'All Chapters' : `All ${selectedBranch}`}
-          </span>
-          <span className="font-mono text-xs text-slate-500 tabular-nums shrink-0 ml-2">
-            {branchFilteredChapters.reduce((s, c) => s + c.totalQuestions, 0)}
-          </span>
-        </button>
+      {/* Chapters & Topics Tree */}
+      <div className="bg-white rounded-2xl p-4 border border-slate-200/90 shadow-xs space-y-3">
+        <div className="flex items-center justify-between gap-2">
+          <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-slate-500">
+            <Layers className="w-4 h-4 text-indigo-600" aria-hidden="true" />
+            <span>Chapters & Topics</span>
+          </div>
+          {selectedChapter && (
+            <button
+              type="button"
+              onClick={() => onSelectChapter(null)}
+              className="text-xs font-bold text-sky-600 hover:text-sky-800 cursor-pointer whitespace-nowrap"
+            >
+              Show All
+            </button>
+          )}
+        </div>
 
-        {branchFilteredChapters.length === 0 ? (
-          <p className="text-xs text-slate-500 px-3 py-4">
-            No chapters extracted yet for this branch.
-          </p>
-        ) : (
-          <ul className="space-y-1 max-h-[calc(100vh-340px)] overflow-y-auto pr-1">
-            {branchFilteredChapters.map((ch, idx) => {
-              const isChapterActive =
-                selectedChapter === ch.chapter && selectedTopic === null;
-              const isExpanded =
-                expandedChapters[ch.chapter] ?? selectedChapter === ch.chapter;
+        <div className="space-y-2 max-h-[62vh] overflow-y-auto chem-scroll pr-1">
+          {visibleChapters.map((ch) => {
+            const isChSelected = selectedChapter === ch.chapter;
+            const style = BRANCH_STYLES[ch.branch] ?? BRANCH_STYLES.All;
+            const completedCount = ch.topics.reduce(
+              (acc, t) =>
+                acc + t.questions.filter((q) => Boolean(progress[q.id]?.completed)).length,
+              0,
+            );
+            const pct =
+              ch.totalQuestions > 0
+                ? Math.round((completedCount / ch.totalQuestions) * 100)
+                : 0;
+            const allDone = completedCount === ch.totalQuestions && ch.totalQuestions > 0;
 
-              return (
-                <li key={ch.chapter}>
-                  <div className="flex items-center gap-1">
-                    <button
-                      type="button"
-                      aria-label={
-                        isExpanded ? `Collapse ${ch.chapter}` : `Expand ${ch.chapter}`
-                      }
-                      onClick={() => toggleExpand(ch.chapter)}
-                      className="p-1.5 text-slate-400 hover:text-slate-700 rounded cursor-pointer shrink-0"
-                    >
-                      {isExpanded ? (
-                        <ChevronDown className="w-3.5 h-3.5" aria-hidden="true" />
-                      ) : (
-                        <ChevronRight className="w-3.5 h-3.5" aria-hidden="true" />
+            return (
+              <div
+                key={ch.chapter}
+                className={`rounded-xl border transition-all overflow-hidden ${
+                  isChSelected
+                    ? style.ring
+                    : 'border-slate-200/90 hover:border-slate-300 bg-white'
+                }`}
+              >
+                <button
+                  type="button"
+                  onClick={() => onSelectChapter(isChSelected ? null : ch.chapter)}
+                  className="w-full min-h-[44px] flex flex-col gap-1.5 p-3 text-left cursor-pointer"
+                >
+                  <div className="flex items-center justify-between gap-2 w-full">
+                    <span className="font-bold text-xs sm:text-sm text-slate-900 leading-snug">
+                      {ch.chapter}
+                    </span>
+                    <div className="flex items-center gap-1.5 shrink-0">
+                      {allDone && (
+                        <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" aria-hidden="true" />
                       )}
-                    </button>
-
-                    <button
-                      type="button"
-                      onClick={() => {
-                        onSelectChapter(ch.chapter);
-                        if (!isExpanded) toggleExpand(ch.chapter);
-                      }}
-                      className={`flex-1 min-w-0 flex items-center justify-between px-2 py-1.5 rounded-lg text-left text-sm transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-600 ${
-                        isChapterActive
-                          ? 'bg-sky-50 text-sky-900 font-semibold'
-                          : selectedChapter === ch.chapter
-                            ? 'text-slate-900 font-semibold'
-                            : 'text-slate-700 hover:bg-slate-50'
-                      }`}
-                    >
-                      <span className="truncate">
-                        {String(idx + 1).padStart(2, '0')}. {ch.chapter}
+                      <span className="text-[11px] font-mono text-slate-600 tabular-nums">
+                        {completedCount}/{ch.totalQuestions}
                       </span>
-                      <span className="font-mono text-xs text-slate-500 tabular-nums shrink-0 ml-2">
-                        {ch.completedCount}/{ch.totalQuestions}
-                      </span>
-                    </button>
+                      <ChevronRight
+                        className={`w-4 h-4 text-slate-400 transition-transform ${
+                          isChSelected ? `rotate-90 ${style.text}` : ''
+                        }`}
+                        aria-hidden="true"
+                      />
+                    </div>
                   </div>
 
-                  {isExpanded && (
-                    <ul className="ml-6 mt-1 mb-2 pl-2 border-l border-slate-200 space-y-0.5">
+                  {/* Vivid branch progress track */}
+                  <div className="w-full h-1 bg-slate-100 rounded-full overflow-hidden">
+                    <div
+                      className={`h-full transition-all duration-300 ${
+                        allDone ? 'bg-emerald-500' : style.bar
+                      }`}
+                      style={{ width: `${pct}%` }}
+                    />
+                  </div>
+                </button>
+
+                <AnimatePresence initial={false}>
+                  {isChSelected && (
+                    <motion.div
+                      initial={{ opacity: 0, height: 0 }}
+                      animate={{ opacity: 1, height: 'auto' }}
+                      exit={{ opacity: 0, height: 0 }}
+                      transition={{ duration: 0.18 }}
+                      className="px-3 pb-3 pt-1.5 space-y-1.5 border-t border-slate-200/70 bg-white/80"
+                    >
+                      <button
+                        type="button"
+                        onClick={() => onSelectTopic(ch.chapter, null)}
+                        className={`w-full min-h-[36px] text-left px-2.5 py-1.5 rounded-lg text-xs font-bold transition-colors cursor-pointer ${
+                          selectedTopic === null
+                            ? `bg-gradient-to-r ${style.active} text-white shadow-xs`
+                            : 'text-slate-700 hover:bg-slate-100'
+                        }`}
+                      >
+                        All Topics ({ch.totalQuestions} Questions)
+                      </button>
+
                       {ch.topics.map((tp) => {
-                        const isTopicActive =
-                          selectedChapter === ch.chapter && selectedTopic === tp.topic;
+                        const isTopicSelected = selectedTopic === tp.topic;
+                        const doneInTopic = tp.questions.filter(
+                          (q) => Boolean(progress[q.id]?.completed),
+                        ).length;
+
                         return (
-                          <li key={tp.topic}>
-                            <button
-                              type="button"
-                              onClick={() => onSelectTopic(ch.chapter, tp.topic)}
-                              className={`w-full flex items-center justify-between px-2 py-1.5 rounded-md text-left text-xs transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-600 ${
-                                isTopicActive
-                                  ? 'bg-sky-50 text-sky-900 font-semibold'
-                                  : 'text-slate-600 hover:text-slate-900 hover:bg-slate-50'
+                          <button
+                            key={tp.topic}
+                            type="button"
+                            onClick={() => onSelectTopic(ch.chapter, tp.topic)}
+                            className={`w-full min-h-[36px] flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-lg text-xs font-medium transition-colors cursor-pointer ${
+                              isTopicSelected
+                                ? `bg-gradient-to-r ${style.active} text-white font-bold shadow-xs`
+                                : 'text-slate-700 hover:bg-slate-100'
+                            }`}
+                          >
+                            <span className="truncate text-left">{tp.topic}</span>
+                            <span
+                              className={`text-[10px] font-mono px-1.5 py-0.5 rounded tabular-nums shrink-0 ${
+                                isTopicSelected
+                                  ? 'bg-white/20 text-white'
+                                  : 'bg-slate-100 text-slate-600'
                               }`}
                             >
-                              <span className="truncate">{tp.topic}</span>
-                              <span className="font-mono text-[11px] text-slate-500 tabular-nums shrink-0 ml-2">
-                                {tp.completedCount}/{tp.questions.length}
-                              </span>
-                            </button>
-                          </li>
+                              {doneInTopic}/{tp.questions.length}
+                            </span>
+                          </button>
                         );
                       })}
-                    </ul>
+                    </motion.div>
                   )}
-                </li>
-              );
-            })}
-          </ul>
-        )}
+                </AnimatePresence>
+              </div>
+            );
+          })}
+        </div>
       </div>
-
-      <div className="pt-3 border-t border-slate-200 flex justify-center">
-        <PWAInstallButton />
-      </div>
-    </aside>
+    </div>
   );
 }

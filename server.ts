@@ -47,6 +47,20 @@ async function startServer() {
     });
   });
 
+  app.get('/api/answers/prebake/status', (_req, res) => {
+    res.json(chemistryStore.getPrebakeStatus());
+  });
+
+  app.post('/api/answers/prebake', async (_req, res) => {
+    try {
+      const result = await chemistryStore.startAnswerPrebake();
+      res.status(202).json(result);
+    } catch (err) {
+      const message = err instanceof Error ? err.message : 'Failed to start answer prebake';
+      res.status(500).json({ error: message });
+    }
+  });
+
   app.post('/api/questions/:questionId/answer', async (req, res) => {
     const { questionId } = req.params;
     if (!questionId || typeof questionId !== 'string') {
@@ -158,7 +172,10 @@ async function startServer() {
   });
 
   app.get('/downloads/ChemBank12-offline.apk', (_req, res) => {
-    const filePath = getApkFilePath();
+    let filePath = getApkFilePath();
+    if (!fs.existsSync(filePath)) {
+      filePath = path.resolve(process.cwd(), 'public', 'downloads', 'ChemBank12-offline.apk');
+    }
     if (!fs.existsSync(filePath)) {
       res.status(404).json({ error: 'APK has not been built yet.' });
       return;

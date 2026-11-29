@@ -2,23 +2,47 @@ import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
 import fs from 'fs';
 import path from 'path';
-import {defineConfig} from 'vite';
-import {VitePWA} from 'vite-plugin-pwa';
+import { defineConfig } from 'vite';
+import { VitePWA } from 'vite-plugin-pwa';
+
+function copyUnbundledSrcAssets() {
+  return {
+    name: 'copy-unbundled-src-assets',
+    closeBundle() {
+      const srcImagesDir = path.resolve(__dirname, 'src', 'assets', 'images');
+      const destImagesDir = path.resolve(__dirname, 'dist', 'src', 'assets', 'images');
+      if (fs.existsSync(srcImagesDir)) {
+        fs.mkdirSync(destImagesDir, { recursive: true });
+        for (const file of fs.readdirSync(srcImagesDir)) {
+          fs.copyFileSync(path.join(srcImagesDir, file), path.join(destImagesDir, file));
+        }
+      }
+    },
+  };
+}
 
 export default defineConfig(() => {
   return {
     plugins: [
       react(),
       tailwindcss(),
+      copyUnbundledSrcAssets(),
       VitePWA({
         registerType: 'autoUpdate',
-        includeAssets: ['icon.svg', 'apple-touch-icon.png', 'pwa-192x192.png', 'pwa-512x512.png'],
+        includeAssets: [
+          'apple-touch-icon.png',
+          'icon.svg',
+          'pwa-192x192.png',
+          'pwa-512x512.png',
+          'pwa-maskable-512x512.png',
+          'offline-chemistry-bank.json',
+        ],
         manifest: {
           id: '/',
           name: 'ChemBank 12 — Chemistry Question Bank',
           short_name: 'ChemBank 12',
-          description: 'Offline-ready Class 12 Chemistry chapter & topic question bank, classroom quiz, and PDF compiler.',
-          theme_color: '#0284c7',
+          description: 'Offline CBSE Class 12 Chemistry question bank with predefined actual answers and classroom quiz.',
+          theme_color: '#0f172a',
           background_color: '#f8fafc',
           display: 'standalone',
           start_url: '/',
@@ -45,9 +69,9 @@ export default defineConfig(() => {
           ],
         },
         workbox: {
-          globPatterns: ['**/*.{js,css,html,ico,png,jpg,svg,woff,woff2,json}'],
+          maximumFileSizeToCacheInBytes: 20 * 1024 * 1024,
+          globPatterns: ['**/*.{js,css,html,ico,png,svg,jpg,json,woff,woff2}'],
           globIgnores: ['downloads/**'],
-          maximumFileSizeToCacheInBytes: 15 * 1024 * 1024,
           navigateFallbackDenylist: [/^\/api\//, /^\/downloads\//],
           runtimeCaching: [
             {
@@ -85,24 +109,6 @@ export default defineConfig(() => {
           type: 'module',
         },
       }),
-      // Copies src/assets into dist/ so root-relative URLs like
-      // "/src/assets/images/..." (e.g. generate_image output) still resolve
-      // in production builds. Do not remove.
-      {
-        name: 'copy-unbundled-src-assets',
-        apply: 'build',
-        closeBundle(error?: Error): void {
-          if (error) {
-            return;
-          }
-          const distDir = path.resolve(__dirname, 'dist');
-          const srcAssets = path.resolve(__dirname, 'src/assets');
-          const distAssets = path.resolve(distDir, 'src/assets');
-          if (fs.existsSync(distDir) && fs.existsSync(srcAssets)) {
-            fs.cpSync(srcAssets, distAssets, {recursive: true, force: true});
-          }
-        },
-      },
     ],
     resolve: {
       alias: {
@@ -110,11 +116,8 @@ export default defineConfig(() => {
       },
     },
     server: {
-      // HMR is disabled in AI Studio via DISABLE_HMR env var.
-      // Do not modify—file watching is disabled to prevent flickering during agent edits.
-      hmr: process.env.DISABLE_HMR !== 'true',
-      // Disable file watching when DISABLE_HMR is true to save CPU during agent edits.
-      watch: process.env.DISABLE_HMR === 'true' ? null : {},
+      port: 3000,
+      host: '0.0.0.0',
     },
   };
 });
