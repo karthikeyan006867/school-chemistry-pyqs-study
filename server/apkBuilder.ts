@@ -128,15 +128,25 @@ export async function buildOfflineApk(): Promise<ApkBuildStatus> {
     }
 
     const rootDir = process.cwd();
+    const publicDownloadsDir = path.resolve(rootDir, 'public', 'downloads');
+    fs.rmSync(publicDownloadsDir, { recursive: true, force: true });
+
+    const localPropsPath = path.join(ANDROID_DIR, 'local.properties');
+    fs.writeFileSync(localPropsPath, `sdk.dir=${androidHome}\n`, 'utf8');
+
     await runCommandStep('npm', ['run', 'build'], rootDir, extraEnv);
     await runCommandStep('npx', ['cap', 'sync', 'android'], rootDir, extraEnv);
-    await runCommandStep('./gradlew', ['assembleDebug', '--no-daemon'], ANDROID_DIR, extraEnv);
+    await runCommandStep(
+      './gradlew',
+      ['assembleDebug', '--no-daemon', '--max-workers=1'],
+      ANDROID_DIR,
+      extraEnv,
+    );
 
     if (!fs.existsSync(GRADLE_APK_PATH)) {
       throw new Error('Gradle finished without producing app-debug.apk');
     }
 
-    const publicDownloadsDir = path.resolve(process.cwd(), 'public', 'downloads');
     if (!fs.existsSync(DOWNLOADS_DIR)) {
       fs.mkdirSync(DOWNLOADS_DIR, { recursive: true });
     }

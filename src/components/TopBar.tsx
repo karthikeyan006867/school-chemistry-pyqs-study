@@ -38,6 +38,10 @@ export function TopBar({
   onDownloadCompiledPdf,
 }: TopBarProps) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const isNativeAndroid =
+    typeof window !== 'undefined' &&
+    Boolean((window as { Capacitor?: { isNativePlatform?: () => boolean } }).Capacitor?.isNativePlatform?.());
+  const apkHref = `${apkStatus?.url || '/downloads/ChemBank12-offline.apk'}?v=${encodeURIComponent(apkStatus?.builtAt || 'latest')}`;
 
   const tabs: Array<{
     id: ActiveWorkspaceTab;
@@ -131,10 +135,10 @@ export function TopBar({
         <div className="flex items-center gap-2 shrink-0">
           {/* Quick single-line mobile tab buttons right in bar for thumb switching? Compact Drawer keeps height < 15% and avoids crowding */}
           <div className="hidden sm:flex items-center gap-2">
-            <PWAInstallButton />
-            {apkStatus?.ready && (
+            {!isNativeAndroid && <PWAInstallButton apkHref={apkHref} />}
+            {!isNativeAndroid && (
               <a
-                href={apkStatus.url}
+                href={apkHref}
                 download="ChemBank12-offline.apk"
                 className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-bold text-white bg-gradient-to-r from-emerald-500 to-teal-600 rounded-xl hover:from-emerald-600 hover:to-teal-700 shadow-sm whitespace-nowrap shrink-0 transition-transform active:scale-95"
               >
@@ -219,7 +223,7 @@ export function TopBar({
               })}
             </div>
 
-            <div className="grid grid-cols-2 gap-2 pt-1">
+            <div className={`grid gap-2 pt-1 ${isNativeAndroid ? 'grid-cols-1' : 'grid-cols-2'}`}>
               <button
                 type="button"
                 onClick={() => {
@@ -233,20 +237,24 @@ export function TopBar({
                 <span>Compile PDF</span>
               </button>
 
-              <a
-                href={apkStatus?.url || '/downloads/ChemBank12-offline.apk'}
-                download="ChemBank12-offline.apk"
-                onClick={() => setMobileMenuOpen(false)}
-                className="min-h-[44px] flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold text-white bg-gradient-to-r from-emerald-500 to-teal-600"
-              >
-                <Download className="w-4 h-4" aria-hidden="true" />
-                <span>Download APK</span>
-              </a>
+              {!isNativeAndroid && (
+                <a
+                  href={apkHref}
+                  download="ChemBank12-offline.apk"
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="min-h-[44px] flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold text-white bg-gradient-to-r from-emerald-500 to-teal-600"
+                >
+                  <Download className="w-4 h-4" aria-hidden="true" />
+                  <span>Download APK</span>
+                </a>
+              )}
             </div>
 
-            <div className="pt-1 flex justify-center">
-              <PWAInstallButton />
-            </div>
+            {!isNativeAndroid && (
+              <div className="pt-1 flex justify-center">
+                <PWAInstallButton apkHref={apkHref} />
+              </div>
+            )}
           </motion.div>
         )}
       </AnimatePresence>

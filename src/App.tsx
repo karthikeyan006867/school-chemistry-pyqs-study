@@ -719,14 +719,19 @@ export default function App() {
                       <span>Timer</span>
                     </button>
 
-                    <a
-                      href={apkStatus?.url || '/downloads/ChemBank12-offline.apk'}
-                      download="ChemBank12-offline.apk"
-                      className="min-h-[34px] inline-flex items-center gap-1.5 px-3 py-1 rounded-xl text-xs font-bold text-white bg-gradient-to-r from-emerald-500 to-teal-600 hover:brightness-105 whitespace-nowrap shadow-xs"
-                    >
-                      <Smartphone className="w-3.5 h-3.5" aria-hidden="true" />
-                      <span>Offline APK</span>
-                    </a>
+                    {!(
+                      typeof window !== 'undefined' &&
+                      Boolean((window as { Capacitor?: { isNativePlatform?: () => boolean } }).Capacitor?.isNativePlatform?.())
+                    ) && (
+                      <a
+                        href={`${apkStatus?.url || '/downloads/ChemBank12-offline.apk'}?v=${encodeURIComponent(apkStatus?.builtAt || 'latest')}`}
+                        download="ChemBank12-offline.apk"
+                        className="min-h-[34px] inline-flex items-center gap-1.5 px-3 py-1 rounded-xl text-xs font-bold text-white bg-gradient-to-r from-emerald-500 to-teal-600 hover:brightness-105 whitespace-nowrap shadow-xs"
+                      >
+                        <Smartphone className="w-3.5 h-3.5" aria-hidden="true" />
+                        <span>Offline APK</span>
+                      </a>
+                    )}
 
                     <button
                       type="button"

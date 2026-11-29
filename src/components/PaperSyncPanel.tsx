@@ -253,7 +253,7 @@ export function PaperSyncPanel({
           <div className="flex flex-wrap items-center gap-2">
             {apkStatus?.ready && (
               <a
-                href={apkStatus.url}
+                href={`${apkStatus.url}?v=${encodeURIComponent(apkStatus.builtAt || 'latest')}`}
                 download="ChemBank12-offline.apk"
                 className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold text-white bg-emerald-600 rounded-lg hover:bg-emerald-700 whitespace-nowrap shrink-0"
               >

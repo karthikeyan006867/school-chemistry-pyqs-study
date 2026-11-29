@@ -180,6 +180,8 @@ async function startServer() {
       res.status(404).json({ error: 'APK has not been built yet.' });
       return;
     }
+    res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate, proxy-revalidate');
+    res.setHeader('Pragma', 'no-cache');
     res.setHeader('Content-Type', 'application/vnd.android.package-archive');
     res.setHeader('Content-Disposition', 'attachment; filename="ChemBank12-offline.apk"');
     res.sendFile(filePath);

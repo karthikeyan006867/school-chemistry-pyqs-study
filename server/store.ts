@@ -174,7 +174,10 @@ class ChemistryStore {
         };
       }
 
-      if (cached && cached.etag === item.etag) {
+      if (cached && (cached.etag === item.etag || (cached.etag === 'recovered' && cached.questions.length > 0))) {
+        if (cached.etag === 'recovered') {
+          cached.etag = item.etag;
+        }
         return {
           ...item,
           status: 'extracted',
@@ -497,6 +500,8 @@ class ChemistryStore {
   async autoStartAllStandard(): Promise<void> {
     const apiKey = process.env.GEMINI_API_KEY?.trim();
     if (!apiKey || apiKey === 'MY_GEMINI_API_KEY') return;
+    // All questions & answers are already bundled offline; avoid background API calls on boot.
+    if (this.getAllQuestions().length > 0) return;
     if (this.batchState.active) return;
 
     try {
@@ -619,6 +624,10 @@ class ChemistryStore {
               consecutiveRateLimits = 0;
             }
 
+            const isAuthError =
+              message.toLowerCase().includes('api key') ||
+              message.toLowerCase().includes('gemini_api_key');
+
             const retryableSweep =
               (isRateLimit ||
                 message.toLowerCase().includes('temporary service error') ||
@@ -643,9 +652,9 @@ class ChemistryStore {
                   status: 'pending',
                 },
               });
-            } else if (isRateLimit && consecutiveRateLimits >= 5) {
+            } else if ((isRateLimit && consecutiveRateLimits >= 5) || isAuthError) {
               console.log(
-                `[Extract] Pausing background sync cleanly after sustained API quota limit.`,
+                `[Extract] Pausing batch cleanly (${isAuthError ? 'API key unavailable' : 'API quota limit'}).`,
               );
               this.cancelRequested = true;
               delete this.paperErrors[paper.id];
@@ -656,6 +665,7 @@ class ChemistryStore {
                   ...paper,
                   status: 'pending',
                 },
+                error: isAuthError ? message : undefined,
               });
               break;
             } else {
