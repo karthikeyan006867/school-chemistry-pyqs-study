@@ -1,4 +1,4 @@
-import { Atom, CheckCircle2, ChevronRight, Layers } from 'lucide-react';
+import { Atom, CheckCircle2, ChevronRight, Flag, Layers } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
 import {
   SUBJECT_BRANCHES,
@@ -141,6 +141,11 @@ export function ChapterSidebar({
                 acc + t.questions.filter((q) => Boolean(progress[q.id]?.completed)).length,
               0,
             );
+            const flaggedInChapter = ch.topics.reduce(
+              (acc, t) =>
+                acc + t.questions.filter((q) => Boolean(progress[q.id]?.flagged)).length,
+              0,
+            );
             const pct =
               ch.totalQuestions > 0
                 ? Math.round((completedCount / ch.totalQuestions) * 100)
@@ -166,6 +171,12 @@ export function ChapterSidebar({
                       {ch.chapter}
                     </span>
                     <div className="flex items-center gap-1.5 shrink-0">
+                      {flaggedInChapter > 0 && (
+                        <span className="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-md bg-amber-100 text-amber-800 text-[10px] font-mono font-bold tabular-nums">
+                          <Flag className="w-2.5 h-2.5 fill-amber-500 text-amber-600" aria-hidden="true" />
+                          <span>{flaggedInChapter}</span>
+                        </span>
+                      )}
                       {allDone && (
                         <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" aria-hidden="true" />
                       )}

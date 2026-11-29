@@ -77,26 +77,29 @@ define(['./workbox-afac4cd2'], (function (workbox) { 'use strict';
    * See https://goo.gl/S9QRab
    */
   workbox.precacheAndRoute([{
+    "url": "registerSW.js",
+    "revision": "1872c500de691dce40960bb85481de07"
+  }, {
     "url": "pwa-maskable-512x512.png",
-    "revision": "81235612d68771e8ab1002afe2f82d5e"
+    "revision": "af1d0b74873eb6f157f5ee6ebc9a7f50"
   }, {
     "url": "pwa-512x512.png",
-    "revision": "0b510e91d58b055de06c8ff3cd1bedf5"
+    "revision": "fd0a4bc7e60b7f423b036129fa60cb8b"
   }, {
     "url": "pwa-192x192.png",
-    "revision": "20f0aa92fd714ff13489deb0ca8f1e46"
+    "revision": "97b083221876006d126ec607a4169f3a"
   }, {
     "url": "offline-chemistry-bank.json",
-    "revision": "7a470c3da6e42d2e77616b0bd3350131"
+    "revision": "ac6d05cef9992b19984c275a2b607c9e"
   }, {
     "url": "index.html",
-    "revision": "c294c47cd6b807de44b875d5f40be70b"
+    "revision": "15bfc0e19dc4f5b3d772536cc8518807"
   }, {
     "url": "icon.svg",
     "revision": "92fac175d529d3422b0e89f85d803ad1"
   }, {
     "url": "apple-touch-icon.png",
-    "revision": "4904bb9c8b8cfe09f07034e5b2210307"
+    "revision": "a1b452a6af0fb07d1cbb92603d09acdb"
   }, {
     "url": "src/assets/images/chem_solutions_electrochemistry_1795875420213.jpg",
     "revision": "ccba6b12308b233103b9de3bfef8d082"
@@ -116,41 +119,41 @@ define(['./workbox-afac4cd2'], (function (workbox) { 'use strict';
     "url": "src/assets/images/chem_aldehydes_ketones_1795875422669.jpg",
     "revision": "eba1c1dd55d66a9b65f10e7797ee9204"
   }, {
-    "url": "assets/workbox-window.prod.es5-Bd17z0YL.js",
-    "revision": null
-  }, {
     "url": "assets/purify.es-BQJV6A36.js",
     "revision": null
   }, {
-    "url": "assets/index.es-DfjY03dY.js",
+    "url": "assets/index.es-D9nxSfnY.js",
     "revision": null
   }, {
-    "url": "assets/index-Dwqyzagh.js",
+    "url": "assets/index-jaUEbpSb.css",
     "revision": null
   }, {
-    "url": "assets/index-2vovtd_Z.css",
+    "url": "assets/index-CGmocSjc.js",
     "revision": null
   }, {
-    "url": "assets/html2canvas-RcALBx5h.js",
+    "url": "assets/html2canvas-XKg5gndh.js",
     "revision": null
   }, {
     "url": "apple-touch-icon.png",
-    "revision": "4904bb9c8b8cfe09f07034e5b2210307"
+    "revision": "a1b452a6af0fb07d1cbb92603d09acdb"
   }, {
     "url": "icon.svg",
     "revision": "92fac175d529d3422b0e89f85d803ad1"
   }, {
+    "url": "offline-chemistry-bank.json",
+    "revision": "ac6d05cef9992b19984c275a2b607c9e"
+  }, {
     "url": "pwa-192x192.png",
-    "revision": "20f0aa92fd714ff13489deb0ca8f1e46"
+    "revision": "97b083221876006d126ec607a4169f3a"
   }, {
     "url": "pwa-512x512.png",
-    "revision": "0b510e91d58b055de06c8ff3cd1bedf5"
+    "revision": "fd0a4bc7e60b7f423b036129fa60cb8b"
   }, {
     "url": "pwa-maskable-512x512.png",
-    "revision": "81235612d68771e8ab1002afe2f82d5e"
+    "revision": "af1d0b74873eb6f157f5ee6ebc9a7f50"
   }, {
     "url": "manifest.webmanifest",
-    "revision": "f2a76ac903d1f6c92b22736e88e1a4c6"
+    "revision": "c834e8f40aab3d6d209b12233574cae8"
   }], {});
   workbox.cleanupOutdatedCaches();
   workbox.registerRoute(new workbox.NavigationRoute(workbox.createHandlerBoundToURL("index.html"), {

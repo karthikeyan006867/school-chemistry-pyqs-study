@@ -4,10 +4,13 @@ import {
   Download,
   FileDown,
   Filter,
+  Flag,
   Layers,
+  Play,
   RotateCcw,
   Search,
   Smartphone,
+  Trash2,
   X,
 } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
@@ -85,6 +88,67 @@ export default function App() {
   // Mobile drawers & utility toggles
   const [mobileChapterDrawerOpen, setMobileChapterDrawerOpen] = useState(false);
   const [showTimerDeck, setShowTimerDeck] = useState(false);
+  const [quizFlaggedOnly, setQuizFlaggedOnly] = useState(false);
+  const [confirmClearFlags, setConfirmClearFlags] = useState(false);
+  const [focusedQuestionId, setFocusedQuestionId] = useState<string | null>(null);
+
+  const applyNavigationTarget = useCallback((rawTarget: string | null) => {
+    if (!rawTarget) return;
+    try {
+      const qs = rawTarget.includes('?') ? rawTarget.slice(rawTarget.indexOf('?')) : rawTarget;
+      const params = new URLSearchParams(qs);
+      const tab = params.get('tab');
+      const status = params.get('status');
+      const qid = params.get('qid');
+
+      if (tab === 'quiz' || tab === 'sync' || tab === 'bank') {
+        setActiveTab(tab);
+      }
+      if (status === 'flagged' || status === 'completed' || status === 'remaining' || status === 'all') {
+        setActiveTab('bank');
+        setSelectedBranch('All');
+        setSelectedChapter(null);
+        setSelectedTopic(null);
+        setSelectedYear('all');
+        setSelectedExam('all');
+        setSelectedType('All');
+        setSearchQuery('');
+        setFocusedQuestionId(null);
+        setStatusFilter(status);
+      }
+      if (qid) {
+        setActiveTab('bank');
+        setSelectedBranch('All');
+        setSelectedChapter(null);
+        setSelectedTopic(null);
+        setSelectedYear('all');
+        setSelectedExam('all');
+        setSelectedType('All');
+        setStatusFilter('all');
+        setSearchQuery('');
+        setFocusedQuestionId(qid);
+      }
+    } catch {
+      // ignore malformed route
+    }
+  }, []);
+
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    applyNavigationTarget(window.location.search);
+    const nativeRoute = (
+      window as { ChemBankNative?: { consumePendingRoute?: () => string } }
+    ).ChemBankNative?.consumePendingRoute?.();
+    if (nativeRoute) {
+      applyNavigationTarget(nativeRoute);
+    }
+    const handler = (ev: Event) => {
+      const detail = (ev as CustomEvent<string>).detail;
+      applyNavigationTarget(detail);
+    };
+    window.addEventListener('chembank-navigate', handler);
+    return () => window.removeEventListener('chembank-navigate', handler);
+  }, [applyNavigationTarget]);
 
   // 1. Offline-first bootstrap (IndexedDB + bundled offline-chemistry-bank.json)
   useEffect(() => {
@@ -379,6 +443,10 @@ export default function App() {
   }, [questions, progress]);
 
   const filteredQuestions = useMemo(() => {
+    if (focusedQuestionId) {
+      const exact = questions.filter((q) => q.id === focusedQuestionId);
+      if (exact.length > 0) return exact;
+    }
     const qLower = searchQuery.trim().toLowerCase();
     return questions.filter((q) => {
       if (selectedBranch !== 'All' && getChapterBranch(q.chapter) !== selectedBranch) {
@@ -404,6 +472,7 @@ export default function App() {
       return true;
     });
   }, [
+    focusedQuestionId,
     questions,
     selectedBranch,
     selectedChapter,
@@ -421,6 +490,7 @@ export default function App() {
   useEffect(() => {
     setVisibleLimit(PAGE_SIZE);
   }, [
+    focusedQuestionId,
     selectedBranch,
     selectedChapter,
     selectedTopic,
@@ -444,36 +514,87 @@ export default function App() {
     () => questions.filter((q) => Boolean(progress[q.id]?.flagged)).length,
     [questions, progress],
   );
+  const flaggedBreakdown = useMemo(() => {
+    let pending = 0;
+    let done = 0;
+    let physical = 0;
+    let inorganic = 0;
+    let organic = 0;
+    for (const q of questions) {
+      const p = progress[q.id];
+      if (!p?.flagged) continue;
+      if (p.completed) done += 1;
+      else pending += 1;
+      const b = getChapterBranch(q.chapter);
+      if (b === 'Physical Chemistry') physical += 1;
+      else if (b === 'Inorganic Chemistry') inorganic += 1;
+      else organic += 1;
+    }
+    return { total: pending + done, pending, done, physical, inorganic, organic };
+  }, [questions, progress]);
   const remainingCount = questions.length - completedCount;
 
-  const hasActiveFilters =
+  // Sync live stats to Android home-screen widget when inside APK
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const bridge = (
+      window as {
+        ChemBankNative?: { syncProgress?: (done: number, flagged: number, total: number) => void };
+      }
+    ).ChemBankNative;
+    bridge?.syncProgress?.(completedCount, flaggedCount, questions.length);
+  }, [completedCount, flaggedCount, questions.length]);
+
+  const hasNonStatusFilters =
+    focusedQuestionId !== null ||
     selectedBranch !== 'All' ||
     selectedChapter !== null ||
     selectedTopic !== null ||
     selectedYear !== 'all' ||
     selectedExam !== 'all' ||
     selectedType !== 'All' ||
-    statusFilter !== 'all' ||
     searchQuery.trim().length > 0;
 
-  const resetAllFilters = () => {
+  const hasActiveFilters = hasNonStatusFilters || statusFilter !== 'all';
+
+  const clearNonStatusFilters = () => {
+    setFocusedQuestionId(null);
     setSelectedBranch('All');
     setSelectedChapter(null);
     setSelectedTopic(null);
     setSelectedYear('all');
     setSelectedExam('all');
     setSelectedType('All');
-    setStatusFilter('all');
     setSearchQuery('');
+  };
+
+  const resetAllFilters = () => {
+    clearNonStatusFilters();
+    setStatusFilter('all');
+  };
+
+  const handleClearAllFlags = () => {
+    setProgress((prev) => {
+      const next: ProgressMap = {};
+      for (const [id, rec] of Object.entries(prev)) {
+        next[id] = { ...rec, flagged: false };
+      }
+      void offlineDb.saveProgress(next);
+      return next;
+    });
+    setConfirmClearFlags(false);
   };
 
   const handleDownloadCompiledPdf = () => {
     const groupedFiltered = groupQuestionsByChapterAndTopic(filteredQuestions, progress);
     compileChemistryPdf({
       chapters: groupedFiltered.length > 0 ? groupedFiltered : chapterBuckets,
-      title: selectedChapter
-        ? `Class 12 Chemistry — ${selectedChapter}`
-        : 'Class 12 Chemistry — Complete Question Bank',
+      title:
+        statusFilter === 'flagged'
+          ? 'Class 12 Chemistry — Flagged Revision Questions'
+          : selectedChapter
+            ? `Class 12 Chemistry — ${selectedChapter}`
+            : 'Class 12 Chemistry — Complete Question Bank',
     });
   };
 
@@ -516,6 +637,9 @@ export default function App() {
           <ClassroomQuizView
             questions={questions}
             answers={answers}
+            progress={progress}
+            initialFlaggedOnly={quizFlaggedOnly}
+            onConsumeInitialFlaggedOnly={() => setQuizFlaggedOnly(false)}
             quizAttempts={quizAttempts}
             onSaveAttempt={handleSaveQuizAttempt}
           />
@@ -774,6 +898,120 @@ export default function App() {
                 <PracticeTimerDeck onClose={() => setShowTimerDeck(false)} />
               )}
 
+              {/* Focused Question Banner (when opened directly from Android Widget) */}
+              {focusedQuestionId && (
+                <div className="bg-indigo-50 border border-indigo-200 rounded-2xl px-4 py-3 flex flex-wrap items-center justify-between gap-2 text-xs">
+                  <span className="font-semibold text-indigo-900">
+                    Viewing pinned question opened from home widget
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => setFocusedQuestionId(null)}
+                    className="px-3 py-1 rounded-lg bg-indigo-600 text-white font-bold cursor-pointer"
+                  >
+                    Show Full Question Bank
+                  </button>
+                </div>
+              )}
+
+              {/* Dedicated Flagged Question Revision Area */}
+              {statusFilter === 'flagged' && flaggedBreakdown.total > 0 && (
+                <section
+                  aria-label="Flagged Revision Area"
+                  className="bg-gradient-to-br from-amber-50 via-orange-50/70 to-white border border-amber-300 rounded-2xl sm:rounded-3xl p-4 sm:p-5 shadow-xs space-y-3"
+                >
+                  <div className="flex flex-wrap items-start justify-between gap-3">
+                    <div className="space-y-1">
+                      <div className="inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-amber-800">
+                        <Flag className="w-4 h-4 fill-amber-500 text-amber-600" aria-hidden="true" />
+                        <span>Flagged Revision Deck</span>
+                      </div>
+                      <h2 className="font-display text-lg sm:text-xl font-extrabold text-slate-900">
+                        {flaggedBreakdown.total} Flagged Question
+                        {flaggedBreakdown.total === 1 ? '' : 's'} ·{' '}
+                        <span className="text-amber-700">{flaggedBreakdown.pending} pending review</span>
+                      </h2>
+                      <div className="flex flex-wrap items-center gap-2 text-xs text-slate-700 pt-0.5">
+                        <span className="px-2 py-0.5 rounded-md bg-sky-100 text-sky-900 font-semibold font-mono tabular-nums">
+                          Physical: {flaggedBreakdown.physical}
+                        </span>
+                        <span className="px-2 py-0.5 rounded-md bg-violet-100 text-violet-900 font-semibold font-mono tabular-nums">
+                          Inorganic: {flaggedBreakdown.inorganic}
+                        </span>
+                        <span className="px-2 py-0.5 rounded-md bg-amber-100 text-amber-900 font-semibold font-mono tabular-nums">
+                          Organic: {flaggedBreakdown.organic}
+                        </span>
+                        <span className="px-2 py-0.5 rounded-md bg-emerald-100 text-emerald-900 font-semibold font-mono tabular-nums">
+                          Done: {flaggedBreakdown.done}
+                        </span>
+                      </div>
+                    </div>
+
+                    <div className="flex flex-wrap items-center gap-2">
+                      {hasNonStatusFilters && filteredQuestions.length < flaggedBreakdown.total && (
+                        <button
+                          type="button"
+                          onClick={clearNonStatusFilters}
+                          className="min-h-[38px] px-3 py-1.5 rounded-xl text-xs font-bold text-amber-900 bg-white border border-amber-300 hover:bg-amber-100 cursor-pointer"
+                        >
+                          Show All {flaggedBreakdown.total} Flagged
+                        </button>
+                      )}
+
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setQuizFlaggedOnly(true);
+                          setActiveTab('quiz');
+                        }}
+                        className="min-h-[38px] inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-bold text-white bg-gradient-to-r from-amber-500 to-orange-600 hover:brightness-105 shadow-xs cursor-pointer"
+                      >
+                        <Play className="w-3.5 h-3.5 fill-white" aria-hidden="true" />
+                        <span>Practice Flagged Quiz</span>
+                      </button>
+
+                      <button
+                        type="button"
+                        onClick={handleDownloadCompiledPdf}
+                        className="min-h-[38px] inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold text-slate-800 bg-white border border-slate-200 hover:bg-slate-50 cursor-pointer"
+                      >
+                        <FileDown className="w-3.5 h-3.5 text-sky-600" aria-hidden="true" />
+                        <span>Export PDF</span>
+                      </button>
+
+                      {!confirmClearFlags ? (
+                        <button
+                          type="button"
+                          onClick={() => setConfirmClearFlags(true)}
+                          className="min-h-[38px] inline-flex items-center gap-1 px-3 py-1.5 rounded-xl text-xs font-bold text-rose-700 bg-rose-50 border border-rose-200 hover:bg-rose-100 cursor-pointer"
+                        >
+                          <Trash2 className="w-3.5 h-3.5" aria-hidden="true" />
+                          <span>Clear Flags</span>
+                        </button>
+                      ) : (
+                        <div className="inline-flex items-center gap-1.5 bg-rose-100 border border-rose-300 px-2.5 py-1 rounded-xl">
+                          <button
+                            type="button"
+                            onClick={handleClearAllFlags}
+                            className="text-xs font-extrabold text-rose-800 hover:underline cursor-pointer"
+                          >
+                            Confirm Clear
+                          </button>
+                          <span className="text-rose-400">·</span>
+                          <button
+                            type="button"
+                            onClick={() => setConfirmClearFlags(false)}
+                            className="text-xs font-semibold text-slate-700 hover:underline cursor-pointer"
+                          >
+                            Cancel
+                          </button>
+                        </div>
+                      )}
+                    </div>
+                  </div>
+                </section>
+              )}
+
               {/* Question Stream */}
               {questions.length === 0 ? (
                 <div className="bg-white rounded-3xl p-10 text-center border border-slate-200 space-y-3">
@@ -785,19 +1023,59 @@ export default function App() {
                   </p>
                 </div>
               ) : filteredQuestions.length === 0 ? (
-                <div className="bg-white rounded-3xl p-10 text-center border border-slate-200 space-y-3">
-                  <Filter className="w-8 h-8 text-slate-400 mx-auto" aria-hidden="true" />
-                  <p className="font-display text-lg font-bold text-slate-800">
-                    No questions match your current filters.
-                  </p>
-                  <button
-                    type="button"
-                    onClick={resetAllFilters}
-                    className="px-5 py-2.5 rounded-xl bg-indigo-600 text-white font-bold text-xs hover:bg-indigo-700 cursor-pointer"
-                  >
-                    Reset All Filters
-                  </button>
-                </div>
+                statusFilter === 'flagged' ? (
+                  <div className="bg-gradient-to-br from-amber-50 to-white rounded-3xl p-8 sm:p-10 text-center border border-amber-200 space-y-3">
+                    <Flag className="w-9 h-9 text-amber-500 mx-auto" aria-hidden="true" />
+                    {flaggedBreakdown.total > 0 ? (
+                      <>
+                        <p className="font-display text-lg font-bold text-slate-900">
+                          {flaggedBreakdown.total} flagged question
+                          {flaggedBreakdown.total === 1 ? ' is' : 's are'} outside your active filters
+                        </p>
+                        <p className="text-sm text-slate-600 max-w-md mx-auto">
+                          Clear your current chapter, year, type, or search filter to view all flagged questions.
+                        </p>
+                        <button
+                          type="button"
+                          onClick={clearNonStatusFilters}
+                          className="min-h-[42px] px-5 py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-orange-600 text-white font-bold text-xs shadow-sm hover:brightness-105 cursor-pointer"
+                        >
+                          Show All {flaggedBreakdown.total} Flagged Questions
+                        </button>
+                      </>
+                    ) : (
+                      <>
+                        <p className="font-display text-lg font-bold text-slate-900">
+                          No Flagged Questions Yet
+                        </p>
+                        <p className="text-sm text-slate-600 max-w-md mx-auto">
+                          Tap the <strong className="text-amber-700">Flag</strong> button on any tough Chemistry question to build your custom offline revision & quiz list.
+                        </p>
+                        <button
+                          type="button"
+                          onClick={() => setStatusFilter('all')}
+                          className="min-h-[42px] px-5 py-2.5 rounded-xl bg-indigo-600 text-white font-bold text-xs shadow-sm hover:bg-indigo-700 cursor-pointer"
+                        >
+                          Browse Questions to Flag
+                        </button>
+                      </>
+                    )}
+                  </div>
+                ) : (
+                  <div className="bg-white rounded-3xl p-10 text-center border border-slate-200 space-y-3">
+                    <Filter className="w-8 h-8 text-slate-400 mx-auto" aria-hidden="true" />
+                    <p className="font-display text-lg font-bold text-slate-800">
+                      No questions match your current filters.
+                    </p>
+                    <button
+                      type="button"
+                      onClick={resetAllFilters}
+                      className="px-5 py-2.5 rounded-xl bg-indigo-600 text-white font-bold text-xs hover:bg-indigo-700 cursor-pointer"
+                    >
+                      Reset All Filters
+                    </button>
+                  </div>
+                )
               ) : (
                 <div className="space-y-4 sm:space-y-5">
                   {visibleQuestions.map((q, idx) => (

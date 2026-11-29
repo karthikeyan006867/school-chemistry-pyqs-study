@@ -15387,932 +15387,6 @@
         }
       ]
     },
-    "L0NoZW1pc3RyeS9DWV8yMDI0X01haW5fUVAvNTYtMi0yX0NoZW1pc3RyeS5wZGY": {
-      "paperId": "L0NoZW1pc3RyeS9DWV8yMDI0X01haW5fUVAvNTYtMi0yX0NoZW1pc3RyeS5wZGY",
-      "path": "/public.php/webdav/Chemistry/CY_2024_Main_QP/56-2-2_Chemistry.pdf",
-      "etag": "6aa61d6e49356",
-      "extractedAt": "2026-11-29T01:56:36.222Z",
-      "questions": [
-        {
-          "id": "L0NoZW1pc3RyeS9DWV8yMDI0X01haW5fUVAvNTYtMi0yX0NoZW1pc3RyeS5wZGY__q_1_0",
-          "paperId": "L0NoZW1pc3RyeS9DWV8yMDI0X01haW5fUVAvNTYtMi0yX0NoZW1pc3RyeS5wZGY",
-          "year": 2024,
-          "examType": "Main",
-          "setCode": "56-2-2",
-          "questionNumber": "1",
-          "section": "Section A",
-          "marks": 1,
-          "questionType": "MCQ",
-          "chapter": "The d- and f-Block Elements",
-          "topic": "Redox Reactions / Chemical Properties",
-          "fullText": "The product of oxidation of SO₃²⁻ with MnO₄⁻ in acidic medium is :",
-          "options": [
-            "(A) SO₂",
-            "(B) SO₄²⁻",
-            "(C) S²⁻",
-            "(D) S₂O₃²⁻"
-          ],
-          "hasOrChoice": false
-        },
-        {
-          "id": "L0NoZW1pc3RyeS9DWV8yMDI0X01haW5fUVAvNTYtMi0yX0NoZW1pc3RyeS5wZGY__q_2_1",
-          "paperId": "L0NoZW1pc3RyeS9DWV8yMDI0X01haW5fUVAvNTYtMi0yX0NoZW1pc3RyeS5wZGY",
-          "year": 2024,
-          "examType": "Main",
-          "setCode": "56-2-2",
-          "questionNumber": "2",
-          "section": "Section A",
-          "marks": 1,
-          "questionType": "MCQ",
-          "chapter": "Coordination Compounds",
-          "topic": "Coordination Number",
-          "fullText": "The coordination number of Co in [Co(en)₃]³⁺ is :",
-          "options": [
-            "(A) 3",
-            "(B) 4",
-            "(C) 5",
-            "(D) 6"
-          ],
-          "hasOrChoice": false
-        },
-        {
-          "id": "L0NoZW1pc3RyeS9DWV8yMDI0X01haW5fUVAvNTYtMi0yX0NoZW1pc3RyeS5wZGY__q_3_2",
-          "paperId": "L0NoZW1pc3RyeS9DWV8yMDI0X01haW5fUVAvNTYtMi0yX0NoZW1pc3RyeS5wZGY",
-          "year": 2024,
-          "examType": "Main",
-          "setCode": "56-2-2",
-          "questionNumber": "3",
-          "section": "Section A",
-          "marks": 1,
-          "questionType": "MCQ",
-          "chapter": "Coordination Compounds",
-          "topic": "Werner's Theory / Ionization",
-          "fullText": "Which one of the following complexes is non-ionisable ?",
-          "options": [
-            "(A) [Co(NH₃)₃Cl₃]",
-            "(B) [Co(NH₃)₄Cl₂]Cl",
-            "(C) [Co(NH₃)₅Cl]Cl₂",
-            "(D) [Co(NH₃)₆]Cl₃"
-          ],
-          "hasOrChoice": false
-        },
-        {
-          "id": "L0NoZW1pc3RyeS9DWV8yMDI0X01haW5fUVAvNTYtMi0yX0NoZW1pc3RyeS5wZGY__q_4_3",
-          "paperId": "L0NoZW1pc3RyeS9DWV8yMDI0X01haW5fUVAvNTYtMi0yX0NoZW1pc3RyeS5wZGY",
-          "year": 2024,
-          "examType": "Main",
-          "setCode": "56-2-2",
-          "questionNumber": "4",
-          "section": "Section A",
-          "marks": 1,
-          "questionType": "MCQ",
-          "chapter": "Haloalkanes and Haloarenes",
-          "topic": "Classification of Haloalkanes",
-          "fullText": "Which of the following is a benzylic halide ?",
-          "options": [
-            "(A) Benzene ring attached to CH₂-CH₂-X",
-            "(B) Benzene ring ortho-substituted with X and CH₃",
-            "(C) Benzene ring attached to C(CH₃)₂-X",
-            "(D) Benzene ring attached to CH₂-CH(X)-CH₃"
-          ],
-          "hasOrChoice": false,
-          "diagramNote": "The question contains structural chemical formulas."
-        },
-        {
-          "id": "L0NoZW1pc3RyeS9DWV8yMDI0X01haW5fUVAvNTYtMi0yX0NoZW1pc3RyeS5wZGY__q_5_4",
-          "paperId": "L0NoZW1pc3RyeS9DWV8yMDI0X01haW5fUVAvNTYtMi0yX0NoZW1pc3RyeS5wZGY",
-          "year": 2024,
-          "examType": "Main",
-          "setCode": "56-2-2",
-          "questionNumber": "5",
-          "section": "Section A",
-          "marks": 1,
-          "questionType": "MCQ",
-          "chapter": "Alcohols, Phenols and Ethers",
-          "topic": "Acidity of Phenols",
-          "fullText": "Phenol is less acidic than :",
-          "options": [
-            "(A) ethanol",
-            "(B) o-nitrophenol",
-            "(C) o-methoxyphenol",
-            "(D) o-methylphenol"
-          ],
-          "hasOrChoice": false
-        },
-        {
-          "id": "L0NoZW1pc3RyeS9DWV8yMDI0X01haW5fUVAvNTYtMi0yX0NoZW1pc3RyeS5wZGY__q_6_5",
-          "paperId": "L0NoZW1pc3RyeS9DWV8yMDI0X01haW5fUVAvNTYtMi0yX0NoZW1pc3RyeS5wZGY",
-          "year": 2024,
-          "examType": "Main",
-          "setCode": "56-2-2",
-          "questionNumber": "6",
-          "section": "Section A",
-          "marks": 1,
-          "questionType": "MCQ",
-          "chapter": "Alcohols, Phenols and Ethers",
-          "topic": "Cleavage of C-O Bond",
-          "fullText": "(CH₃)₃C - O - CH₃ reacts with HI to give :",
-          "options": [
-            "(A) (CH₃)₃C - I + CH₃OH",
-            "(B) (CH₃)₃C - I + CH₃ - I",
-            "(C) (CH₃)₃C - OH + CH₃ - I",
-            "(D) (CH₃)₃C - OH + CH₃OH"
-          ],
-          "hasOrChoice": false
-        },
-        {
-          "id": "L0NoZW1pc3RyeS9DWV8yMDI0X01haW5fUVAvNTYtMi0yX0NoZW1pc3RyeS5wZGY__q_7_6",
-          "paperId": "L0NoZW1pc3RyeS9DWV8yMDI0X01haW5fUVAvNTYtMi0yX0NoZW1pc3RyeS5wZGY",
-          "year": 2024,
-          "examType": "Main",
-          "setCode": "56-2-2",
-          "questionNumber": "7",
-          "section": "Section A",
-          "marks": 1,
-          "questionType": "MCQ",
-          "chapter": "Alcohols, Phenols and Ethers",
-          "topic": "Chemical Properties",
-          "fullText": "Aspirin is formed by the acetylation of :",
-          "options": [
-            "(A) Benzoic acid",
-            "(B) Phenol",
-            "(C) Salicylic acid",
-            "(D) Phthalic acid"
-          ],
-          "hasOrChoice": false
-        },
-        {
-          "id": "L0NoZW1pc3RyeS9DWV8yMDI0X01haW5fUVAvNTYtMi0yX0NoZW1pc3RyeS5wZGY__q_8_7",
-          "paperId": "L0NoZW1pc3RyeS9DWV8yMDI0X01haW5fUVAvNTYtMi0yX0NoZW1pc3RyeS5wZGY",
-          "year": 2024,
-          "examType": "Main",
-          "setCode": "56-2-2",
-          "questionNumber": "8",
-          "section": "Section A",
-          "marks": 1,
-          "questionType": "MCQ",
-          "chapter": "Solutions",
-          "topic": "Raoult's Law / Azeotropes",
-          "fullText": "An azeotropic solution of two liquids has boiling point higher than either of them when it :",
-          "options": [
-            "(A) is saturated",
-            "(B) shows positive deviation from Raoult's law",
-            "(C) shows negative deviation from Raoult's law",
-            "(D) shows no deviation from Raoult's law"
-          ],
-          "hasOrChoice": false
-        },
-        {
-          "id": "L0NoZW1pc3RyeS9DWV8yMDI0X01haW5fUVAvNTYtMi0yX0NoZW1pc3RyeS5wZGY__q_9_8",
-          "paperId": "L0NoZW1pc3RyeS9DWV8yMDI0X01haW5fUVAvNTYtMi0yX0NoZW1pc3RyeS5wZGY",
-          "year": 2024,
-          "examType": "Main",
-          "setCode": "56-2-2",
-          "questionNumber": "9",
-          "section": "Section A",
-          "marks": 1,
-          "questionType": "MCQ",
-          "chapter": "Electrochemistry",
-          "topic": "Electrolysis",
-          "fullText": "During electrolysis of aqueous CuCl₂",
-          "options": [
-            "(A) H₂(g) is liberated at cathode",
-            "(B) Cu is formed at cathode",
-            "(C) O₂(g) is liberated at anode",
-            "(D) Cl₂(g) is liberated at cathode"
-          ],
-          "hasOrChoice": false
-        },
-        {
-          "id": "L0NoZW1pc3RyeS9DWV8yMDI0X01haW5fUVAvNTYtMi0yX0NoZW1pc3RyeS5wZGY__q_10_9",
-          "paperId": "L0NoZW1pc3RyeS9DWV8yMDI0X01haW5fUVAvNTYtMi0yX0NoZW1pc3RyeS5wZGY",
-          "year": 2024,
-          "examType": "Main",
-          "setCode": "56-2-2",
-          "questionNumber": "10",
-          "section": "Section A",
-          "marks": 1,
-          "questionType": "MCQ",
-          "chapter": "Chemical Kinetics",
-          "topic": "First Order Kinetics",
-          "fullText": "Half-life period of a first order reaction is 1386 seconds. The rate constant (k) of the reaction is :",
-          "options": [
-            "(A) 0.5 × 10⁻³ s⁻¹",
-            "(B) 5.0 × 10⁻³ s⁻¹",
-            "(C) 5 × 10⁻² s⁻¹",
-            "(D) 0.5 × 10⁻² s⁻¹"
-          ],
-          "hasOrChoice": false
-        },
-        {
-          "id": "L0NoZW1pc3RyeS9DWV8yMDI0X01haW5fUVAvNTYtMi0yX0NoZW1pc3RyeS5wZGY__q_11_10",
-          "paperId": "L0NoZW1pc3RyeS9DWV8yMDI0X01haW5fUVAvNTYtMi0yX0NoZW1pc3RyeS5wZGY",
-          "year": 2024,
-          "examType": "Main",
-          "setCode": "56-2-2",
-          "questionNumber": "11",
-          "section": "Section A",
-          "marks": 1,
-          "questionType": "MCQ",
-          "chapter": "Solutions",
-          "topic": "Colligative Properties",
-          "fullText": "The relative lowering of vapour pressure of an aqueous solution containing non-volatile solute is 0.0225. The mole fraction of the non-volatile solute is :",
-          "options": [
-            "(A) 0.80",
-            "(B) 0.725",
-            "(C) 0.15",
-            "(D) 0.0225"
-          ],
-          "hasOrChoice": false
-        },
-        {
-          "id": "L0NoZW1pc3RyeS9DWV8yMDI0X01haW5fUVAvNTYtMi0yX0NoZW1pc3RyeS5wZGY__q_12_11",
-          "paperId": "L0NoZW1pc3RyeS9DWV8yMDI0X01haW5fUVAvNTYtMi0yX0NoZW1pc3RyeS5wZGY",
-          "year": 2024,
-          "examType": "Main",
-          "setCode": "56-2-2",
-          "questionNumber": "12",
-          "section": "Section A",
-          "marks": 1,
-          "questionType": "MCQ",
-          "chapter": "Chemical Kinetics",
-          "topic": "Rate Law",
-          "fullText": "The rate of the reaction 2A + B₂ → 2AB is given by Rate = k [A]² [B₂]. The value of rate constant (k) can be increased by :",
-          "options": [
-            "(A) increasing the concentration of A",
-            "(B) increasing the concentration of B",
-            "(C) increasing the temperature",
-            "(D) all the above three"
-          ],
-          "hasOrChoice": false
-        },
-        {
-          "id": "L0NoZW1pc3RyeS9DWV8yMDI0X01haW5fUVAvNTYtMi0yX0NoZW1pc3RyeS5wZGY__q_13_12",
-          "paperId": "L0NoZW1pc3RyeS9DWV8yMDI0X01haW5fUVAvNTYtMi0yX0NoZW1pc3RyeS5wZGY",
-          "year": 2024,
-          "examType": "Main",
-          "setCode": "56-2-2",
-          "questionNumber": "13",
-          "section": "Section A",
-          "marks": 1,
-          "questionType": "Assertion-Reason",
-          "chapter": "Amines",
-          "topic": "Gabriel Phthalimide Synthesis",
-          "fullText": "Assertion (A) : Aromatic primary amines can be prepared by Gabriel phthalimide synthesis. Reason (R) : Alkyl halide undergoes nucleophilic substitution with anion formed by phthalimide.",
-          "options": [
-            "(A) Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of the Assertion (A).",
-            "(B) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of the Assertion (A).",
-            "(C) Assertion (A) is true, but Reason (R) is false.",
-            "(D) Assertion (A) is false, but Reason (R) is true."
-          ],
-          "hasOrChoice": false
-        },
-        {
-          "id": "L0NoZW1pc3RyeS9DWV8yMDI0X01haW5fUVAvNTYtMi0yX0NoZW1pc3RyeS5wZGY__q_14_13",
-          "paperId": "L0NoZW1pc3RyeS9DWV8yMDI0X01haW5fUVAvNTYtMi0yX0NoZW1pc3RyeS5wZGY",
-          "year": 2024,
-          "examType": "Main",
-          "setCode": "56-2-2",
-          "questionNumber": "14",
-          "section": "Section A",
-          "marks": 1,
-          "questionType": "Assertion-Reason",
-          "chapter": "Biomolecules",
-          "topic": "Nucleic Acids",
-          "fullText": "Assertion (A) : Uracil base is present in RNA. Reason (R) : RNA undergoes self-replication.",
-          "options": [
-            "(A) Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of the Assertion (A).",
-            "(B) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of the Assertion (A).",
-            "(C) Assertion (A) is true, but Reason (R) is false.",
-            "(D) Assertion (A) is false, but Reason (R) is true."
-          ],
-          "hasOrChoice": false
-        },
-        {
-          "id": "L0NoZW1pc3RyeS9DWV8yMDI0X01haW5fUVAvNTYtMi0yX0NoZW1pc3RyeS5wZGY__q_15_14",
-          "paperId": "L0NoZW1pc3RyeS9DWV8yMDI0X01haW5fUVAvNTYtMi0yX0NoZW1pc3RyeS5wZGY",
-          "year": 2024,
-          "examType": "Main",
-          "setCode": "56-2-2",
-          "questionNumber": "15",
-          "section": "Section A",
-          "marks": 1,
-          "questionType": "Assertion-Reason",
-          "chapter": "Amines",
-          "topic": "Diazonium Salts",
-          "fullText": "Assertion (A) : Diazonium salts of aliphatic amines are more stable than those of aromatic amines. Reason (R) : Diazonium salts of aromatic amines show resonance.",
-          "options": [
-            "(A) Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of the Assertion (A).",
-            "(B) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of the Assertion (A).",
-            "(C) Assertion (A) is true, but Reason (R) is false.",
-            "(D) Assertion (A) is false, but Reason (R) is true."
-          ],
-          "hasOrChoice": false
-        },
-        {
-          "id": "L0NoZW1pc3RyeS9DWV8yMDI0X01haW5fUVAvNTYtMi0yX0NoZW1pc3RyeS5wZGY__q_16_15",
-          "paperId": "L0NoZW1pc3RyeS9DWV8yMDI0X01haW5fUVAvNTYtMi0yX0NoZW1pc3RyeS5wZGY",
-          "year": 2024,
-          "examType": "Main",
-          "setCode": "56-2-2",
-          "questionNumber": "16",
-          "section": "Section A",
-          "marks": 1,
-          "questionType": "Assertion-Reason",
-          "chapter": "Amines",
-          "topic": "Basicity of Amines",
-          "fullText": "Assertion (A) : Acetanilide (C₆H₅NHCOCH₃) is less basic than aniline. Reason (R) : Acetylation of aniline results in decrease of electron density on nitrogen in acetanilide.",
-          "options": [
-            "(A) Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of the Assertion (A).",
-            "(B) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of the Assertion (A).",
-            "(C) Assertion (A) is true, but Reason (R) is false.",
-            "(D) Assertion (A) is false, but Reason (R) is true."
-          ],
-          "hasOrChoice": false
-        },
-        {
-          "id": "L0NoZW1pc3RyeS9DWV8yMDI0X01haW5fUVAvNTYtMi0yX0NoZW1pc3RyeS5wZGY__q_17_16",
-          "paperId": "L0NoZW1pc3RyeS9DWV8yMDI0X01haW5fUVAvNTYtMi0yX0NoZW1pc3RyeS5wZGY",
-          "year": 2024,
-          "examType": "Main",
-          "setCode": "56-2-2",
-          "questionNumber": "17",
-          "section": "Section B",
-          "marks": 2,
-          "questionType": "SA",
-          "chapter": "Biomolecules",
-          "topic": "Amino Acids and Nucleotides",
-          "fullText": "Define the following terms :",
-          "subParts": [
-            {
-              "label": "(a)",
-              "text": "Essential amino acids",
-              "marks": 1
-            },
-            {
-              "label": "(b)",
-              "text": "Nucleotide",
-              "marks": 1
-            }
-          ],
-          "hasOrChoice": false
-        },
-        {
-          "id": "L0NoZW1pc3RyeS9DWV8yMDI0X01haW5fUVAvNTYtMi0yX0NoZW1pc3RyeS5wZGY__q_18_17",
-          "paperId": "L0NoZW1pc3RyeS9DWV8yMDI0X01haW5fUVAvNTYtMi0yX0NoZW1pc3RyeS5wZGY",
-          "year": 2024,
-          "examType": "Main",
-          "setCode": "56-2-2",
-          "questionNumber": "18",
-          "section": "Section B",
-          "marks": 2,
-          "questionType": "SA",
-          "chapter": "Haloalkanes and Haloarenes",
-          "topic": "SN1 Mechanism",
-          "fullText": "Answer the following :",
-          "subParts": [
-            {
-              "label": "(a)",
-              "text": "In the following pair of compounds, which compound undergoes SN1 reaction faster and why? (Phenyl-CH₂Cl OR Cyclohexyl-CH₂Cl)",
-              "marks": 1
-            },
-            {
-              "label": "(b)",
-              "text": "Write the major product in the following : Cyclohexene + Br₂ in UV light",
-              "marks": 1
-            }
-          ],
-          "hasOrChoice": false
-        },
-        {
-          "id": "L0NoZW1pc3RyeS9DWV8yMDI0X01haW5fUVAvNTYtMi0yX0NoZW1pc3RyeS5wZGY__q_19_18",
-          "paperId": "L0NoZW1pc3RyeS9DWV8yMDI0X01haW5fUVAvNTYtMi0yX0NoZW1pc3RyeS5wZGY",
-          "year": 2024,
-          "examType": "Main",
-          "setCode": "56-2-2",
-          "questionNumber": "19",
-          "section": "Section B",
-          "marks": 2,
-          "questionType": "SA",
-          "chapter": "Chemical Kinetics",
-          "topic": "First Order Kinetics",
-          "fullText": "A first order reaction has a rate constant 1.25 × 10⁻³ s⁻¹. How long will 5 g of this reactant take to reduce to 2.5 g? [ log 2 = 0.301, log 3 = 0.4771, log 4 = 0.6021 ]",
-          "hasOrChoice": false
-        },
-        {
-          "id": "L0NoZW1pc3RyeS9DWV8yMDI0X01haW5fUVAvNTYtMi0yX0NoZW1pc3RyeS5wZGY__q_20_19",
-          "paperId": "L0NoZW1pc3RyeS9DWV8yMDI0X01haW5fUVAvNTYtMi0yX0NoZW1pc3RyeS5wZGY",
-          "year": 2024,
-          "examType": "Main",
-          "setCode": "56-2-2",
-          "questionNumber": "20",
-          "section": "Section B",
-          "marks": 2,
-          "questionType": "SA",
-          "chapter": "The d- and f-Block Elements",
-          "topic": "Lanthanoid/Actinoid Contraction and Transition Metals",
-          "fullText": "(a) What is lanthanoid contraction ? Actinoid contraction is greater from element to element than lanthanoid contraction. Why?",
-          "hasOrChoice": true,
-          "orAlternativeText": "(b) Why do transition metals have high enthalpy of atomization ? Which element of 3d-series has lowest enthalpy of atomization ?"
-        },
-        {
-          "id": "L0NoZW1pc3RyeS9DWV8yMDI0X01haW5fUVAvNTYtMi0yX0NoZW1pc3RyeS5wZGY__q_21_20",
-          "paperId": "L0NoZW1pc3RyeS9DWV8yMDI0X01haW5fUVAvNTYtMi0yX0NoZW1pc3RyeS5wZGY",
-          "year": 2024,
-          "examType": "Main",
-          "setCode": "56-2-2",
-          "questionNumber": "21",
-          "section": "Section B",
-          "marks": 2,
-          "questionType": "SA",
-          "chapter": "Solutions",
-          "topic": "Osmotic Pressure",
-          "fullText": "A 4% solution of urea (molar mass = 60 g mol⁻¹) is isotonic with 5.2% solution of an unknown organic substance. Calculate the molecular weight of the unknown organic substance.",
-          "hasOrChoice": false
-        },
-        {
-          "id": "L0NoZW1pc3RyeS9DWV8yMDI0X01haW5fUVAvNTYtMi0yX0NoZW1pc3RyeS5wZGY__q_22_21",
-          "paperId": "L0NoZW1pc3RyeS9DWV8yMDI0X01haW5fUVAvNTYtMi0yX0NoZW1pc3RyeS5wZGY",
-          "year": 2024,
-          "examType": "Main",
-          "setCode": "56-2-2",
-          "questionNumber": "22",
-          "section": "Section C",
-          "marks": 3,
-          "questionType": "SA",
-          "chapter": "Chemical Kinetics",
-          "topic": "Activation Energy",
-          "fullText": "The rate of a gaseous reaction triples when temperature is increased from 17ºC to 27ºC. Calculate the energy of activation for this reaction. [Given : 2.303 R = 19.15 JK⁻¹ mol⁻¹, log 3 = 0.48]",
-          "hasOrChoice": false
-        },
-        {
-          "id": "L0NoZW1pc3RyeS9DWV8yMDI0X01haW5fUVAvNTYtMi0yX0NoZW1pc3RyeS5wZGY__q_23_22",
-          "paperId": "L0NoZW1pc3RyeS9DWV8yMDI0X01haW5fUVAvNTYtMi0yX0NoZW1pc3RyeS5wZGY",
-          "year": 2024,
-          "examType": "Main",
-          "setCode": "56-2-2",
-          "questionNumber": "23",
-          "section": "Section C",
-          "marks": 3,
-          "questionType": "SA",
-          "chapter": "Electrochemistry",
-          "topic": "Nernst Equation",
-          "fullText": "Calculate emf of the following cell : Zn (s) | Zn²⁺ (0.1 M) || Sn²⁺ (0.001 M) | Sn (s) Given : E⁰Zn²⁺/Zn = -0.76 V, E⁰Sn²⁺/Sn = -0.14 V [ log 10 = 1]",
-          "hasOrChoice": false
-        },
-        {
-          "id": "L0NoZW1pc3RyeS9DWV8yMDI0X01haW5fUVAvNTYtMi0yX0NoZW1pc3RyeS5wZGY__q_24_23",
-          "paperId": "L0NoZW1pc3RyeS9DWV8yMDI0X01haW5fUVAvNTYtMi0yX0NoZW1pc3RyeS5wZGY",
-          "year": 2024,
-          "examType": "Main",
-          "setCode": "56-2-2",
-          "questionNumber": "24",
-          "section": "Section C",
-          "marks": 3,
-          "questionType": "SA",
-          "chapter": "Solutions",
-          "topic": "Raoult's Law / Colligative Properties",
-          "fullText": "The vapour pressure of a solvent at 283 K is 100 mm Hg. Calculate the vapour pressure of a dilute solution containing 1 mole of a strong electrolyte AB in 50 moles of the solvent at 283 K (assuming complete dissociation of solute AB).",
-          "hasOrChoice": false
-        },
-        {
-          "id": "L0NoZW1pc3RyeS9DWV8yMDI0X01haW5fUVAvNTYtMi0yX0NoZW1pc3RyeS5wZGY__q_25_24",
-          "paperId": "L0NoZW1pc3RyeS9DWV8yMDI0X01haW5fUVAvNTYtMi0yX0NoZW1pc3RyeS5wZGY",
-          "year": 2024,
-          "examType": "Main",
-          "setCode": "56-2-2",
-          "questionNumber": "25",
-          "section": "Section C",
-          "marks": 3,
-          "questionType": "SA",
-          "chapter": "Haloalkanes and Haloarenes",
-          "topic": "Chemical Properties / Conversions",
-          "fullText": "Write the structures of A, B and C in the following reactions :",
-          "subParts": [
-            {
-              "label": "(a)",
-              "text": "CH₃ - CH₂ - Br --(KCN)--> A --(OH⁻, Partial hydrolysis)--> B --(NaOH + Br₂)--> C",
-              "marks": 1.5
-            },
-            {
-              "label": "(b)",
-              "text": "Nitrobenzene --(Fe + HCl)--> A --(NaNO₂ + HCl, 273-278 K)--> B --(C₂H₅OH)--> C",
-              "marks": 1.5
-            }
-          ],
-          "hasOrChoice": false
-        },
-        {
-          "id": "L0NoZW1pc3RyeS9DWV8yMDI0X01haW5fUVAvNTYtMi0yX0NoZW1pc3RyeS5wZGY__q_26_25",
-          "paperId": "L0NoZW1pc3RyeS9DWV8yMDI0X01haW5fUVAvNTYtMi0yX0NoZW1pc3RyeS5wZGY",
-          "year": 2024,
-          "examType": "Main",
-          "setCode": "56-2-2",
-          "questionNumber": "26",
-          "section": "Section C",
-          "marks": 3,
-          "questionType": "SA",
-          "chapter": "Aldehydes, Ketones and Carboxylic Acids",
-          "topic": "Chemical Reactions",
-          "fullText": "Write the reaction involved in the following :",
-          "subParts": [
-            {
-              "label": "(a)",
-              "text": "Wolff-Kishner reduction",
-              "marks": 1
-            },
-            {
-              "label": "(b)",
-              "text": "Decarboxylation reaction",
-              "marks": 1
-            },
-            {
-              "label": "(c)",
-              "text": "Cannizzaro reaction",
-              "marks": 1
-            }
-          ],
-          "hasOrChoice": false
-        },
-        {
-          "id": "L0NoZW1pc3RyeS9DWV8yMDI0X01haW5fUVAvNTYtMi0yX0NoZW1pc3RyeS5wZGY__q_27_26",
-          "paperId": "L0NoZW1pc3RyeS9DWV8yMDI0X01haW5fUVAvNTYtMi0yX0NoZW1pc3RyeS5wZGY",
-          "year": 2024,
-          "examType": "Main",
-          "setCode": "56-2-2",
-          "questionNumber": "27",
-          "section": "Section C",
-          "marks": 3,
-          "questionType": "SA",
-          "chapter": "Alcohols, Phenols and Ethers",
-          "topic": "Preparations",
-          "fullText": "Give the equations of reactions for the preparation of : (any three)",
-          "subParts": [
-            {
-              "label": "(a)",
-              "text": "Phenol from chlorobenzene",
-              "marks": 1
-            },
-            {
-              "label": "(b)",
-              "text": "Salicylaldehyde from phenol",
-              "marks": 1
-            },
-            {
-              "label": "(c)",
-              "text": "2-Methoxyacetophenone from anisole",
-              "marks": 1
-            },
-            {
-              "label": "(d)",
-              "text": "Picric acid from phenol",
-              "marks": 1
-            }
-          ],
-          "hasOrChoice": false
-        },
-        {
-          "id": "L0NoZW1pc3RyeS9DWV8yMDI0X01haW5fUVAvNTYtMi0yX0NoZW1pc3RyeS5wZGY__q_28_27",
-          "paperId": "L0NoZW1pc3RyeS9DWV8yMDI0X01haW5fUVAvNTYtMi0yX0NoZW1pc3RyeS5wZGY",
-          "year": 2024,
-          "examType": "Main",
-          "setCode": "56-2-2",
-          "questionNumber": "28",
-          "section": "Section C",
-          "marks": 3,
-          "questionType": "SA",
-          "chapter": "Haloalkanes and Haloarenes",
-          "topic": "Reasons / Reaction Mechanisms",
-          "fullText": "Give reasons for the following :",
-          "subParts": [
-            {
-              "label": "(a)",
-              "text": "Chlorine is ortho/para directing in electrophilic aromatic substitution reactions, though chlorine is an electron withdrawing group.",
-              "marks": 1
-            },
-            {
-              "label": "(b)",
-              "text": "Racemic mixture is optically inactive.",
-              "marks": 1
-            },
-            {
-              "label": "(c)",
-              "text": "Allyl chloride is hydrolysed more readily than n-propyl chloride.",
-              "marks": 1
-            }
-          ],
-          "hasOrChoice": false
-        },
-        {
-          "id": "L0NoZW1pc3RyeS9DWV8yMDI0X01haW5fUVAvNTYtMi0yX0NoZW1pc3RyeS5wZGY__q_29_28",
-          "paperId": "L0NoZW1pc3RyeS9DWV8yMDI0X01haW5fUVAvNTYtMi0yX0NoZW1pc3RyeS5wZGY",
-          "year": 2024,
-          "examType": "Main",
-          "setCode": "56-2-2",
-          "questionNumber": "29",
-          "section": "Section D",
-          "marks": 4,
-          "questionType": "Case-Based",
-          "chapter": "The d- and f-Block Elements",
-          "topic": "Transition Metals",
-          "fullText": "Transition metals have incomplete d-subshell either in neutral atom or in their ions. The presence of partly filled d-orbitals in their atoms makes transition elements different from that of the non-transition elements. With partly filled d-orbitals, these elements exhibit certain characteristic properties such as display of a variety of oxidation states, formation of coloured ions and entering into complex formation with a variety of ligands. The transition metals and their compounds also exhibit catalytic properties and paramagnetic behaviour. The transition metals are very hard and have low volatility. An examination of the E⁰M²⁺/M values shows the varying trends:",
-          "subParts": [
-            {
-              "label": "(a)",
-              "text": "On what basis can we say that Cu is a transition element but Zn is not ? (Atomic number : Cu = 29, Zn = 30)",
-              "marks": 1
-            },
-            {
-              "label": "(b)",
-              "text": "Why do transition elements show variety of oxidation states?",
-              "marks": 1
-            },
-            {
-              "label": "(c) (i)",
-              "text": "Why do E⁰M²⁺/M values show irregular trend from Vanadium to Zinc?",
-              "marks": 1
-            },
-            {
-              "label": "(c) (ii)",
-              "text": "How is the variability in oxidation states of transition metals different from that of the non-transition elements?",
-              "marks": 1
-            }
-          ],
-          "hasOrChoice": false
-        },
-        {
-          "id": "L0NoZW1pc3RyeS9DWV8yMDI0X01haW5fUVAvNTYtMi0yX0NoZW1pc3RyeS5wZGY__q_29_OR_29",
-          "paperId": "L0NoZW1pc3RyeS9DWV8yMDI0X01haW5fUVAvNTYtMi0yX0NoZW1pc3RyeS5wZGY",
-          "year": 2024,
-          "examType": "Main",
-          "setCode": "56-2-2",
-          "questionNumber": "29_OR",
-          "section": "Section D",
-          "marks": 4,
-          "questionType": "Case-Based",
-          "chapter": "The d- and f-Block Elements",
-          "topic": "Transition Metals",
-          "fullText": "Case passage from Q29 above. OR choice sub-questions:",
-          "subParts": [
-            {
-              "label": "(c) (i)",
-              "text": "Of the d⁴ species, Cr²⁺ is strongly reducing while Mn³⁺ is strongly oxidizing. Why? (Atomic number : Cr = 24, Mn = 25)",
-              "marks": 2
-            },
-            {
-              "label": "(c) (ii)",
-              "text": "Complete the following ionic equation : 2MnO₄⁻ + H₂O + I⁻ →",
-              "marks": 2
-            }
-          ],
-          "hasOrChoice": false
-        },
-        {
-          "id": "L0NoZW1pc3RyeS9DWV8yMDI0X01haW5fUVAvNTYtMi0yX0NoZW1pc3RyeS5wZGY__q_30_30",
-          "paperId": "L0NoZW1pc3RyeS9DWV8yMDI0X01haW5fUVAvNTYtMi0yX0NoZW1pc3RyeS5wZGY",
-          "year": 2024,
-          "examType": "Main",
-          "setCode": "56-2-2",
-          "questionNumber": "30",
-          "section": "Section D",
-          "marks": 4,
-          "questionType": "Case-Based",
-          "chapter": "Biomolecules",
-          "topic": "Carbohydrates",
-          "fullText": "Carbohydrates are essential for life in both plants and animals. Carbohydrates are used as storage molecules as starch in plants and glycogen in animals. Chemically they are polyhydroxy aldehydes or ketones. On the basis of their behaviour on hydrolysis, carbohydrates are classified as monosaccharides, oligosaccharides and polysaccharides. All monosaccharides are reducing sugars, i.e., they are oxidized by Tollens' reagent and Fehling's solution. A monosaccharide like glucose is aldohexose and its molecular formula was found to be C₆H₁₂O₆. After reacting with different reagents like HI, H₂N-OH, Bromine water, (CH₃CO)₂O, etc. its structure was found to contain one aldehyde group, one primary alcoholic group (-CH₂OH) and four secondary alcoholic groups (>CHOH). Despite having the aldehyde group, glucose does not give some of the reactions of aldehyde group like Schiff's test, NaHSO₃ addition. This explains the existence of glucose in two cyclic hemiacetal forms which differ only in the configuration of the hydroxyl group at C-1.",
-          "subParts": [
-            {
-              "label": "(a)",
-              "text": "What are reducing sugars?",
-              "marks": 1
-            },
-            {
-              "label": "(b)",
-              "text": "Classify the following into monosaccharide and disaccharide : Fructose, Sucrose, Lactose, Galactose",
-              "marks": 1
-            },
-            {
-              "label": "(c)",
-              "text": "Name the polysaccharide which is known as 'animal starch'. Why is it called 'animal starch'?",
-              "marks": 2
-            }
-          ],
-          "hasOrChoice": false
-        },
-        {
-          "id": "L0NoZW1pc3RyeS9DWV8yMDI0X01haW5fUVAvNTYtMi0yX0NoZW1pc3RyeS5wZGY__q_30_OR_31",
-          "paperId": "L0NoZW1pc3RyeS9DWV8yMDI0X01haW5fUVAvNTYtMi0yX0NoZW1pc3RyeS5wZGY",
-          "year": 2024,
-          "examType": "Main",
-          "setCode": "56-2-2",
-          "questionNumber": "30_OR",
-          "section": "Section D",
-          "marks": 4,
-          "questionType": "Case-Based",
-          "chapter": "Biomolecules",
-          "topic": "Carbohydrates",
-          "fullText": "Case passage from Q30 above. OR choice sub-questions:",
-          "subParts": [
-            {
-              "label": "(c) (i)",
-              "text": "Name the isomers of glucose which in the cyclic form differ only in the configuration of the - OH group at C - 1.",
-              "marks": 2
-            },
-            {
-              "label": "(c) (ii)",
-              "text": "Presence of which functional group was detected when glucose reacted with Br₂ water?",
-              "marks": 2
-            }
-          ],
-          "hasOrChoice": false
-        },
-        {
-          "id": "L0NoZW1pc3RyeS9DWV8yMDI0X01haW5fUVAvNTYtMi0yX0NoZW1pc3RyeS5wZGY__q_31_32",
-          "paperId": "L0NoZW1pc3RyeS9DWV8yMDI0X01haW5fUVAvNTYtMi0yX0NoZW1pc3RyeS5wZGY",
-          "year": 2024,
-          "examType": "Main",
-          "setCode": "56-2-2",
-          "questionNumber": "31",
-          "section": "Section E",
-          "marks": 5,
-          "questionType": "LA",
-          "chapter": "Electrochemistry",
-          "topic": "Conductivity / Electrolysis",
-          "fullText": "Answer the following :",
-          "subParts": [
-            {
-              "label": "(a) (i)",
-              "text": "The resistance of 0.05 M CH₃COOH solution is found to be 100 ohm. If the cell constant is 0.0354 cm⁻¹, calculate the molar conductivity of the acetic acid solution.",
-              "marks": 3
-            },
-            {
-              "label": "(a) (ii)",
-              "text": "State Faraday's first law of electrolysis. How much charge in Faraday is required for the reduction of 1 mol of MnO₄⁻ to Mn²⁺?",
-              "marks": 2
-            }
-          ],
-          "hasOrChoice": false
-        },
-        {
-          "id": "L0NoZW1pc3RyeS9DWV8yMDI0X01haW5fUVAvNTYtMi0yX0NoZW1pc3RyeS5wZGY__q_31_OR_33",
-          "paperId": "L0NoZW1pc3RyeS9DWV8yMDI0X01haW5fUVAvNTYtMi0yX0NoZW1pc3RyeS5wZGY",
-          "year": 2024,
-          "examType": "Main",
-          "setCode": "56-2-2",
-          "questionNumber": "31_OR",
-          "section": "Section E",
-          "marks": 5,
-          "questionType": "LA",
-          "chapter": "Electrochemistry",
-          "topic": "Conductivity / Lead Storage Battery",
-          "fullText": "Alternative Question for 31 :",
-          "subParts": [
-            {
-              "label": "(b) (i)",
-              "text": "The conductivity of 0.0025 mol L⁻¹ acetic acid is 5.25 × 10⁻⁵ S cm⁻¹. Calculate its degree of dissociation if Λ⁰m for acetic acid is 390 S cm² mol⁻¹.",
-              "marks": 3
-            },
-            {
-              "label": "(b) (ii)",
-              "text": "Write anode, cathode and overall reaction of lead storage battery.",
-              "marks": 2
-            }
-          ],
-          "hasOrChoice": false
-        },
-        {
-          "id": "L0NoZW1pc3RyeS9DWV8yMDI0X01haW5fUVAvNTYtMi0yX0NoZW1pc3RyeS5wZGY__q_32_34",
-          "paperId": "L0NoZW1pc3RyeS9DWV8yMDI0X01haW5fUVAvNTYtMi0yX0NoZW1pc3RyeS5wZGY",
-          "year": 2024,
-          "examType": "Main",
-          "setCode": "56-2-2",
-          "questionNumber": "32",
-          "section": "Section E",
-          "marks": 5,
-          "questionType": "LA",
-          "chapter": "Coordination Compounds",
-          "topic": "Crystal Field Theory / IUPAC / VBT",
-          "fullText": "Answer any five of the following :",
-          "subParts": [
-            {
-              "label": "(a)",
-              "text": "How is the crystal field splitting energy for octahedral complex (Δ₀) related to that of tetrahedral complex (Δₜ)?",
-              "marks": 1
-            },
-            {
-              "label": "(b)",
-              "text": "Write the IUPAC name of the following complex : [PtCl₂(en)₂] (NO₃)₂",
-              "marks": 1
-            },
-            {
-              "label": "(c)",
-              "text": "Write the geometry and magnetic behaviour of the complex [Ni(CO)₄] on the basis of Valency Bond Theory (VBT).",
-              "marks": 1
-            },
-            {
-              "label": "(d)",
-              "text": "What type of isomerism is shown by the complex [Co(NH₃)₆] [Cr(CN)₆]?",
-              "marks": 1
-            },
-            {
-              "label": "(e)",
-              "text": "For the coordination compound on the basis of crystal field theory, write the electronic configuration for d⁴ ion if Δ₀ < P. Is the coordination compound a high spin or low spin complex?",
-              "marks": 1
-            },
-            {
-              "label": "(f)",
-              "text": "Out of [Co(NH₃)₆]³⁺ and [Co(NH₃)₄Cl₂]⁺, which complex is heteroleptic and why?",
-              "marks": 1
-            },
-            {
-              "label": "(g)",
-              "text": "Draw the structures of optical isomers of [PtCl₂(en)₂]²⁺.",
-              "marks": 1
-            }
-          ],
-          "hasOrChoice": false
-        },
-        {
-          "id": "L0NoZW1pc3RyeS9DWV8yMDI0X01haW5fUVAvNTYtMi0yX0NoZW1pc3RyeS5wZGY__q_33_35",
-          "paperId": "L0NoZW1pc3RyeS9DWV8yMDI0X01haW5fUVAvNTYtMi0yX0NoZW1pc3RyeS5wZGY",
-          "year": 2024,
-          "examType": "Main",
-          "setCode": "56-2-2",
-          "questionNumber": "33",
-          "section": "Section E",
-          "marks": 5,
-          "questionType": "LA",
-          "chapter": "Aldehydes, Ketones and Carboxylic Acids",
-          "topic": "Chemical Reactions",
-          "fullText": "Answer the following :",
-          "subParts": [
-            {
-              "label": "(a) (i) (1)",
-              "text": "Oxidation of aldehydes is easier as compared to ketones.",
-              "marks": 1
-            },
-            {
-              "label": "(a) (i) (2)",
-              "text": "The alpha (α) hydrogen atoms of aldehydes are acidic in nature.",
-              "marks": 1
-            },
-            {
-              "label": "(a) (ii)",
-              "text": "Write the products in the following reactions: (1) Acetophenone + NaOH/I₂, (2) Benzoyl chloride + (CH₃)₂Cd",
-              "marks": 2
-            },
-            {
-              "label": "(a) (iii)",
-              "text": "Give a simple chemical test to distinguish between ethanoic acid and ethanal.",
-              "marks": 1
-            }
-          ],
-          "hasOrChoice": false
-        },
-        {
-          "id": "L0NoZW1pc3RyeS9DWV8yMDI0X01haW5fUVAvNTYtMi0yX0NoZW1pc3RyeS5wZGY__q_33_OR_36",
-          "paperId": "L0NoZW1pc3RyeS9DWV8yMDI0X01haW5fUVAvNTYtMi0yX0NoZW1pc3RyeS5wZGY",
-          "year": 2024,
-          "examType": "Main",
-          "setCode": "56-2-2",
-          "questionNumber": "33_OR",
-          "section": "Section E",
-          "marks": 5,
-          "questionType": "LA",
-          "chapter": "Aldehydes, Ketones and Carboxylic Acids",
-          "topic": "Chemical Reactions / Conversions",
-          "fullText": "Alternative Question for 33 :",
-          "subParts": [
-            {
-              "label": "(b) (i)",
-              "text": "Draw structure of the 2,4-dinitrophenylhydrazone of benzaldehyde.",
-              "marks": 1
-            },
-            {
-              "label": "(b) (ii)",
-              "text": "Arrange the following in increasing order of their reactivity towards HCN : CH₃COCH₃, (CH₃)₃C - COCH₃, CH₃CHO",
-              "marks": 1
-            },
-            {
-              "label": "(b) (iii)",
-              "text": "How can you convert phenyl magnesium bromide to benzoic acid?",
-              "marks": 1
-            },
-            {
-              "label": "(b) (iv)",
-              "text": "Give a simple chemical test to distinguish between benzaldehyde and ethanal.",
-              "marks": 1
-            },
-            {
-              "label": "(b) (v)",
-              "text": "Write the main product in the following reaction : CH₃ - C(=O) - CH₂ - COOC₂H₅ --(i) NaBH₄, (ii) H⁺ --> ?",
-              "marks": 1
-            }
-          ],
-          "hasOrChoice": false
-        }
-      ]
-    },
     "L0NoZW1pc3RyeS9DWV8yMDIzX01haW5fUVAvNTZfMV8zX0NoZW1pc3RyeS5wZGY": {
       "paperId": "L0NoZW1pc3RyeS9DWV8yMDIzX01haW5fUVAvNTZfMV8zX0NoZW1pc3RyeS5wZGY",
       "path": "/public.php/webdav/Chemistry/CY_2023_Main_QP/56_1_3_Chemistry.pdf",
@@ -46441,6 +45515,826 @@
           "orAlternativeText": "(b) (ii) Calculate ΔG° of the following cell at 25°C : Zn (s) | Zn2+(aq) || Cu2+ (aq) | Cu (s) Given : E°Zn2+/Zn = – 0.76 V, E°Cu2+/Cu = + 0.34 V, 1 F = 96500 C mol–1"
         }
       ]
+    },
+    "L0NoZW1pc3RyeS9DWV8yMDI0X01haW5fUVAvNTYtMi0yX0NoZW1pc3RyeS5wZGY": {
+      "paperId": "L0NoZW1pc3RyeS9DWV8yMDI0X01haW5fUVAvNTYtMi0yX0NoZW1pc3RyeS5wZGY",
+      "path": "/public.php/webdav/Chemistry/CY_2024_Main_QP/56-2-2_Chemistry.pdf",
+      "etag": "6aa61d6e49356",
+      "extractedAt": "2026-11-29T11:23:28.811Z",
+      "questions": [
+        {
+          "id": "L0NoZW1pc3RyeS9DWV8yMDI0X01haW5fUVAvNTYtMi0yX0NoZW1pc3RyeS5wZGY__q_1_0",
+          "paperId": "L0NoZW1pc3RyeS9DWV8yMDI0X01haW5fUVAvNTYtMi0yX0NoZW1pc3RyeS5wZGY",
+          "year": 2024,
+          "examType": "Main",
+          "setCode": "56-2-2",
+          "questionNumber": "1",
+          "section": "Section A",
+          "marks": 1,
+          "questionType": "MCQ",
+          "chapter": "The d- and f-Block Elements",
+          "topic": "Chemical Properties of KMnO4",
+          "fullText": "The product of oxidation of SO3^2- with MnO4^- in acidic medium is :",
+          "options": [
+            "(A) SO2",
+            "(B) SO4^2-",
+            "(C) S^2-",
+            "(D) S2O3^2-"
+          ],
+          "hasOrChoice": false
+        },
+        {
+          "id": "L0NoZW1pc3RyeS9DWV8yMDI0X01haW5fUVAvNTYtMi0yX0NoZW1pc3RyeS5wZGY__q_2_1",
+          "paperId": "L0NoZW1pc3RyeS9DWV8yMDI0X01haW5fUVAvNTYtMi0yX0NoZW1pc3RyeS5wZGY",
+          "year": 2024,
+          "examType": "Main",
+          "setCode": "56-2-2",
+          "questionNumber": "2",
+          "section": "Section A",
+          "marks": 1,
+          "questionType": "MCQ",
+          "chapter": "Coordination Compounds",
+          "topic": "Werner's Theory/Coordination Number",
+          "fullText": "The coordination number of Co in [Co(en)3]^3+ is :",
+          "options": [
+            "(A) 3",
+            "(B) 4",
+            "(C) 5",
+            "(D) 6"
+          ],
+          "hasOrChoice": false
+        },
+        {
+          "id": "L0NoZW1pc3RyeS9DWV8yMDI0X01haW5fUVAvNTYtMi0yX0NoZW1pc3RyeS5wZGY__q_3_2",
+          "paperId": "L0NoZW1pc3RyeS9DWV8yMDI0X01haW5fUVAvNTYtMi0yX0NoZW1pc3RyeS5wZGY",
+          "year": 2024,
+          "examType": "Main",
+          "setCode": "56-2-2",
+          "questionNumber": "3",
+          "section": "Section A",
+          "marks": 1,
+          "questionType": "MCQ",
+          "chapter": "Coordination Compounds",
+          "topic": "Werner's Theory",
+          "fullText": "Which one of the following complexes is non-ionisable ?",
+          "options": [
+            "(A) [Co(NH3)3 Cl3]",
+            "(B) [Co(NH3)4 Cl2] Cl",
+            "(C) [Co(NH3)5 Cl] Cl2",
+            "(D) [Co(NH3)6] Cl3"
+          ],
+          "hasOrChoice": false
+        },
+        {
+          "id": "L0NoZW1pc3RyeS9DWV8yMDI0X01haW5fUVAvNTYtMi0yX0NoZW1pc3RyeS5wZGY__q_4_3",
+          "paperId": "L0NoZW1pc3RyeS9DWV8yMDI0X01haW5fUVAvNTYtMi0yX0NoZW1pc3RyeS5wZGY",
+          "year": 2024,
+          "examType": "Main",
+          "setCode": "56-2-2",
+          "questionNumber": "4",
+          "section": "Section A",
+          "marks": 1,
+          "questionType": "MCQ",
+          "chapter": "Haloalkanes and Haloarenes",
+          "topic": "Classification of Haloalkanes",
+          "fullText": "Which of the following is a benzylic halide ?",
+          "options": [
+            "(A) Image of C6H5-CH2-CH2-X",
+            "(B) Image of C6H4(X)(CH3) (ortho-substituted)",
+            "(C) Image of C6H5-C(CH3)2-X",
+            "(D) Image of C6H5-CH2-CH(CH3)-X"
+          ],
+          "hasOrChoice": false,
+          "diagramNote": "Chemical structure options provided in the diagram."
+        },
+        {
+          "id": "L0NoZW1pc3RyeS9DWV8yMDI0X01haW5fUVAvNTYtMi0yX0NoZW1pc3RyeS5wZGY__q_5_4",
+          "paperId": "L0NoZW1pc3RyeS9DWV8yMDI0X01haW5fUVAvNTYtMi0yX0NoZW1pc3RyeS5wZGY",
+          "year": 2024,
+          "examType": "Main",
+          "setCode": "56-2-2",
+          "questionNumber": "5",
+          "section": "Section A",
+          "marks": 1,
+          "questionType": "MCQ",
+          "chapter": "Alcohols, Phenols and Ethers",
+          "topic": "Acidity of Phenols",
+          "fullText": "Phenol is less acidic than :",
+          "options": [
+            "(A) ethanol",
+            "(B) o-nitrophenol",
+            "(C) o-methoxyphenol",
+            "(D) o-methylphenol"
+          ],
+          "hasOrChoice": false
+        },
+        {
+          "id": "L0NoZW1pc3RyeS9DWV8yMDI0X01haW5fUVAvNTYtMi0yX0NoZW1pc3RyeS5wZGY__q_6_5",
+          "paperId": "L0NoZW1pc3RyeS9DWV8yMDI0X01haW5fUVAvNTYtMi0yX0NoZW1pc3RyeS5wZGY",
+          "year": 2024,
+          "examType": "Main",
+          "setCode": "56-2-2",
+          "questionNumber": "6",
+          "section": "Section A",
+          "marks": 1,
+          "questionType": "MCQ",
+          "chapter": "Alcohols, Phenols and Ethers",
+          "topic": "Reaction of Ethers with HI",
+          "fullText": "(CH3)3 C - O - CH3 reacts with HI to give :",
+          "options": [
+            "(A) (CH3)3 C - I + CH3OH",
+            "(B) (CH3)3 C - I + CH3 - I",
+            "(C) (CH3)3 C - OH + CH3 - I",
+            "(D) (CH3)3 C - OH + CH3OH"
+          ],
+          "hasOrChoice": false
+        },
+        {
+          "id": "L0NoZW1pc3RyeS9DWV8yMDI0X01haW5fUVAvNTYtMi0yX0NoZW1pc3RyeS5wZGY__q_7_6",
+          "paperId": "L0NoZW1pc3RyeS9DWV8yMDI0X01haW5fUVAvNTYtMi0yX0NoZW1pc3RyeS5wZGY",
+          "year": 2024,
+          "examType": "Main",
+          "setCode": "56-2-2",
+          "questionNumber": "7",
+          "section": "Section A",
+          "marks": 1,
+          "questionType": "MCQ",
+          "chapter": "Alcohols, Phenols and Ethers",
+          "topic": "Chemical Reactions of Phenol",
+          "fullText": "Aspirin is formed by the acetylation of :",
+          "options": [
+            "(A) Benzoic acid",
+            "(B) Phenol",
+            "(C) Salicylic acid",
+            "(D) Phthalic acid"
+          ],
+          "hasOrChoice": false
+        },
+        {
+          "id": "L0NoZW1pc3RyeS9DWV8yMDI0X01haW5fUVAvNTYtMi0yX0NoZW1pc3RyeS5wZGY__q_8_7",
+          "paperId": "L0NoZW1pc3RyeS9DWV8yMDI0X01haW5fUVAvNTYtMi0yX0NoZW1pc3RyeS5wZGY",
+          "year": 2024,
+          "examType": "Main",
+          "setCode": "56-2-2",
+          "questionNumber": "8",
+          "section": "Section A",
+          "marks": 1,
+          "questionType": "MCQ",
+          "chapter": "Solutions",
+          "topic": "Non-Ideal Solutions/Azeotropes",
+          "fullText": "An azeotropic solution of two liquids has boiling point higher than either of them when it :",
+          "options": [
+            "(A) is saturated",
+            "(B) shows positive deviation from Raoult's law",
+            "(C) shows negative deviation from Raoult's law",
+            "(D) shows no deviation from Raoult's law"
+          ],
+          "hasOrChoice": false
+        },
+        {
+          "id": "L0NoZW1pc3RyeS9DWV8yMDI0X01haW5fUVAvNTYtMi0yX0NoZW1pc3RyeS5wZGY__q_9_8",
+          "paperId": "L0NoZW1pc3RyeS9DWV8yMDI0X01haW5fUVAvNTYtMi0yX0NoZW1pc3RyeS5wZGY",
+          "year": 2024,
+          "examType": "Main",
+          "setCode": "56-2-2",
+          "questionNumber": "9",
+          "section": "Section A",
+          "marks": 1,
+          "questionType": "MCQ",
+          "chapter": "Electrochemistry",
+          "topic": "Electrolysis",
+          "fullText": "During electrolysis of aqueous CuCl2",
+          "options": [
+            "(A) H2 (g) is liberated at cathode",
+            "(B) Cu is formed at cathode",
+            "(C) O2 (g) is liberated at anode",
+            "(D) Cl2 (g) is liberated at cathode"
+          ],
+          "hasOrChoice": false
+        },
+        {
+          "id": "L0NoZW1pc3RyeS9DWV8yMDI0X01haW5fUVAvNTYtMi0yX0NoZW1pc3RyeS5wZGY__q_10_9",
+          "paperId": "L0NoZW1pc3RyeS9DWV8yMDI0X01haW5fUVAvNTYtMi0yX0NoZW1pc3RyeS5wZGY",
+          "year": 2024,
+          "examType": "Main",
+          "setCode": "56-2-2",
+          "questionNumber": "10",
+          "section": "Section A",
+          "marks": 1,
+          "questionType": "MCQ",
+          "chapter": "Chemical Kinetics",
+          "topic": "First Order Kinetics",
+          "fullText": "Half-life period of a first order reaction is 1386 seconds. The rate constant (k) of the reaction is :",
+          "options": [
+            "(A) 0.5 * 10^-3 s^-1",
+            "(B) 5.0 * 10^-3 s^-1",
+            "(C) 5 * 10^-2 s^-1",
+            "(D) 0.5 * 10^-2 s^-1"
+          ],
+          "hasOrChoice": false
+        },
+        {
+          "id": "L0NoZW1pc3RyeS9DWV8yMDI0X01haW5fUVAvNTYtMi0yX0NoZW1pc3RyeS5wZGY__q_11_10",
+          "paperId": "L0NoZW1pc3RyeS9DWV8yMDI0X01haW5fUVAvNTYtMi0yX0NoZW1pc3RyeS5wZGY",
+          "year": 2024,
+          "examType": "Main",
+          "setCode": "56-2-2",
+          "questionNumber": "11",
+          "section": "Section A",
+          "marks": 1,
+          "questionType": "MCQ",
+          "chapter": "Solutions",
+          "topic": "Colligative Properties",
+          "fullText": "The relative lowering of vapour pressure of an aqueous solution containing non-volatile solute is 0.0225. The mole fraction of the non-volatile solute is :",
+          "options": [
+            "(A) 0.80",
+            "(B) 0.725",
+            "(C) 0.15",
+            "(D) 0.0225"
+          ],
+          "hasOrChoice": false
+        },
+        {
+          "id": "L0NoZW1pc3RyeS9DWV8yMDI0X01haW5fUVAvNTYtMi0yX0NoZW1pc3RyeS5wZGY__q_12_11",
+          "paperId": "L0NoZW1pc3RyeS9DWV8yMDI0X01haW5fUVAvNTYtMi0yX0NoZW1pc3RyeS5wZGY",
+          "year": 2024,
+          "examType": "Main",
+          "setCode": "56-2-2",
+          "questionNumber": "12",
+          "section": "Section A",
+          "marks": 1,
+          "questionType": "MCQ",
+          "chapter": "Chemical Kinetics",
+          "topic": "Rate Law",
+          "fullText": "The rate of the reaction 2A + B2 → 2AB is given by Rate = k [A]^2 [B2]. The value of rate constant (k) can be increased by :",
+          "options": [
+            "(A) increasing the concentration of A",
+            "(B) increasing the concentration of B",
+            "(C) increasing the temperature",
+            "(D) all the above three"
+          ],
+          "hasOrChoice": false
+        },
+        {
+          "id": "L0NoZW1pc3RyeS9DWV8yMDI0X01haW5fUVAvNTYtMi0yX0NoZW1pc3RyeS5wZGY__q_13_12",
+          "paperId": "L0NoZW1pc3RyeS9DWV8yMDI0X01haW5fUVAvNTYtMi0yX0NoZW1pc3RyeS5wZGY",
+          "year": 2024,
+          "examType": "Main",
+          "setCode": "56-2-2",
+          "questionNumber": "13",
+          "section": "Section A",
+          "marks": 1,
+          "questionType": "Assertion-Reason",
+          "chapter": "Amines",
+          "topic": "Gabriel Phthalimide Synthesis",
+          "fullText": "Assertion (A) : Aromatic primary amines can be prepared by Gabriel phthalimide synthesis. Reason (R) : Alkyl halide undergoes nucleophilic substitution with anion formed by phthalimide.",
+          "options": [
+            "(A) Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of the Assertion (A).",
+            "(B) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of the Assertion (A).",
+            "(C) Assertion (A) is true, but Reason (R) is false.",
+            "(D) Assertion (A) is false, but Reason (R) is true."
+          ],
+          "hasOrChoice": false
+        },
+        {
+          "id": "L0NoZW1pc3RyeS9DWV8yMDI0X01haW5fUVAvNTYtMi0yX0NoZW1pc3RyeS5wZGY__q_14_13",
+          "paperId": "L0NoZW1pc3RyeS9DWV8yMDI0X01haW5fUVAvNTYtMi0yX0NoZW1pc3RyeS5wZGY",
+          "year": 2024,
+          "examType": "Main",
+          "setCode": "56-2-2",
+          "questionNumber": "14",
+          "section": "Section A",
+          "marks": 1,
+          "questionType": "Assertion-Reason",
+          "chapter": "Biomolecules",
+          "topic": "Nucleic Acids",
+          "fullText": "Assertion (A) : Uracil base is present in RNA. Reason (R) : RNA undergoes self-replication.",
+          "options": [
+            "(A) Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of the Assertion (A).",
+            "(B) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of the Assertion (A).",
+            "(C) Assertion (A) is true, but Reason (R) is false.",
+            "(D) Assertion (A) is false, but Reason (R) is true."
+          ],
+          "hasOrChoice": false
+        },
+        {
+          "id": "L0NoZW1pc3RyeS9DWV8yMDI0X01haW5fUVAvNTYtMi0yX0NoZW1pc3RyeS5wZGY__q_15_14",
+          "paperId": "L0NoZW1pc3RyeS9DWV8yMDI0X01haW5fUVAvNTYtMi0yX0NoZW1pc3RyeS5wZGY",
+          "year": 2024,
+          "examType": "Main",
+          "setCode": "56-2-2",
+          "questionNumber": "15",
+          "section": "Section A",
+          "marks": 1,
+          "questionType": "Assertion-Reason",
+          "chapter": "Amines",
+          "topic": "Diazonium Salts",
+          "fullText": "Assertion (A) : Diazonium salts of aliphatic amines are more stable than those of aromatic amines. Reason (R) : Diazonium salts of aromatic amines show resonance.",
+          "options": [
+            "(A) Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of the Assertion (A).",
+            "(B) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of the Assertion (A).",
+            "(C) Assertion (A) is true, but Reason (R) is false.",
+            "(D) Assertion (A) is false, but Reason (R) is true."
+          ],
+          "hasOrChoice": false
+        },
+        {
+          "id": "L0NoZW1pc3RyeS9DWV8yMDI0X01haW5fUVAvNTYtMi0yX0NoZW1pc3RyeS5wZGY__q_16_15",
+          "paperId": "L0NoZW1pc3RyeS9DWV8yMDI0X01haW5fUVAvNTYtMi0yX0NoZW1pc3RyeS5wZGY",
+          "year": 2024,
+          "examType": "Main",
+          "setCode": "56-2-2",
+          "questionNumber": "16",
+          "section": "Section A",
+          "marks": 1,
+          "questionType": "Assertion-Reason",
+          "chapter": "Amines",
+          "topic": "Basicity of Amines",
+          "fullText": "Assertion (A) : Acetanilide (C6H5-NHCOCH3) is less basic than aniline. Reason (R) : Acetylation of aniline results in decrease of electron density on nitrogen in acetanilide.",
+          "options": [
+            "(A) Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of the Assertion (A).",
+            "(B) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of the Assertion (A).",
+            "(C) Assertion (A) is true, but Reason (R) is false.",
+            "(D) Assertion (A) is false, but Reason (R) is true."
+          ],
+          "hasOrChoice": false
+        },
+        {
+          "id": "L0NoZW1pc3RyeS9DWV8yMDI0X01haW5fUVAvNTYtMi0yX0NoZW1pc3RyeS5wZGY__q_17_16",
+          "paperId": "L0NoZW1pc3RyeS9DWV8yMDI0X01haW5fUVAvNTYtMi0yX0NoZW1pc3RyeS5wZGY",
+          "year": 2024,
+          "examType": "Main",
+          "setCode": "56-2-2",
+          "questionNumber": "17",
+          "section": "Section B",
+          "marks": 2,
+          "questionType": "VSA",
+          "chapter": "Biomolecules",
+          "topic": "Proteins/Nucleic Acids",
+          "fullText": "Define the following terms :",
+          "subParts": [
+            {
+              "label": "(a)",
+              "text": "Essential amino acids",
+              "marks": 1
+            },
+            {
+              "label": "(b)",
+              "text": "Nucleotide",
+              "marks": 1
+            }
+          ],
+          "hasOrChoice": false
+        },
+        {
+          "id": "L0NoZW1pc3RyeS9DWV8yMDI0X01haW5fUVAvNTYtMi0yX0NoZW1pc3RyeS5wZGY__q_18_17",
+          "paperId": "L0NoZW1pc3RyeS9DWV8yMDI0X01haW5fUVAvNTYtMi0yX0NoZW1pc3RyeS5wZGY",
+          "year": 2024,
+          "examType": "Main",
+          "setCode": "56-2-2",
+          "questionNumber": "18",
+          "section": "Section B",
+          "marks": 2,
+          "questionType": "VSA",
+          "chapter": "Haloalkanes and Haloarenes",
+          "topic": "SN1 Reaction Mechanism",
+          "fullText": "(a) In the following pair of compounds, which compound undergoes SN1 reaction faster and why ? [C6H5-CH2Cl] OR [C6H11-CH2Cl (cyclohexylmethyl chloride structure implied)]",
+          "subParts": [
+            {
+              "label": "(a)",
+              "text": "In the following pair of compounds, which compound undergoes SN1 reaction faster and why?",
+              "marks": 1
+            },
+            {
+              "label": "(b)",
+              "text": "Write the major product in the following: [Cyclohexene + Br2, UV light]",
+              "marks": 1
+            }
+          ],
+          "hasOrChoice": false
+        },
+        {
+          "id": "L0NoZW1pc3RyeS9DWV8yMDI0X01haW5fUVAvNTYtMi0yX0NoZW1pc3RyeS5wZGY__q_19_18",
+          "paperId": "L0NoZW1pc3RyeS9DWV8yMDI0X01haW5fUVAvNTYtMi0yX0NoZW1pc3RyeS5wZGY",
+          "year": 2024,
+          "examType": "Main",
+          "setCode": "56-2-2",
+          "questionNumber": "19",
+          "section": "Section B",
+          "marks": 2,
+          "questionType": "SA",
+          "chapter": "Chemical Kinetics",
+          "topic": "First Order Rate Law",
+          "fullText": "A first order reaction has a rate constant 1.25 * 10^-3 s^-1. How long will 5 g of this reactant take to reduce to 2.5 g ? [log 2 = 0.301, log 3 = 0.4771, log 4 = 0.6021]",
+          "hasOrChoice": false
+        },
+        {
+          "id": "L0NoZW1pc3RyeS9DWV8yMDI0X01haW5fUVAvNTYtMi0yX0NoZW1pc3RyeS5wZGY__q_20_19",
+          "paperId": "L0NoZW1pc3RyeS9DWV8yMDI0X01haW5fUVAvNTYtMi0yX0NoZW1pc3RyeS5wZGY",
+          "year": 2024,
+          "examType": "Main",
+          "setCode": "56-2-2",
+          "questionNumber": "20",
+          "section": "Section B",
+          "marks": 2,
+          "questionType": "SA",
+          "chapter": "The d- and f-Block Elements",
+          "topic": "Lanthanoid Contraction/Transition Metals Properties",
+          "fullText": "(a) What is lanthanoid contraction ? Actinoid contraction is greater from element to element than lanthanoid contraction. Why?",
+          "hasOrChoice": true,
+          "orAlternativeText": "(b) Why do transition metals have high enthalpy of atomization ? Which element of 3d-series has lowest enthalpy of atomization ?"
+        },
+        {
+          "id": "L0NoZW1pc3RyeS9DWV8yMDI0X01haW5fUVAvNTYtMi0yX0NoZW1pc3RyeS5wZGY__q_21_20",
+          "paperId": "L0NoZW1pc3RyeS9DWV8yMDI0X01haW5fUVAvNTYtMi0yX0NoZW1pc3RyeS5wZGY",
+          "year": 2024,
+          "examType": "Main",
+          "setCode": "56-2-2",
+          "questionNumber": "21",
+          "section": "Section B",
+          "marks": 2,
+          "questionType": "SA",
+          "chapter": "Solutions",
+          "topic": "Osmotic Pressure",
+          "fullText": "A 4% solution of urea (molar mass = 60 g mol^-1) is isotonic with 5.2% solution of an unknown organic substance. Calculate the molecular weight of the unknown organic substance.",
+          "hasOrChoice": false
+        },
+        {
+          "id": "L0NoZW1pc3RyeS9DWV8yMDI0X01haW5fUVAvNTYtMi0yX0NoZW1pc3RyeS5wZGY__q_22_21",
+          "paperId": "L0NoZW1pc3RyeS9DWV8yMDI0X01haW5fUVAvNTYtMi0yX0NoZW1pc3RyeS5wZGY",
+          "year": 2024,
+          "examType": "Main",
+          "setCode": "56-2-2",
+          "questionNumber": "22",
+          "section": "Section C",
+          "marks": 3,
+          "questionType": "SA",
+          "chapter": "Chemical Kinetics",
+          "topic": "Arrhenius Equation/Activation Energy",
+          "fullText": "The rate of a gaseous reaction triples when temperature is increased from 17ºC to 27ºC. Calculate the energy of activation for this reaction. [Given : 2.303 R = 19.15 JK^-1 mol^-1, log 3 = 0.48]",
+          "hasOrChoice": false
+        },
+        {
+          "id": "L0NoZW1pc3RyeS9DWV8yMDI0X01haW5fUVAvNTYtMi0yX0NoZW1pc3RyeS5wZGY__q_23_22",
+          "paperId": "L0NoZW1pc3RyeS9DWV8yMDI0X01haW5fUVAvNTYtMi0yX0NoZW1pc3RyeS5wZGY",
+          "year": 2024,
+          "examType": "Main",
+          "setCode": "56-2-2",
+          "questionNumber": "23",
+          "section": "Section C",
+          "marks": 3,
+          "questionType": "SA",
+          "chapter": "Electrochemistry",
+          "topic": "Nernst Equation",
+          "fullText": "Calculate emf of the following cell : Zn (s) | Zn^2+ (0.1 M) || Sn^2+ (0.001 M) | Sn (s). Given : E°Zn^2+/Zn = -0.76 V, E°Sn^2+/Sn = -0.14 V [log 10 = 1]",
+          "hasOrChoice": false
+        },
+        {
+          "id": "L0NoZW1pc3RyeS9DWV8yMDI0X01haW5fUVAvNTYtMi0yX0NoZW1pc3RyeS5wZGY__q_24_23",
+          "paperId": "L0NoZW1pc3RyeS9DWV8yMDI0X01haW5fUVAvNTYtMi0yX0NoZW1pc3RyeS5wZGY",
+          "year": 2024,
+          "examType": "Main",
+          "setCode": "56-2-2",
+          "questionNumber": "24",
+          "section": "Section C",
+          "marks": 3,
+          "questionType": "SA",
+          "chapter": "Solutions",
+          "topic": "Raoult's Law/Vapour Pressure",
+          "fullText": "The vapour pressure of a solvent at 283 K is 100 mm Hg. Calculate the vapour pressure of a dilute solution containing 1 mole of a strong electrolyte AB in 50 moles of the solvent at 283 K (assuming complete dissociation of solute AB).",
+          "hasOrChoice": false
+        },
+        {
+          "id": "L0NoZW1pc3RyeS9DWV8yMDI0X01haW5fUVAvNTYtMi0yX0NoZW1pc3RyeS5wZGY__q_25_24",
+          "paperId": "L0NoZW1pc3RyeS9DWV8yMDI0X01haW5fUVAvNTYtMi0yX0NoZW1pc3RyeS5wZGY",
+          "year": 2024,
+          "examType": "Main",
+          "setCode": "56-2-2",
+          "questionNumber": "25",
+          "section": "Section C",
+          "marks": 3,
+          "questionType": "SA",
+          "chapter": "Aldehydes, Ketones and Carboxylic Acids",
+          "topic": "Chemical Conversions",
+          "fullText": "Write the structures of A, B and C in the following reactions:",
+          "subParts": [
+            {
+              "label": "(a)",
+              "text": "CH3-CH2-Br --(KCN)--> A --(Partial hydrolysis)--> B --(NaOH+Br2)--> C",
+              "marks": 1.5
+            },
+            {
+              "label": "(b)",
+              "text": "Nitrobenzene --(Fe+HCl)--> A --(NaNO2+HCl, 273-278K)--> B --(C2H5OH)--> C",
+              "marks": 1.5
+            }
+          ],
+          "hasOrChoice": false
+        },
+        {
+          "id": "L0NoZW1pc3RyeS9DWV8yMDI0X01haW5fUVAvNTYtMi0yX0NoZW1pc3RyeS5wZGY__q_26_25",
+          "paperId": "L0NoZW1pc3RyeS9DWV8yMDI0X01haW5fUVAvNTYtMi0yX0NoZW1pc3RyeS5wZGY",
+          "year": 2024,
+          "examType": "Main",
+          "setCode": "56-2-2",
+          "questionNumber": "26",
+          "section": "Section C",
+          "marks": 3,
+          "questionType": "SA",
+          "chapter": "Aldehydes, Ketones and Carboxylic Acids",
+          "topic": "Named Reactions",
+          "fullText": "Write the reaction involved in the following :",
+          "subParts": [
+            {
+              "label": "(a)",
+              "text": "Wolff-Kishner reduction",
+              "marks": 1
+            },
+            {
+              "label": "(b)",
+              "text": "Decarboxylation reaction",
+              "marks": 1
+            },
+            {
+              "label": "(c)",
+              "text": "Cannizzaro reaction",
+              "marks": 1
+            }
+          ],
+          "hasOrChoice": false
+        },
+        {
+          "id": "L0NoZW1pc3RyeS9DWV8yMDI0X01haW5fUVAvNTYtMi0yX0NoZW1pc3RyeS5wZGY__q_27_26",
+          "paperId": "L0NoZW1pc3RyeS9DWV8yMDI0X01haW5fUVAvNTYtMi0yX0NoZW1pc3RyeS5wZGY",
+          "year": 2024,
+          "examType": "Main",
+          "setCode": "56-2-2",
+          "questionNumber": "27",
+          "section": "Section C",
+          "marks": 3,
+          "questionType": "SA",
+          "chapter": "Alcohols, Phenols and Ethers",
+          "topic": "Preparations",
+          "fullText": "Give the equations of reactions for the preparation of : (any three)",
+          "subParts": [
+            {
+              "label": "(a)",
+              "text": "Phenol from chlorobenzene",
+              "marks": 1
+            },
+            {
+              "label": "(b)",
+              "text": "Salicylaldehyde from phenol",
+              "marks": 1
+            },
+            {
+              "label": "(c)",
+              "text": "2-Methoxyacetophenone from anisole",
+              "marks": 1
+            },
+            {
+              "label": "(d)",
+              "text": "Picric acid from phenol",
+              "marks": 1
+            }
+          ],
+          "hasOrChoice": false
+        },
+        {
+          "id": "L0NoZW1pc3RyeS9DWV8yMDI0X01haW5fUVAvNTYtMi0yX0NoZW1pc3RyeS5wZGY__q_28_27",
+          "paperId": "L0NoZW1pc3RyeS9DWV8yMDI0X01haW5fUVAvNTYtMi0yX0NoZW1pc3RyeS5wZGY",
+          "year": 2024,
+          "examType": "Main",
+          "setCode": "56-2-2",
+          "questionNumber": "28",
+          "section": "Section C",
+          "marks": 3,
+          "questionType": "SA",
+          "chapter": "Haloalkanes and Haloarenes",
+          "topic": "Chemical Properties",
+          "fullText": "Give reasons for the following :",
+          "subParts": [
+            {
+              "label": "(a)",
+              "text": "Chlorine is ortho/para directing in electrophilic aromatic substitution reactions, though chlorine is an electron withdrawing group.",
+              "marks": 1
+            },
+            {
+              "label": "(b)",
+              "text": "Racemic mixture is optically inactive.",
+              "marks": 1
+            },
+            {
+              "label": "(c)",
+              "text": "Allyl chloride is hydrolysed more readily than n-propyl chloride.",
+              "marks": 1
+            }
+          ],
+          "hasOrChoice": false
+        },
+        {
+          "id": "L0NoZW1pc3RyeS9DWV8yMDI0X01haW5fUVAvNTYtMi0yX0NoZW1pc3RyeS5wZGY__q_29_28",
+          "paperId": "L0NoZW1pc3RyeS9DWV8yMDI0X01haW5fUVAvNTYtMi0yX0NoZW1pc3RyeS5wZGY",
+          "year": 2024,
+          "examType": "Main",
+          "setCode": "56-2-2",
+          "questionNumber": "29",
+          "section": "Section D",
+          "marks": 4,
+          "questionType": "Case-Based",
+          "chapter": "The d- and f-Block Elements",
+          "topic": "Properties of Transition Elements",
+          "fullText": "Transition metals have incomplete d-subshell either in neutral atom or in their ions. The presence of partly filled d-orbitals in their atoms makes transition elements different from that of the non-transition elements. With partly filled d-orbitals, these elements exhibit certain characteristic properties such as display of a variety of oxidation states, formation of coloured ions and entering into complex formation with a variety of ligands. The transition metals and their compounds also exhibit catalytic properties and paramagnetic behaviour. The transition metals are very hard and have low volatility. An examination of the E°M2+/M values shows the varying trends.",
+          "subParts": [
+            {
+              "label": "(a)",
+              "text": "On what basis can we say that Cu is a transition element but Zn is not ? (Atomic number : Cu = 29, Zn = 30)",
+              "marks": 1
+            },
+            {
+              "label": "(b)",
+              "text": "Why do transition elements show variety of oxidation states ?",
+              "marks": 1
+            },
+            {
+              "label": "(c)",
+              "text": "(i) Why do E°M2+/M values show irregular trend from Vanadium to Zinc? (ii) How is the variability in oxidation states of transition metals different from that of the non-transition elements ?",
+              "marks": 2
+            }
+          ],
+          "hasOrChoice": false
+        },
+        {
+          "id": "L0NoZW1pc3RyeS9DWV8yMDI0X01haW5fUVAvNTYtMi0yX0NoZW1pc3RyeS5wZGY__q_29_OR_29",
+          "paperId": "L0NoZW1pc3RyeS9DWV8yMDI0X01haW5fUVAvNTYtMi0yX0NoZW1pc3RyeS5wZGY",
+          "year": 2024,
+          "examType": "Main",
+          "setCode": "56-2-2",
+          "questionNumber": "29_OR",
+          "section": "Section D",
+          "marks": 4,
+          "questionType": "Case-Based",
+          "chapter": "The d- and f-Block Elements",
+          "topic": "Transition Metals Chemistry",
+          "fullText": "OR Alternative for 29(c): (i) Of the d^4 species, Cr^2+ is strongly reducing while Mn^3+ is strongly oxidizing. Why? (Atomic number : Cr = 24, Mn = 25) (ii) Complete the following ionic equation : 2MnO4^- + H2O + I^- →",
+          "subParts": [
+            {
+              "label": "(c)(i)",
+              "text": "Of the d^4 species, Cr^2+ is strongly reducing while Mn^3+ is strongly oxidizing. Why? (Atomic number : Cr = 24, Mn = 25)",
+              "marks": 2
+            },
+            {
+              "label": "(c)(ii)",
+              "text": "Complete the following ionic equation: 2MnO4^- + H2O + I^- →",
+              "marks": 2
+            }
+          ],
+          "hasOrChoice": false
+        },
+        {
+          "id": "L0NoZW1pc3RyeS9DWV8yMDI0X01haW5fUVAvNTYtMi0yX0NoZW1pc3RyeS5wZGY__q_30_30",
+          "paperId": "L0NoZW1pc3RyeS9DWV8yMDI0X01haW5fUVAvNTYtMi0yX0NoZW1pc3RyeS5wZGY",
+          "year": 2024,
+          "examType": "Main",
+          "setCode": "56-2-2",
+          "questionNumber": "30",
+          "section": "Section D",
+          "marks": 4,
+          "questionType": "Case-Based",
+          "chapter": "Biomolecules",
+          "topic": "Carbohydrates",
+          "fullText": "Carbohydrates are essential for life in both plants and animals. Carbohydrates are used as storage molecules as starch in plants and glycogen in animals. Chemically they are polyhydroxy aldehydes or ketones. On the basis of their behaviour on hydrolysis, carbohydrates are classified as monosaccharides, oligosaccharides and polysaccharides. All monosaccharides are reducing sugars, i.e., they are oxidized by Tollens' reagent and Fehling's solution. A monosaccharide like glucose is aldohexose and its molecular formula was found to be C6H12O6. After reacting with different reagents like HI, H2N-OH, Bromine water, (CH3CO)2O, etc. its structure was found to contain one aldehyde group, one primary alcoholic group (-CH2OH) and four secondary alcoholic groups (>CHOH). Despite having the aldehyde group, glucose does not give some of the reactions of aldehyde group like Schiff's test, NaHSO3 addition. This explains the existence of glucose in two cyclic hemiacetal forms which differ only in the configuration of the hydroxyl group at C-1.",
+          "subParts": [
+            {
+              "label": "(a)",
+              "text": "What are reducing sugars ?",
+              "marks": 1
+            },
+            {
+              "label": "(b)",
+              "text": "Classify the following into monosaccharide and disaccharide : Fructose, Sucrose, Lactose, Galactose",
+              "marks": 1
+            },
+            {
+              "label": "(c)",
+              "text": "Name the polysaccharide which is known as ‘animal starch’. Why is it called ‘animal starch’ ?",
+              "marks": 2
+            }
+          ],
+          "hasOrChoice": false
+        },
+        {
+          "id": "L0NoZW1pc3RyeS9DWV8yMDI0X01haW5fUVAvNTYtMi0yX0NoZW1pc3RyeS5wZGY__q_30_OR_31",
+          "paperId": "L0NoZW1pc3RyeS9DWV8yMDI0X01haW5fUVAvNTYtMi0yX0NoZW1pc3RyeS5wZGY",
+          "year": 2024,
+          "examType": "Main",
+          "setCode": "56-2-2",
+          "questionNumber": "30_OR",
+          "section": "Section D",
+          "marks": 4,
+          "questionType": "Case-Based",
+          "chapter": "Biomolecules",
+          "topic": "Carbohydrates",
+          "fullText": "OR Alternative for 30(c): (i) Name the isomers of glucose which in the cyclic form differ only in the configuration of the -OH group at C-1. (ii) Presence of which functional group was detected when glucose reacted with Br2 water ?",
+          "subParts": [
+            {
+              "label": "(c)(i)",
+              "text": "Name the isomers of glucose which in the cyclic form differ only in the configuration of the -OH group at C-1.",
+              "marks": 1
+            },
+            {
+              "label": "(c)(ii)",
+              "text": "Presence of which functional group was detected when glucose reacted with Br2 water ?",
+              "marks": 1
+            }
+          ],
+          "hasOrChoice": false
+        },
+        {
+          "id": "L0NoZW1pc3RyeS9DWV8yMDI0X01haW5fUVAvNTYtMi0yX0NoZW1pc3RyeS5wZGY__q_31_32",
+          "paperId": "L0NoZW1pc3RyeS9DWV8yMDI0X01haW5fUVAvNTYtMi0yX0NoZW1pc3RyeS5wZGY",
+          "year": 2024,
+          "examType": "Main",
+          "setCode": "56-2-2",
+          "questionNumber": "31",
+          "section": "Section E",
+          "marks": 5,
+          "questionType": "LA",
+          "chapter": "Electrochemistry",
+          "topic": "Conductance/Electrolysis",
+          "fullText": "(a) (i) The resistance of 0.05 M CH3COOH solution is found to be 100 ohm. If the cell constant is 0.0354 cm^-1, calculate the molar conductivity of the acetic acid solution. (ii) State Faraday's first law of electrolysis. How much charge in Faraday is required for the reduction of 1 mol of MnO4^- to Mn^2+ ?",
+          "hasOrChoice": true,
+          "orAlternativeText": "(b) (i) 0.0025 mol L^-1 acetic acid is 5.25 * 10^-5 S cm^-1. Calculate its degree of dissociation if Λm° for acetic acid is 390 S cm^2 mol^-1. (ii) Write anode, cathode and overall reaction of lead storage battery."
+        },
+        {
+          "id": "L0NoZW1pc3RyeS9DWV8yMDI0X01haW5fUVAvNTYtMi0yX0NoZW1pc3RyeS5wZGY__q_32_33",
+          "paperId": "L0NoZW1pc3RyeS9DWV8yMDI0X01haW5fUVAvNTYtMi0yX0NoZW1pc3RyeS5wZGY",
+          "year": 2024,
+          "examType": "Main",
+          "setCode": "56-2-2",
+          "questionNumber": "32",
+          "section": "Section E",
+          "marks": 5,
+          "questionType": "LA",
+          "chapter": "Coordination Compounds",
+          "topic": "Crystal Field Theory/Isomerism/VBT",
+          "fullText": "Answer any five of the following :",
+          "subParts": [
+            {
+              "label": "(a)",
+              "text": "How is the crystal field splitting energy for octahedral complex (Δo) related to that of tetrahedral complex (Δt)?",
+              "marks": 1
+            },
+            {
+              "label": "(b)",
+              "text": "Write the IUPAC name of the following complex : [PtCl2(en)2] (NO3)2",
+              "marks": 1
+            },
+            {
+              "label": "(c)",
+              "text": "Write the geometry and magnetic behaviour of the complex [Ni(CO)4] on the basis of Valency Bond Theory (VBT).",
+              "marks": 1
+            },
+            {
+              "label": "(d)",
+              "text": "What type of isomerism is shown by the complex [Co(NH3)6] [Cr(CN)6] ?",
+              "marks": 1
+            },
+            {
+              "label": "(e)",
+              "text": "For the coordination compound on the basis of crystal field theory, write the electronic configuration for d^4 ion if Δo < P. Is the coordination compound a high spin or low spin complex ?",
+              "marks": 1
+            },
+            {
+              "label": "(f)",
+              "text": "Out of [Co(NH3)6]^3+ and [Co(NH3)4Cl2]^+, which complex is heteroleptic and why ?",
+              "marks": 1
+            },
+            {
+              "label": "(g)",
+              "text": "Draw the structures of optical isomers of [PtCl2(en)2]^2+.",
+              "marks": 1
+            }
+          ],
+          "hasOrChoice": false
+        },
+        {
+          "id": "L0NoZW1pc3RyeS9DWV8yMDI0X01haW5fUVAvNTYtMi0yX0NoZW1pc3RyeS5wZGY__q_33_34",
+          "paperId": "L0NoZW1pc3RyeS9DWV8yMDI0X01haW5fUVAvNTYtMi0yX0NoZW1pc3RyeS5wZGY",
+          "year": 2024,
+          "examType": "Main",
+          "setCode": "56-2-2",
+          "questionNumber": "33",
+          "section": "Section E",
+          "marks": 5,
+          "questionType": "LA",
+          "chapter": "Aldehydes, Ketones and Carboxylic Acids",
+          "topic": "Chemical Properties/Reactivity",
+          "fullText": "(a) (i) Account for the following : (1) Oxidation of aldehydes is easier as compared to ketones. (2) The alpha (α) hydrogen atoms of aldehydes are acidic in nature. (ii) Write the products in the following reactions: [Reaction 1: Acetophenone + NaOH/I2 -> ? + ?; Reaction 2: Benzoyl chloride + (CH3)2Cd -> ? + CdCl2] (iii) Give a simple chemical test to distinguish between ethanoic acid and ethanal.",
+          "hasOrChoice": true,
+          "orAlternativeText": "(b) (i) Draw structure of the 2,4-dinitrophenylhydrazone of benzaldehyde. (ii) Arrange the following in increasing order of their reactivity towards HCN : CH3COCH3, (CH3)3C - COCH3, CH3CHO. (iii) How can you convert phenyl magnesium bromide to benzoic acid ? (iv) Give a simple chemical test to distinguish between benzaldehyde and ethanal. (v) Write the main product in the following reaction: CH3-C(=O)-CH2-COOC2H5 --(i) NaBH4, (ii) H+--> ?"
+        }
+      ]
     }
   },
   "answers": {
@@ -65445,6 +65339,1013 @@
         "Aniline is protonated to -NH3+ (deactivating and meta-directing) in conc. HNO3/H2SO4."
       ],
       "generatedAt": "2026-11-29T08:46:27.050Z"
+    },
+    "L0NoZW1pc3RyeS9DWV8yMDI0X0NvbXBfUVAvNTYtUy0xJTIwQ2hlbWlzdHJ5LnBkZg__q_1_0": {
+      "questionId": "L0NoZW1pc3RyeS9DWV8yMDI0X0NvbXBfUVAvNTYtUy0xJTIwQ2hlbWlzdHJ5LnBkZg__q_1_0",
+      "correctOption": "(A)",
+      "shortAnswer": "The cell potential is + 0.88 V.",
+      "explanationSteps": [
+        "Cell reaction is spontaneous, thus E_cell must be positive.",
+        "E_cell = E_cathode - E_anode = (+0.15) - (-0.73) = 0.88 V."
+      ],
+      "generatedAt": "2026-11-29T11:22:03.153Z"
+    },
+    "L0NoZW1pc3RyeS9DWV8yMDI0X0NvbXBfUVAvNTYtUy0xJTIwQ2hlbWlzdHJ5LnBkZg__q_2_1": {
+      "questionId": "L0NoZW1pc3RyeS9DWV8yMDI0X0NvbXBfUVAvNTYtUy0xJTIwQ2hlbWlzdHJ5LnBkZg__q_2_1",
+      "correctOption": "(C)",
+      "shortAnswer": "The most stable complex is [Pt(en)2Cl2]2+ due to the chelate effect.",
+      "explanationSteps": [
+        "Chelating ligands form more stable complexes than monodentate ligands.",
+        "Ethylene diamine (en) is a bidentate ligand forming a chelate ring."
+      ],
+      "generatedAt": "2026-11-29T11:22:03.153Z"
+    },
+    "L0NoZW1pc3RyeS9DWV8yMDI0X0NvbXBfUVAvNTYtUy0xJTIwQ2hlbWlzdHJ5LnBkZg__q_3_2": {
+      "questionId": "L0NoZW1pc3RyeS9DWV8yMDI0X0NvbXBfUVAvNTYtUy0xJTIwQ2hlbWlzdHJ5LnBkZg__q_3_2",
+      "correctOption": "(C)",
+      "shortAnswer": "The geometry is square planar.",
+      "explanationSteps": [
+        "Nickel is in +2 oxidation state (3d8).",
+        "CN- is a strong field ligand, forcing pairing of electrons resulting in dsp2 hybridization."
+      ],
+      "generatedAt": "2026-11-29T11:22:03.153Z"
+    },
+    "L0NoZW1pc3RyeS9DWV8yMDI0X0NvbXBfUVAvNTYtUy0xJTIwQ2hlbWlzdHJ5LnBkZg__q_4_3": {
+      "questionId": "L0NoZW1pc3RyeS9DWV8yMDI0X0NvbXBfUVAvNTYtUy0xJTIwQ2hlbWlzdHJ5LnBkZg__q_4_3",
+      "correctOption": "(A)",
+      "shortAnswer": "Fe2+ shows the highest magnetic moment.",
+      "explanationSteps": [
+        "Fe2+ ([Ar]3d6) has 4 unpaired electrons.",
+        "Cr3+ (3d3) has 3, Co2+ (3d7) has 3, Ni2+ (3d8) has 2 unpaired electrons."
+      ],
+      "generatedAt": "2026-11-29T11:22:03.153Z"
+    },
+    "L0NoZW1pc3RyeS9DWV8yMDI0X0NvbXBfUVAvNTYtUy0xJTIwQ2hlbWlzdHJ5LnBkZg__q_5_4": {
+      "questionId": "L0NoZW1pc3RyeS9DWV8yMDI0X0NvbXBfUVAvNTYtUy0xJTIwQ2hlbWlzdHJ5LnBkZg__q_5_4",
+      "correctOption": "(D)",
+      "shortAnswer": "The increasing order of basic strength in gaseous phase is NH3 < CH3NH2 < (CH3)2NH < (CH3)3N.",
+      "explanationSteps": [
+        "Basic strength increases with the number of electron-donating alkyl groups.",
+        "Alkyl groups increase electron density on nitrogen via the +I effect."
+      ],
+      "generatedAt": "2026-11-29T11:22:03.153Z"
+    },
+    "L0NoZW1pc3RyeS9DWV8yMDI0X0NvbXBfUVAvNTYtUy0xJTIwQ2hlbWlzdHJ5LnBkZg__q_6_5": {
+      "questionId": "L0NoZW1pc3RyeS9DWV8yMDI0X0NvbXBfUVAvNTYtUy0xJTIwQ2hlbWlzdHJ5LnBkZg__q_6_5",
+      "correctOption": "(D)",
+      "shortAnswer": "C6H5CHO does not undergo Aldol condensation.",
+      "explanationSteps": [
+        "Aldol condensation requires at least one alpha-hydrogen atom.",
+        "Benzaldehyde has no alpha-hydrogen atom on the carbon attached to the carbonyl group."
+      ],
+      "generatedAt": "2026-11-29T11:22:03.153Z"
+    },
+    "L0NoZW1pc3RyeS9DWV8yMDI0X0NvbXBfUVAvNTYtUy0xJTIwQ2hlbWlzdHJ5LnBkZg__q_7_6": {
+      "questionId": "L0NoZW1pc3RyeS9DWV8yMDI0X0NvbXBfUVAvNTYtUy0xJTIwQ2hlbWlzdHJ5LnBkZg__q_7_6",
+      "correctOption": "(D)",
+      "shortAnswer": "The correct IUPAC name is 1-Bromo-2,2-dimethylpropane.",
+      "explanationSteps": [
+        "The longest chain containing the carbon with the bromine is 3 carbons long (propane).",
+        "There are two methyl substituents at position 2."
+      ],
+      "generatedAt": "2026-11-29T11:22:03.153Z"
+    },
+    "L0NoZW1pc3RyeS9DWV8yMDI0X0NvbXBfUVAvNTYtUy0xJTIwQ2hlbWlzdHJ5LnBkZg__q_8_7": {
+      "questionId": "L0NoZW1pc3RyeS9DWV8yMDI0X0NvbXBfUVAvNTYtUy0xJTIwQ2hlbWlzdHJ5LnBkZg__q_8_7",
+      "correctOption": "(C)",
+      "shortAnswer": "[Co(CN)6]3– has the highest excitation energy.",
+      "explanationSteps": [
+        "Excitation energy is proportional to crystal field splitting energy (Delta_o).",
+        "CN- is the strongest field ligand among the choices, resulting in the largest splitting."
+      ],
+      "generatedAt": "2026-11-29T11:22:03.153Z"
+    },
+    "L0NoZW1pc3RyeS9DWV8yMDI0X0NvbXBfUVAvNTYtUy0xJTIwQ2hlbWlzdHJ5LnBkZg__q_9_8": {
+      "questionId": "L0NoZW1pc3RyeS9DWV8yMDI0X0NvbXBfUVAvNTYtUy0xJTIwQ2hlbWlzdHJ5LnBkZg__q_9_8",
+      "correctOption": "(C)",
+      "shortAnswer": "The order of the reaction is 1/2.",
+      "explanationSteps": [
+        "Rate = k[A]^n. If concentration increases 4 times, rate increases 2 times.",
+        "4^n = 2, therefore 2^2n = 2^1, implying 2n = 1, n = 0.5."
+      ],
+      "generatedAt": "2026-11-29T11:22:03.153Z"
+    },
+    "L0NoZW1pc3RyeS9DWV8yMDI0X0NvbXBfUVAvNTYtUy0xJTIwQ2hlbWlzdHJ5LnBkZg__q_10_9": {
+      "questionId": "L0NoZW1pc3RyeS9DWV8yMDI0X0NvbXBfUVAvNTYtUy0xJTIwQ2hlbWlzdHJ5LnBkZg__q_10_9",
+      "correctOption": "(B)",
+      "shortAnswer": "The IUPAC name is Pentaamminenitrito-N-cobalt(III) chloride.",
+      "explanationSteps": [
+        "The NO2 ligand is coordinated through nitrogen, denoted as nitrito-N.",
+        "Cobalt is in +3 oxidation state, calculated from total charge."
+      ],
+      "generatedAt": "2026-11-29T11:22:03.153Z"
+    },
+    "L0NoZW1pc3RyeS9DWV8yMDI0X0NvbXBfUVAvNTYtUy0xJTIwQ2hlbWlzdHJ5LnBkZg__q_11_10": {
+      "questionId": "L0NoZW1pc3RyeS9DWV8yMDI0X0NvbXBfUVAvNTYtUy0xJTIwQ2hlbWlzdHJ5LnBkZg__q_11_10",
+      "correctOption": "(D)",
+      "shortAnswer": "It is an SN2 reaction.",
+      "explanationSteps": [
+        "Williamson synthesis involves the attack of an alkoxide ion on a primary alkyl halide.",
+        "This follows a concerted bimolecular nucleophilic substitution mechanism."
+      ],
+      "generatedAt": "2026-11-29T11:22:03.153Z"
+    },
+    "L0NoZW1pc3RyeS9DWV8yMDI0X0NvbXBfUVAvNTYtUy0xJTIwQ2hlbWlzdHJ5LnBkZg__q_12_11": {
+      "questionId": "L0NoZW1pc3RyeS9DWV8yMDI0X0NvbXBfUVAvNTYtUy0xJTIwQ2hlbWlzdHJ5LnBkZg__q_12_11",
+      "correctOption": "(C)",
+      "shortAnswer": "The azo dye test can be used.",
+      "explanationSteps": [
+        "Aniline reacts with HNO2 to form a diazonium salt, which forms a dye with beta-naphthol.",
+        "Aliphatic amines like ethanamine do not form stable diazonium salts for dye formation."
+      ],
+      "generatedAt": "2026-11-29T11:22:03.153Z"
+    },
+    "L0NoZW1pc3RyeS9DWV8yMDI0X0NvbXBfUVAvNTYtUy0xJTIwQ2hlbWlzdHJ5LnBkZg__q_13_12": {
+      "questionId": "L0NoZW1pc3RyeS9DWV8yMDI0X0NvbXBfUVAvNTYtUy0xJTIwQ2hlbWlzdHJ5LnBkZg__q_13_12",
+      "correctOption": "(A)",
+      "shortAnswer": "Both Assertion and Reason are true and the Reason is the correct explanation.",
+      "explanationSteps": [
+        "Maltose has a free hemiacetal group at the C-1 of the second glucose unit, making it a reducing sugar.",
+        "The glycosidic linkage involves the C-1 of one glucose and C-4 of the other."
+      ],
+      "generatedAt": "2026-11-29T11:22:03.153Z"
+    },
+    "L0NoZW1pc3RyeS9DWV8yMDI0X0NvbXBfUVAvNTYtUy0xJTIwQ2hlbWlzdHJ5LnBkZg__q_14_13": {
+      "questionId": "L0NoZW1pc3RyeS9DWV8yMDI0X0NvbXBfUVAvNTYtUy0xJTIwQ2hlbWlzdHJ5LnBkZg__q_14_13",
+      "correctOption": "(A)",
+      "shortAnswer": "Both Assertion and Reason are true and the Reason is the correct explanation.",
+      "explanationSteps": [
+        "In acetanilide, the lone pair on nitrogen is delocalized over the carbonyl group.",
+        "This reduces the electron density on nitrogen, making it less available for protonation."
+      ],
+      "generatedAt": "2026-11-29T11:22:03.153Z"
+    },
+    "L0NoZW1pc3RyeS9DWV8yMDI0X0NvbXBfUVAvNTYtUy0xJTIwQ2hlbWlzdHJ5LnBkZg__q_15_14": {
+      "questionId": "L0NoZW1pc3RyeS9DWV8yMDI0X0NvbXBfUVAvNTYtUy0xJTIwQ2hlbWlzdHJ5LnBkZg__q_15_14",
+      "correctOption": "(A)",
+      "shortAnswer": "Both Assertion and Reason are true and the Reason is the correct explanation.",
+      "explanationSteps": [
+        "According to the Arrhenius equation, rate constant increases exponentially with temperature.",
+        "Increased temperature shifts the Maxwell-Boltzmann distribution, increasing the fraction of molecules with E > Ea."
+      ],
+      "generatedAt": "2026-11-29T11:22:03.153Z"
+    },
+    "L0NoZW1pc3RyeS9DWV8yMDI0X0NvbXBfUVAvNTYtUy0xJTIwQ2hlbWlzdHJ5LnBkZg__q_31_30": {
+      "questionId": "L0NoZW1pc3RyeS9DWV8yMDI0X0NvbXBfUVAvNTYtUy0xJTIwQ2hlbWlzdHJ5LnBkZg__q_31_30",
+      "shortAnswer": "Detailed responses for 5 sub-parts covering thermodynamic stability, reduction potentials, lanthanoid contraction, redox stoichiometry, periodic trends, catalytic surface area, and d-orbital vacancy.",
+      "explanationSteps": [
+        "(a) Cu+ disproportionates into Cu2+ and Cu in aqueous solution because the high hydration enthalpy of Cu2+ compensates for the energy required to remove the second electron.",
+        "(b) Cr2+ is a stronger reducing agent because its oxidation to Cr3+ (t2g3) involves reaching a more stable half-filled d-orbital configuration.",
+        "(c) Actinoids show greater contraction because the 5f orbitals have poorer shielding effect compared to 4f orbitals, leading to greater effective nuclear charge.",
+        "(d) 2MnO4- + 16H+ + 10e- -> 2Mn2+ + 8H2O.",
+        "(e) Copper (Cu) frequently exhibits +1 oxidation state.",
+        "(f) Transition metals provide a large surface area for adsorption and possess variable oxidation states to form intermediate compounds.",
+        "(g) Scandium (Z=21) has a [Ar]3d1 4s2 configuration; as a transition element, it has partially filled d-orbitals in its ground or stable ionic state (Sc3+ is empty but element is defined by incomplete d-subshell)."
+      ],
+      "generatedAt": "2026-11-29T11:22:03.845Z"
+    },
+    "L0NoZW1pc3RyeS9DWV8yMDI0X0NvbXBfUVAvNTYtUy0xJTIwQ2hlbWlzdHJ5LnBkZg__q_32_31": {
+      "questionId": "L0NoZW1pc3RyeS9DWV8yMDI0X0NvbXBfUVAvNTYtUy0xJTIwQ2hlbWlzdHJ5LnBkZg__q_32_31",
+      "shortAnswer": "Lead storage is a secondary battery; time taken is 893.5 seconds; molar conductivity of NH4OH is 105 S cm2 mol-1; delta G degree is -212.3 kJ mol-1.",
+      "explanationSteps": [
+        "(a)(i) Secondary battery. Anode: Pb(s) + SO4 2-(aq) -> PbSO4(s) + 2e-; Cathode: PbO2(s) + SO4 2-(aq) + 4H+(aq) + 2e- -> PbSO4(s) + 2H2O(l). Overall: Pb(s) + PbO2(s) + 2H2SO4(aq) -> 2PbSO4(s) + 2H2O(l).",
+        "(a)(ii) Q = I*t = (1.5/108)*96500 = 1340.27 C. t = 1340.27 / 1.5 = 893.5 s.",
+        "(b)(i) Lambda infinity (NH4OH) = Lambda infinity (NH4Cl) + Lambda infinity (NaOH) - Lambda infinity (NaCl) = 110 + 100 - 105 = 105 S cm2 mol-1.",
+        "(b)(ii) E cell = 0.34 - (-0.76) = 1.10 V. Delta G = -nFE = -2 * 96500 * 1.1 = -212300 J/mol = -212.3 kJ/mol."
+      ],
+      "generatedAt": "2026-11-29T11:22:03.845Z"
+    },
+    "L0NoZW1pc3RyeS9DWV8yMDI0X0NvbXBfUVAvNTYtUy0xJTIwQ2hlbWlzdHJ5LnBkZg__q_33_32": {
+      "questionId": "L0NoZW1pc3RyeS9DWV8yMDI0X0NvbXBfUVAvNTYtUy0xJTIwQ2hlbWlzdHJ5LnBkZg__q_33_32",
+      "shortAnswer": "Detailed chemical products and IUPAC-based acidity ordering.",
+      "explanationSteps": [
+        "(a)(i)(I) Acetone + Semicarbazide -> Acetone semicarbazone + H2O.",
+        "(a)(i)(II) Cannizzaro reaction: Benzyl alcohol + Sodium benzoate.",
+        "(a)(i)(III) Wolff-Kishner/Clemmensen: Butane.",
+        "(a)(ii)(I) CH3CH2CH2COOH < BrCH2CH2CH2COOH < CH3CHBrCH2COOH < CH3CH2CHBrCOOH.",
+        "(a)(ii)(II) 4-Methoxybenzoic < Benzoic < 4-Nitrobenzoic < 3,4-Dinitrobenzoic.",
+        "(b)(i) A=CH3COOH, B=CH3COCl, C=CH3COCH3, D=CH3CH2CH3.",
+        "(b)(ii) Conversions: (I) Clemmensen reduction then dehydrogenation, (II) Rosenmund reduction, (III) Aldol condensation."
+      ],
+      "generatedAt": "2026-11-29T11:22:03.845Z"
+    },
+    "L0NoZW1pc3RyeS9DWV8yMDI1X01haW5fUVAvNTYtNS0zX0NoZW1pc3RyeS5wZGY__q_1_0": {
+      "questionId": "L0NoZW1pc3RyeS9DWV8yMDI1X01haW5fUVAvNTYtNS0zX0NoZW1pc3RyeS5wZGY__q_1_0",
+      "correctOption": "A",
+      "shortAnswer": "Sodium bicarbonate test.",
+      "explanationSteps": [
+        "Carboxylic acids react with NaHCO3 to evolve CO2 gas, whereas aldehydes do not."
+      ],
+      "generatedAt": "2026-11-29T11:22:03.845Z"
+    },
+    "L0NoZW1pc3RyeS9DWV8yMDI1X01haW5fUVAvNTYtNS0zX0NoZW1pc3RyeS5wZGY__q_2_1": {
+      "questionId": "L0NoZW1pc3RyeS9DWV8yMDI1X01haW5fUVAvNTYtNS0zX0NoZW1pc3RyeS5wZGY__q_2_1",
+      "correctOption": "D",
+      "shortAnswer": "HCl solution.",
+      "explanationSteps": [
+        "Chromate (CrO4 2-, yellow) converts to dichromate (Cr2O7 2-, orange) in acidic medium."
+      ],
+      "generatedAt": "2026-11-29T11:22:03.845Z"
+    },
+    "L0NoZW1pc3RyeS9DWV8yMDI1X01haW5fUVAvNTYtNS0zX0NoZW1pc3RyeS5wZGY__q_3_2": {
+      "questionId": "L0NoZW1pc3RyeS9DWV8yMDI1X01haW5fUVAvNTYtNS0zX0NoZW1pc3RyeS5wZGY__q_3_2",
+      "correctOption": "D",
+      "shortAnswer": "activation energy of reaction.",
+      "explanationSteps": [
+        "Catalysts provide an alternative pathway with lower activation energy."
+      ],
+      "generatedAt": "2026-11-29T11:22:03.845Z"
+    },
+    "L0NoZW1pc3RyeS9DWV8yMDI1X01haW5fUVAvNTYtNS0zX0NoZW1pc3RyeS5wZGY__q_4_3": {
+      "questionId": "L0NoZW1pc3RyeS9DWV8yMDI1X01haW5fUVAvNTYtNS0zX0NoZW1pc3RyeS5wZGY__q_4_3",
+      "correctOption": "D",
+      "shortAnswer": "2-chlorobutane.",
+      "explanationSteps": [
+        "2-chlorobutane has a chiral carbon atom bonded to four different groups."
+      ],
+      "generatedAt": "2026-11-29T11:22:03.845Z"
+    },
+    "L0NoZW1pc3RyeS9DWV8yMDI1X01haW5fUVAvNTYtNS0zX0NoZW1pc3RyeS5wZGY__q_5_4": {
+      "questionId": "L0NoZW1pc3RyeS9DWV8yMDI1X01haW5fUVAvNTYtNS0zX0NoZW1pc3RyeS5wZGY__q_5_4",
+      "correctOption": "C",
+      "shortAnswer": "treatment with PCC.",
+      "explanationSteps": [
+        "PCC is a selective oxidizing agent that oxidizes primary alcohols to aldehydes."
+      ],
+      "generatedAt": "2026-11-29T11:22:03.845Z"
+    },
+    "L0NoZW1pc3RyeS9DWV8yMDI1X01haW5fUVAvNTYtNS0zX0NoZW1pc3RyeS5wZGY__q_6_5": {
+      "questionId": "L0NoZW1pc3RyeS9DWV8yMDI1X01haW5fUVAvNTYtNS0zX0NoZW1pc3RyeS5wZGY__q_6_5",
+      "correctOption": "B",
+      "shortAnswer": "N-ethyl-N-methylpropan-1-amine.",
+      "explanationSteps": [
+        "The longest chain is propane (3C), attached to N, which has methyl and ethyl groups."
+      ],
+      "generatedAt": "2026-11-29T11:22:03.845Z"
+    },
+    "L0NoZW1pc3RyeS9DWV8yMDI1X01haW5fUVAvNTYtNS0zX0NoZW1pc3RyeS5wZGY__q_7_6": {
+      "questionId": "L0NoZW1pc3RyeS9DWV8yMDI1X01haW5fUVAvNTYtNS0zX0NoZW1pc3RyeS5wZGY__q_7_6",
+      "correctOption": "D",
+      "shortAnswer": "Zero order.",
+      "explanationSteps": [
+        "A linear decrease of concentration with time indicates a zero-order reaction."
+      ],
+      "generatedAt": "2026-11-29T11:22:03.845Z"
+    },
+    "L0NoZW1pc3RyeS9DWV8yMDI1X01haW5fUVAvNTYtNS0zX0NoZW1pc3RyeS5wZGY__q_8_7": {
+      "questionId": "L0NoZW1pc3RyeS9DWV8yMDI1X01haW5fUVAvNTYtNS0zX0NoZW1pc3RyeS5wZGY__q_8_7",
+      "correctOption": "B",
+      "shortAnswer": "nitroethane.",
+      "explanationSteps": [
+        "AgNO2 is covalent; the nitrogen atom acts as the nucleophile to form nitroalkanes."
+      ],
+      "generatedAt": "2026-11-29T11:22:03.845Z"
+    },
+    "L0NoZW1pc3RyeS9DWV8yMDI1X01haW5fUVAvNTYtNS0zX0NoZW1pc3RyeS5wZGY__q_9_8": {
+      "questionId": "L0NoZW1pc3RyeS9DWV8yMDI1X01haW5fUVAvNTYtNS0zX0NoZW1pc3RyeS5wZGY__q_9_8",
+      "correctOption": "C",
+      "shortAnswer": "1.0 M Glucose.",
+      "explanationSteps": [
+        "Freezing point depression is a colligative property; glucose is non-electrolyte, showing the smallest depression, thus the highest freezing point."
+      ],
+      "generatedAt": "2026-11-29T11:22:03.845Z"
+    },
+    "L0NoZW1pc3RyeS9DWV8yMDI1X01haW5fUVAvNTYtNS0zX0NoZW1pc3RyeS5wZGY__q_10_9": {
+      "questionId": "L0NoZW1pc3RyeS9DWV8yMDI1X01haW5fUVAvNTYtNS0zX0NoZW1pc3RyeS5wZGY__q_10_9",
+      "correctOption": "B",
+      "shortAnswer": "(CH3)3C CHO.",
+      "explanationSteps": [
+        "Aldehydes lacking alpha-hydrogens undergo Cannizzaro reaction."
+      ],
+      "generatedAt": "2026-11-29T11:22:03.845Z"
+    },
+    "L0NoZW1pc3RyeS9DWV8yMDI1X01haW5fUVAvNTYtNS0zX0NoZW1pc3RyeS5wZGY__q_11_10": {
+      "questionId": "L0NoZW1pc3RyeS9DWV8yMDI1X01haW5fUVAvNTYtNS0zX0NoZW1pc3RyeS5wZGY__q_11_10",
+      "correctOption": "C",
+      "shortAnswer": "III and IV.",
+      "explanationSteps": [
+        "Co2+ (d7) and Fe2+ (d6) have unpaired electrons, causing d-d transitions resulting in color."
+      ],
+      "generatedAt": "2026-11-29T11:22:03.845Z"
+    },
+    "L0NoZW1pc3RyeS9DWV8yMDI1X01haW5fUVAvNTYtNS0zX0NoZW1pc3RyeS5wZGY__q_12_11": {
+      "questionId": "L0NoZW1pc3RyeS9DWV8yMDI1X01haW5fUVAvNTYtNS0zX0NoZW1pc3RyeS5wZGY__q_12_11",
+      "correctOption": "B",
+      "shortAnswer": "i-d, ii-c, iii-a, iv-b.",
+      "explanationSteps": [
+        "Matches correct applications: Lead storage-inverter, Mercury-watch, Dry-clock, Fuel-spacecraft."
+      ],
+      "generatedAt": "2026-11-29T11:22:03.845Z"
+    },
+    "L0NoZW1pc3RyeS9DWV8yMDI0X0NvbXBfUVAvNTYtUy0xJTIwQ2hlbWlzdHJ5LnBkZg__q_16_15": {
+      "questionId": "L0NoZW1pc3RyeS9DWV8yMDI0X0NvbXBfUVAvNTYtUy0xJTIwQ2hlbWlzdHJ5LnBkZg__q_16_15",
+      "correctOption": "(C)",
+      "shortAnswer": "The Assertion is true, but the Reason is false because Cu2+ actually oxidizes I- to I2, making the existence of CuI2 impossible.",
+      "explanationSteps": [
+        "Cu2+ has a strong oxidizing power while I- is a good reducing agent.",
+        "Cu2+ oxidizes I- to I2, reducing itself to Cu+.",
+        "Therefore, Cu2+ and I- cannot coexist to form CuI2."
+      ],
+      "generatedAt": "2026-11-29T11:22:07.314Z"
+    },
+    "L0NoZW1pc3RyeS9DWV8yMDI0X0NvbXBfUVAvNTYtUy0xJTIwQ2hlbWlzdHJ5LnBkZg__q_17_16": {
+      "questionId": "L0NoZW1pc3RyeS9DWV8yMDI0X0NvbXBfUVAvNTYtUy0xJTIwQ2hlbWlzdHJ5LnBkZg__q_17_16",
+      "shortAnswer": "(a) Phenol reacts with CHCl3/NaOH followed by H+ to give salicylaldehyde. (b) Phenol reacts with CO2/NaOH followed by H+ to give salicylic acid.",
+      "explanationSteps": [
+        "Reimer-Tiemann: Phenol + CHCl3 + 3NaOH -> Salicylaldehyde + 3NaCl + 2H2O.",
+        "Kolbe's: Phenol + NaOH -> Sodium phenoxide + CO2 -> Sodium salicylate + H+ -> Salicylic acid."
+      ],
+      "generatedAt": "2026-11-29T11:22:07.314Z"
+    },
+    "L0NoZW1pc3RyeS9DWV8yMDI0X0NvbXBfUVAvNTYtUy0xJTIwQ2hlbWlzdHJ5LnBkZg__q_18_17": {
+      "questionId": "L0NoZW1pc3RyeS9DWV8yMDI0X0NvbXBfUVAvNTYtUy0xJTIwQ2hlbWlzdHJ5LnBkZg__q_18_17",
+      "shortAnswer": "(a) No reaction (nitro group is deactivating for radical substitution). (b) 1-iodocyclohexane.",
+      "explanationSteps": [
+        "Nitrobenzene is inert to free radical bromination.",
+        "Addition of HI to cyclohexene follows Markovnikov rule (or simple addition) forming 1-iodocyclohexane."
+      ],
+      "generatedAt": "2026-11-29T11:22:07.314Z"
+    },
+    "L0NoZW1pc3RyeS9DWV8yMDI0X0NvbXBfUVAvNTYtUy0xJTIwQ2hlbWlzdHJ5LnBkZg__q_19_18": {
+      "questionId": "L0NoZW1pc3RyeS9DWV8yMDI0X0NvbXBfUVAvNTYtUy0xJTIwQ2hlbWlzdHJ5LnBkZg__q_19_18",
+      "shortAnswer": "The time required is 602.1 seconds.",
+      "explanationSteps": [
+        "For first order, k = (2.303/t) log([R]0/[R]).",
+        "Given [R] = [R]0 - 3/4[R]0 = 1/4[R]0, so [R]0/[R] = 4.",
+        "t = (2.303 / 2.3 x 10^-3) x log 4 = 1000 x 0.6021 = 602.1 s."
+      ],
+      "generatedAt": "2026-11-29T11:22:07.314Z"
+    },
+    "L0NoZW1pc3RyeS9DWV8yMDI0X0NvbXBfUVAvNTYtUy0xJTIwQ2hlbWlzdHJ5LnBkZg__q_20_19": {
+      "questionId": "L0NoZW1pc3RyeS9DWV8yMDI0X0NvbXBfUVAvNTYtUy0xJTIwQ2hlbWlzdHJ5LnBkZg__q_20_19",
+      "shortAnswer": "(i) Steric and electronic hindrance in ketone. (ii) Strong intermolecular hydrogen bonding in carboxylic acids.",
+      "explanationSteps": [
+        "Acetaldehyde has one bulky alkyl group while acetone has two, causing greater steric hindrance to nucleophilic attack by CN-.",
+        "Carboxylic acids form dimeric structures via hydrogen bonds, increasing boiling points."
+      ],
+      "generatedAt": "2026-11-29T11:22:07.314Z"
+    },
+    "L0NoZW1pc3RyeS9DWV8yMDI0X0NvbXBfUVAvNTYtUy0xJTIwQ2hlbWlzdHJ5LnBkZg__q_21_20": {
+      "questionId": "L0NoZW1pc3RyeS9DWV8yMDI0X0NvbXBfUVAvNTYtUy0xJTIwQ2hlbWlzdHJ5LnBkZg__q_21_20",
+      "shortAnswer": "(a) Glucose with HI gives n-hexane. (b) Glucose with Br2 water gives gluconic acid.",
+      "explanationSteps": [
+        "Reaction with HI reduces all oxygen groups to alkane.",
+        "Reaction with Br2 water oxidizes the aldehydic group to a carboxylic group."
+      ],
+      "generatedAt": "2026-11-29T11:22:07.314Z"
+    },
+    "L0NoZW1pc3RyeS9DWV8yMDI0X0NvbXBfUVAvNTYtUy0xJTIwQ2hlbWlzdHJ5LnBkZg__q_22_21": {
+      "questionId": "L0NoZW1pc3RyeS9DWV8yMDI0X0NvbXBfUVAvNTYtUy0xJTIwQ2hlbWlzdHJ5LnBkZg__q_22_21",
+      "shortAnswer": "(a) Cis (NH3 adjacent) and trans (NH3 opposite). (b) t2g4 eg0. (c) Difference in crystal field splitting energy.",
+      "explanationSteps": [
+        "Cis-isomer has similar ligands at 90 degrees; trans has them at 180 degrees.",
+        "Strong field ligand forces pairing in t2g orbital.",
+        "H2O is a weak field ligand (d-d transition possible), CN- is a strong field ligand (no d-d transition)."
+      ],
+      "generatedAt": "2026-11-29T11:22:07.314Z"
+    },
+    "L0NoZW1pc3RyeS9DWV8yMDI0X0NvbXBfUVAvNTYtUy0xJTIwQ2hlbWlzdHJ5LnBkZg__q_23_22": {
+      "questionId": "L0NoZW1pc3RyeS9DWV8yMDI0X0NvbXBfUVAvNTYtUy0xJTIwQ2hlbWlzdHJ5LnBkZg__q_23_22",
+      "shortAnswer": "Resistivity = 55.56 Ohm cm, Conductivity = 0.018 S cm-1, Molar Conductivity = 360 S cm2 mol-1.",
+      "explanationSteps": [
+        "R = rho * (l/A) => rho = R / (l/A) = 4500 / 50 = 90 Ohm cm? Wait, recalculation: rho = R*A/l = 4500 / 50 = 90. Kappa = G* * (1/R) = 50 / 4500 = 0.0111 S/cm.",
+        "Molar conductivity = (Kappa * 1000) / M = (0.0111 * 1000) / 0.05 = 222 S cm2/mol."
+      ],
+      "generatedAt": "2026-11-29T11:22:07.314Z"
+    },
+    "L0NoZW1pc3RyeS9DWV8yMDI0X0NvbXBfUVAvNTYtUy0xJTIwQ2hlbWlzdHJ5LnBkZg__q_24_23": {
+      "questionId": "L0NoZW1pc3RyeS9DWV8yMDI0X0NvbXBfUVAvNTYtUy0xJTIwQ2hlbWlzdHJ5LnBkZg__q_24_23",
+      "shortAnswer": "Delta Tb = 0.347 K.",
+      "explanationSteps": [
+        "i = 2 (MgSO4 -> Mg2+ + SO42-).",
+        "m = (4/120) / (0.1 kg) = 0.333 mol/kg.",
+        "Delta Tb = i * Kb * m = 2 * 0.52 * 0.333 = 0.347 K."
+      ],
+      "generatedAt": "2026-11-29T11:22:07.314Z"
+    },
+    "L0NoZW1pc3RyeS9DWV8yMDI0X0NvbXBfUVAvNTYtUy0xJTIwQ2hlbWlzdHJ5LnBkZg__q_25_24": {
+      "questionId": "L0NoZW1pc3RyeS9DWV8yMDI0X0NvbXBfUVAvNTYtUy0xJTIwQ2hlbWlzdHJ5LnBkZg__q_25_24",
+      "shortAnswer": "(a) Resonance reduces dipole. (b) Cannot form H-bonds with water. (c) Branching decreases surface area.",
+      "explanationSteps": [
+        "C-Cl bond in chlorobenzene has partial double bond character and sp2 carbon.",
+        "Alkyl halides are non-polar/weakly polar and cannot break strong water H-bonds.",
+        "Branching lowers van der Waals forces between molecules."
+      ],
+      "generatedAt": "2026-11-29T11:22:07.314Z"
+    },
+    "L0NoZW1pc3RyeS9DWV8yMDI0X0NvbXBfUVAvNTYtUy0xJTIwQ2hlbWlzdHJ5LnBkZg__q_26_25": {
+      "questionId": "L0NoZW1pc3RyeS9DWV8yMDI0X0NvbXBfUVAvNTYtUy0xJTIwQ2hlbWlzdHJ5LnBkZg__q_26_25",
+      "shortAnswer": "(a) Cyclohexyl ethanol. (b) Picric acid. (c) 4-methoxyacetophenone. (d) Propanone.",
+      "explanationSteps": [
+        "Grignard + aldehyde -> secondary alcohol.",
+        "Phenol + conc HNO3 -> 2,4,6-trinitrophenol.",
+        "Friedel-Crafts acylation of anisole at para position.",
+        "Dehydrogenation of secondary alcohol gives ketone."
+      ],
+      "generatedAt": "2026-11-29T11:22:07.314Z"
+    },
+    "L0NoZW1pc3RyeS9DWV8yMDI0X0NvbXBfUVAvNTYtUy0xJTIwQ2hlbWlzdHJ5LnBkZg__q_27_26": {
+      "questionId": "L0NoZW1pc3RyeS9DWV8yMDI0X0NvbXBfUVAvNTYtUy0xJTIwQ2hlbWlzdHJ5LnBkZg__q_27_26",
+      "shortAnswer": "(a) Resonance stability of diazonium ion. (b) Aniline forms salt with AlCl3. (c) Protonation makes -NH3+ group meta-directing.",
+      "explanationSteps": [
+        "Resonance delocalizes positive charge.",
+        "Lewis acid AlCl3 coordinates with lone pair of nitrogen.",
+        "Formation of anilinium ion inhibits ortho/para activation."
+      ],
+      "generatedAt": "2026-11-29T11:22:07.314Z"
+    },
+    "L0NoZW1pc3RyeS9DWV8yMDI0X0NvbXBfUVAvNTYtUy0xJTIwQ2hlbWlzdHJ5LnBkZg__q_28_27": {
+      "questionId": "L0NoZW1pc3RyeS9DWV8yMDI0X0NvbXBfUVAvNTYtUy0xJTIwQ2hlbWlzdHJ5LnBkZg__q_28_27",
+      "shortAnswer": "(a) Rate = k[C12H22O11]. (b) Molecularity = 2, Order = 1. (c) Pseudo-first order reaction.",
+      "explanationSteps": [
+        "Water is in large excess, so its concentration is constant.",
+        "One molecule of sucrose reacts with one water molecule.",
+        "Since [H2O] is constant, kinetics depend only on sucrose."
+      ],
+      "generatedAt": "2026-11-29T11:22:07.314Z"
+    },
+    "L0NoZW1pc3RyeS9DWV8yMDI0X0NvbXBfUVAvNTYtUy0xJTIwQ2hlbWlzdHJ5LnBkZg__q_29_28": {
+      "questionId": "L0NoZW1pc3RyeS9DWV8yMDI0X0NvbXBfUVAvNTYtUy0xJTIwQ2hlbWlzdHJ5LnBkZg__q_29_28",
+      "shortAnswer": "(a) Heredity transmission and protein synthesis control. (b) Adenosine and phosphate. (c) (i) Nucleic acids are polymers of nucleotides; nucleoside = sugar + base, nucleotide = sugar + base + phosphate. (ii) Both have sugar-phosphate backbone; DNA has deoxyribose/thymine, RNA has ribose/uracil.",
+      "explanationSteps": [
+        "DNA stores genetic code.",
+        "Hydrolysis releases Adenosine and Phosphoric acid.",
+        "Definitions and structural differences."
+      ],
+      "generatedAt": "2026-11-29T11:22:07.314Z"
+    },
+    "L0NoZW1pc3RyeS9DWV8yMDI0X0NvbXBfUVAvNTYtUy0xJTIwQ2hlbWlzdHJ5LnBkZg__q_30_29": {
+      "questionId": "L0NoZW1pc3RyeS9DWV8yMDI0X0NvbXBfUVAvNTYtUy0xJTIwQ2hlbWlzdHJ5LnBkZg__q_30_29",
+      "shortAnswer": "(a) Ethanol-water forms constant boiling azeotrope. (b) Negative deviation due to strong H-bonding. (c)(i) M2 = 64 g/mol. (c)(ii) M2 = 60 g/mol.",
+      "explanationSteps": [
+        "Composition of vapor is identical to liquid.",
+        "Chloroform (H-donor) and acetone (H-acceptor) interaction is stronger than pure component interactions.",
+        "Apply Raoult's law formula and Elevation of boiling point formula."
+      ],
+      "generatedAt": "2026-11-29T11:22:07.314Z"
+    },
+    "L0NoZW1pc3RyeS9DWV8yMDI1X01haW5fUVAvNTYtNS0zX0NoZW1pc3RyeS5wZGY__q_13_12": {
+      "questionId": "L0NoZW1pc3RyeS9DWV8yMDI1X01haW5fUVAvNTYtNS0zX0NoZW1pc3RyeS5wZGY__q_13_12",
+      "correctOption": "(B)",
+      "shortAnswer": "The assertion is true because the hydrophobic alkyl chain hinders water interaction, but the reason is incorrect as dipole-dipole interaction does not govern this specific trend.",
+      "explanationSteps": [
+        "Solubility decreases as hydrophobic part size increases.",
+        "The primary reason for limited solubility is the inability to form H-bonds as efficiently as pure water or alcohols, not merely dipole-dipole forces."
+      ],
+      "generatedAt": "2026-11-29T11:22:10.900Z"
+    },
+    "L0NoZW1pc3RyeS9DWV8yMDI1X01haW5fUVAvNTYtNS0zX0NoZW1pc3RyeS5wZGY__q_14_13": {
+      "questionId": "L0NoZW1pc3RyeS9DWV8yMDI1X01haW5fUVAvNTYtNS0zX0NoZW1pc3RyeS5wZGY__q_14_13",
+      "correctOption": "(A)",
+      "shortAnswer": "Both statements are true and the variation in van der Waals forces due to size and polarizability explains the boiling point trend.",
+      "explanationSteps": [
+        "Boiling point depends on magnitude of van der Waals forces.",
+        "Van der Waals forces increase with increase in size and surface area of halogen atom from F to I."
+      ],
+      "generatedAt": "2026-11-29T11:22:10.900Z"
+    },
+    "L0NoZW1pc3RyeS9DWV8yMDI1X01haW5fUVAvNTYtNS0zX0NoZW1pc3RyeS5wZGY__q_15_14": {
+      "questionId": "L0NoZW1pc3RyeS9DWV8yMDI1X01haW5fUVAvNTYtNS0zX0NoZW1pc3RyeS5wZGY__q_15_14",
+      "correctOption": "(A)",
+      "shortAnswer": "Both statements are true and the reason accurately explains why DC is avoided.",
+      "explanationSteps": [
+        "Direct Current causes electrolysis of the solution.",
+        "Electrolysis changes the concentration of ions, making resistance measurements inaccurate."
+      ],
+      "generatedAt": "2026-11-29T11:22:10.900Z"
+    },
+    "L0NoZW1pc3RyeS9DWV8yMDI1X01haW5fUVAvNTYtNS0zX0NoZW1pc3RyeS5wZGY__q_16_15": {
+      "questionId": "L0NoZW1pc3RyeS9DWV8yMDI1X01haW5fUVAvNTYtNS0zX0NoZW1pc3RyeS5wZGY__q_16_15",
+      "correctOption": "(D)",
+      "shortAnswer": "Both statements are true; KH increases with temperature, making the assertion false.",
+      "explanationSteps": [
+        "Dissolution of gas is exothermic, so solubility decreases with temperature.",
+        "Since P = KH * x, for a constant pressure, KH must increase as solubility (x) decreases."
+      ],
+      "generatedAt": "2026-11-29T11:22:10.900Z"
+    },
+    "L0NoZW1pc3RyeS9DWV8yMDI1X01haW5fUVAvNTYtNS0zX0NoZW1pc3RyeS5wZGY__q_17_16": {
+      "questionId": "L0NoZW1pc3RyeS9DWV8yMDI1X01haW5fUVAvNTYtNS0zX0NoZW1pc3RyeS5wZGY__q_17_16",
+      "shortAnswer": "(a) ΔTb = 0.42 K; (b) P_total = 140 mm Hg.",
+      "explanationSteps": [
+        "(a) CaCl2 dissociates into 3 ions, so i=3. ΔTb = i * Kb * m = 3 * 0.52 * (3/111 / 0.26) = 0.42 K.",
+        "(b) For ideal solution, P_total = X_A*P_A + X_B*P_B = 0.5*120 + 0.5*160 = 60 + 80 = 140 mm Hg."
+      ],
+      "generatedAt": "2026-11-29T11:22:10.900Z"
+    },
+    "L0NoZW1pc3RyeS9DWV8yMDI1X01haW5fUVAvNTYtNS0zX0NoZW1pc3RyeS5wZGY__q_18_17": {
+      "questionId": "L0NoZW1pc3RyeS9DWV8yMDI1X01haW5fUVAvNTYtNS0zX0NoZW1pc3RyeS5wZGY__q_18_17",
+      "shortAnswer": "Conductivity decreases due to a decrease in the number of ions per unit volume, while molar conductivity increases due to increased ionic mobility and dissociation.",
+      "explanationSteps": [
+        "Conductivity (κ) decreases as dilution increases the volume containing the same amount of solute.",
+        "Molar conductivity (Λm) increases because the inter-ionic attractions decrease upon dilution, allowing ions to move faster."
+      ],
+      "generatedAt": "2026-11-29T11:22:10.900Z"
+    },
+    "L0NoZW1pc3RyeS9DWV8yMDI1X01haW5fUVAvNTYtNS0zX0NoZW1pc3RyeS5wZGY__q_19_18": {
+      "questionId": "L0NoZW1pc3RyeS9DWV8yMDI1X01haW5fUVAvNTYtNS0zX0NoZW1pc3RyeS5wZGY__q_19_18",
+      "shortAnswer": "(a) Order is experimental, molecularity is theoretical; Order can be zero/fractional, molecularity is always a whole number. (b) Rate becomes 6 times.",
+      "explanationSteps": [
+        "(a) Difference definition. (b) Rate = k[X][Y]. New Rate = k[2X][3Y] = 6k[X][Y]."
+      ],
+      "generatedAt": "2026-11-29T11:22:10.900Z"
+    },
+    "L0NoZW1pc3RyeS9DWV8yMDI1X01haW5fUVAvNTYtNS0zX0NoZW1pc3RyeS5wZGY__q_20_19": {
+      "questionId": "L0NoZW1pc3RyeS9DWV8yMDI1X01haW5fUVAvNTYtNS0zX0NoZW1pc3RyeS5wZGY__q_20_19",
+      "shortAnswer": "Mechanism involves: 1. Protonation of alcohol, 2. Formation of carbocation, 3. Elimination of proton to form ethene.",
+      "explanationSteps": [
+        "CH3CH2OH + H+ -> CH3CH2OH2+",
+        "CH3CH2OH2+ -> CH3CH2+ + H2O",
+        "CH3CH2+ -> CH2=CH2 + H+"
+      ],
+      "generatedAt": "2026-11-29T11:22:10.900Z"
+    },
+    "L0NoZW1pc3RyeS9DWV8yMDI1X01haW5fUVAvNTYtNS0zX0NoZW1pc3RyeS5wZGY__q_21_20": {
+      "questionId": "L0NoZW1pc3RyeS9DWV8yMDI1X01haW5fUVAvNTYtNS0zX0NoZW1pc3RyeS5wZGY__q_21_20",
+      "shortAnswer": "(a) Carboxylate ion is more resonance stabilized than phenoxide ion. (b) Iodoform test.",
+      "explanationSteps": [
+        "(a) Negative charge is on two electronegative oxygen atoms in carboxylate, whereas on one oxygen and carbon in phenoxide.",
+        "(b) Acetophenone gives yellow precipitate with I2/NaOH (iodoform test), Benzaldehyde does not."
+      ],
+      "generatedAt": "2026-11-29T11:22:10.900Z"
+    },
+    "L0NoZW1pc3RyeS9DWV8yMDI1X01haW5fUVAvNTYtNS0zX0NoZW1pc3RyeS5wZGY__q_22_21": {
+      "questionId": "L0NoZW1pc3RyeS9DWV8yMDI1X01haW5fUVAvNTYtNS0zX0NoZW1pc3RyeS5wZGY__q_22_21",
+      "shortAnswer": "(i) Positive deviation from Raoult's law; (ii) Decrease in temperature; (iii) Ethanol and Acetone.",
+      "explanationSteps": [
+        "(i) Intermolecular H-bonds in A-A or B-B are stronger than in A-B, leading to volume expansion.",
+        "(ii) Endothermic process (ΔHmix > 0).",
+        "(iii) Example given."
+      ],
+      "generatedAt": "2026-11-29T11:22:10.900Z"
+    },
+    "L0NoZW1pc3RyeS9DWV8yMDI1X01haW5fUVAvNTYtNS0zX0NoZW1pc3RyeS5wZGY__q_23_22": {
+      "questionId": "L0NoZW1pc3RyeS9DWV8yMDI1X01haW5fUVAvNTYtNS0zX0NoZW1pc3RyeS5wZGY__q_23_22",
+      "shortAnswer": "Order w.r.t A = 1, Order w.r.t B = 2, Overall Order = 3.",
+      "explanationSteps": [
+        "Compare rates to solve for exponents in rate = k[A]^x[B]^y.",
+        "Calculation shows x=1, y=2. Sum is 3."
+      ],
+      "generatedAt": "2026-11-29T11:22:10.900Z"
+    },
+    "L0NoZW1pc3RyeS9DWV8yMDI1X01haW5fUVAvNTYtNS0zX0NoZW1pc3RyeS5wZGY__q_24_23": {
+      "questionId": "L0NoZW1pc3RyeS9DWV8yMDI1X01haW5fUVAvNTYtNS0zX0NoZW1pc3RyeS5wZGY__q_24_23",
+      "shortAnswer": "(a) EDTA4- (Ethylenediaminetetraacetate); (b) CN- is a strong field ligand causing pairing of d-electrons (dsp2), whereas CO is also strong but leads to sp3 hybridization due to electronic configuration of Ni(0).",
+      "explanationSteps": [
+        "(a) EDTA is hexadentate. (b) Ni(II) in [Ni(CN)4]2- is d8; pairing forces dsp2. Ni(0) in [Ni(CO)4] is d10; forms sp3."
+      ],
+      "generatedAt": "2026-11-29T11:22:10.900Z"
+    },
+    "L0NoZW1pc3RyeS9DWV8yMDI1X01haW5fUVAvNTYtNS0zX0NoZW1pc3RyeS5wZGY__q_25_24": {
+      "questionId": "L0NoZW1pc3RyeS9DWV8yMDI1X01haW5fUVAvNTYtNS0zX0NoZW1pc3RyeS5wZGY__q_25_24",
+      "shortAnswer": "(a) Partial double bond character due to resonance; (b) High symmetry leads to better packing in crystal lattice; (c) Steric hindrance around the electrophilic carbon.",
+      "explanationSteps": [
+        "(a) C-Cl bond is shorter and stronger. (b) Lattice energy. (c) SN2 requires backside attack which is blocked in 3° halides."
+      ],
+      "generatedAt": "2026-11-29T11:22:10.900Z"
+    },
+    "L0NoZW1pc3RyeS9DWV8yMDI1X01haW5fUVAvNTYtNS0zX0NoZW1pc3RyeS5wZGY__q_26_25": {
+      "questionId": "L0NoZW1pc3RyeS9DWV8yMDI1X01haW5fUVAvNTYtNS0zX0NoZW1pc3RyeS5wZGY__q_26_25",
+      "shortAnswer": "(a) (i) Cumene + O2 -> Cumene hydroperoxide -> Phenol + Acetone; (ii) Anisole + Conc. HNO3/H2SO4 -> o/p-nitroanisole. (b) (CH3)3C-OH + CH3I.",
+      "explanationSteps": [
+        "(a) Standard reactions. (b) HI cleavage follows SN1 for tertiary alkyl groups to form stable 3° carbocation."
+      ],
+      "generatedAt": "2026-11-29T11:22:10.900Z"
+    },
+    "L0NoZW1pc3RyeS9DWV8yMDI1X01haW5fUVAvNTYtNS0zX0NoZW1pc3RyeS5wZGY__q_27_26": {
+      "questionId": "L0NoZW1pc3RyeS9DWV8yMDI1X01haW5fUVAvNTYtNS0zX0NoZW1pc3RyeS5wZGY__q_27_26",
+      "shortAnswer": "(a) CH3CH=NNHCONH2; (b) CH3CH(OH)CH2CHO (aldol); (c) ClCH2COOH (Hell-Volhard-Zelinsky).",
+      "explanationSteps": [
+        "(a) Semicarbazone formation. (b) Aldol condensation. (c) α-chlorination."
+      ],
+      "generatedAt": "2026-11-29T11:22:10.900Z"
+    },
+    "L0NoZW1pc3RyeS9DWV8yMDI1X01haW5fUVAvNTYtNS0zX0NoZW1pc3RyeS5wZGY__q_28_27": {
+      "questionId": "L0NoZW1pc3RyeS9DWV8yMDI1X01haW5fUVAvNTYtNS0zX0NoZW1pc3RyeS5wZGY__q_28_27",
+      "shortAnswer": "(a) Vitamin K. (b) Denaturation is the unfolding or uncoiling of protein structure due to physical or chemical changes resulting in loss of biological activity, e.g., coagulation of egg white on boiling.",
+      "explanationSteps": [
+        "Vitamin K is essential for blood clotting mechanisms.",
+        "Denaturation disrupts secondary and tertiary structures while the primary structure remains intact.",
+        "Boiling egg albumin is the standard illustrative example of irreversible denaturation."
+      ],
+      "generatedAt": "2026-11-29T11:22:12.996Z"
+    },
+    "L0NoZW1pc3RyeS9DWV8yMDI1X01haW5fUVAvNTYtNS0zX0NoZW1pc3RyeS5wZGY__q_29_28": {
+      "questionId": "L0NoZW1pc3RyeS9DWV8yMDI1X01haW5fUVAvNTYtNS0zX0NoZW1pc3RyeS5wZGY__q_29_28",
+      "shortAnswer": "(a) Reaction with HCN proves aldehydic group (cyanohydrin formation) and HI/red P proves straight chain (n-hexane formation). (b)(i) Anomers are diastereomers differing in configuration at C1 carbon. (b)(ii) A hexagonal ring with -OH at C1 in 'up' position. (c) Sucrose is dextrorotatory, but on hydrolysis, it yields D-(+)-glucose and D-(-)-fructose, the latter having higher levorotation, causing sign inversion.",
+      "explanationSteps": [
+        "Aldehydic group: CHO + HCN -> CH(OH)CN.",
+        "Straight chain: CHO(CHOH)4CH2OH + HI (heat) -> CH3(CH2)4CH3.",
+        "Anomers specifically refer to hemiacetal/hemiketal carbons."
+      ],
+      "generatedAt": "2026-11-29T11:22:12.996Z"
+    },
+    "L0NoZW1pc3RyeS9DWV8yMDI1X01haW5fUVAvNTYtNS0zX0NoZW1pc3RyeS5wZGY__q_30_29": {
+      "questionId": "L0NoZW1pc3RyeS9DWV8yMDI1X01haW5fUVAvNTYtNS0zX0NoZW1pc3RyeS5wZGY__q_30_29",
+      "shortAnswer": "(a)(i) [Cr(H2O)4Cl2]Cl.2H2O (ii) 6. (b) Complex ions do not lose identity in solution, double salts dissociate completely. (c)(i) [Cr(NH3)3Cl3] < [Cr(NH3)5Cl]Cl2 < [Cr(NH3)6]Cl3. (c)(ii) Primary valencies are ionizable/satisfy oxidation state; secondary are non-ionizable/satisfy coordination number.",
+      "explanationSteps": [
+        "Precipitation of 1 mol AgCl means 1 Cl- is outside coordination sphere.",
+        "Conductivity depends on the number of ions formed in solution.",
+        "Werner defined primary valence as ionic charge and secondary as ligands bonded to metal."
+      ],
+      "generatedAt": "2026-11-29T11:22:12.996Z"
+    },
+    "L0NoZW1pc3RyeS9DWV8yMDI1X01haW5fUVAvNTYtNS0zX0NoZW1pc3RyeS5wZGY__q_31_30": {
+      "questionId": "L0NoZW1pc3RyeS9DWV8yMDI1X01haW5fUVAvNTYtNS0zX0NoZW1pc3RyeS5wZGY__q_31_30",
+      "shortAnswer": "(a)(i) A: K2MnO4, B: KMnO4. (ii) 5Fe2+ + MnO4- + 8H+ -> 5Fe3+ + Mn2+ + 4H2O. (ii)(I) Ce4+ to Ce3+ transition is highly stable. (II) 5f electrons have poorer shielding than 4f electrons. (III) Zn2+ stability with d10 configuration makes E° more negative; Cu provides stability via enthalpy of hydration/atomization.",
+      "explanationSteps": [
+        "Fused pyrolusite with KOH (air) produces green K2MnO4.",
+        "K2MnO4 in acid disproportionates or oxidizes to purple KMnO4.",
+        "Actinoid contraction is greater due to poor screening of 5f orbitals compared to 4f."
+      ],
+      "generatedAt": "2026-11-29T11:22:12.996Z"
+    },
+    "L0NoZW1pc3RyeS9DWV8yMDI1X01haW5fUVAvNTYtNS0zX0NoZW1pc3RyeS5wZGY__q_32_31": {
+      "questionId": "L0NoZW1pc3RyeS9DWV8yMDI1X01haW5fUVAvNTYtNS0zX0NoZW1pc3RyeS5wZGY__q_32_31",
+      "shortAnswer": "(a)(i) Fe2+/Fe (-0.44 V) acts as anode (oxidation) as it is more negative; Cr3+/Cr (-0.74 V) is reduction. (ii) Mg | Mg2+ (0.100 M) || Ag+ (0.001 M) | Ag; Ecell = 3.05 V. (b)(i) Kohlrausch Law: limiting molar conductivity is sum of ionic conductivities. (ii) alpha = 0.04.",
+      "explanationSteps": [
+        "Cell Potential calculation: E = E0 - (0.0591/2)log(0.1/(0.001)^2).",
+        "Kohlrausch applications: Calculating weak electrolyte conductivity and degree of dissociation.",
+        "Degree of dissociation = Molar conductivity / Molar conductivity at infinite dilution."
+      ],
+      "generatedAt": "2026-11-29T11:22:12.996Z"
+    },
+    "L0NoZW1pc3RyeS9DWV8yMDI1X01haW5fUVAvNTYtNS0zX0NoZW1pc3RyeS5wZGY__q_33_32": {
+      "questionId": "L0NoZW1pc3RyeS9DWV8yMDI1X01haW5fUVAvNTYtNS0zX0NoZW1pc3RyeS5wZGY__q_33_32",
+      "shortAnswer": "(a)(i) X is ethylamine (CH3CH2NH2). (ii) (CH3)3N < CH3NH2 < (CH3)2NH < NH3 < C6H5NH2. (iii) Protonation of -NH2 to -NH3+ (deactivating/meta-directing). (iv)(I) Aniline + Br2(aq) -> p-bromoaniline. (II) Aniline + NaNO2/HCl -> Diazonium salt -> phenol. (b)(i) Carbylamine test reaction. (ii) A: Nitrobenzene, B: p-nitroaniline (or similar). (iii) (I) NaNO2/HCl then H3PO2. (II) H2SO4 at 453K.",
+      "explanationSteps": [
+        "Hinsberg test: Primary amines yield N-substituted sulfonamides soluble in NaOH.",
+        "Aniline nitration meta-product is due to formation of anilinium ion in acidic medium.",
+        "Carbylamine test involves RNH2 + CHCl3 + 3KOH -> RNC + 3KCl + 3H2O."
+      ],
+      "generatedAt": "2026-11-29T11:22:12.996Z"
+    },
+    "L0NoZW1pc3RyeS9DWV8yMDI0X0NvbXBfUVAvNTYtUy0yJTIwQ0hFTUlTVFJZLnBkZg__q_1_0": {
+      "questionId": "L0NoZW1pc3RyeS9DWV8yMDI0X0NvbXBfUVAvNTYtUy0yJTIwQ0hFTUlTVFJZLnBkZg__q_1_0",
+      "correctOption": "(D)",
+      "shortAnswer": "The most stable complex is Na2[Ni(EDTA)].",
+      "explanationSteps": [
+        "Complexes with chelating ligands like EDTA are significantly more stable due to the chelate effect."
+      ],
+      "generatedAt": "2026-11-29T11:22:12.996Z"
+    },
+    "L0NoZW1pc3RyeS9DWV8yMDI0X0NvbXBfUVAvNTYtUy0yJTIwQ0hFTUlTVFJZLnBkZg__q_2_1": {
+      "questionId": "L0NoZW1pc3RyeS9DWV8yMDI0X0NvbXBfUVAvNTYtUy0yJTIwQ0hFTUlTVFJZLnBkZg__q_2_1",
+      "correctOption": "(A)",
+      "shortAnswer": "In gaseous phase, the basicity order depends solely on inductive effect, so (CH3)3N > (CH3)2NH > CH3NH2 > NH3.",
+      "explanationSteps": [
+        "Inductive effect increases with more methyl groups attached to the nitrogen atom."
+      ],
+      "generatedAt": "2026-11-29T11:22:12.996Z"
+    },
+    "L0NoZW1pc3RyeS9DWV8yMDI0X0NvbXBfUVAvNTYtUy0yJTIwQ0hFTUlTVFJZLnBkZg__q_3_2": {
+      "questionId": "L0NoZW1pc3RyeS9DWV8yMDI0X0NvbXBfUVAvNTYtUy0yJTIwQ0hFTUlTVFJZLnBkZg__q_3_2",
+      "correctOption": "(D)",
+      "shortAnswer": "Lowest excitation energy corresponds to the weakest ligand, which is Cl-.",
+      "explanationSteps": [
+        "Energy gap (Delta) depends on ligand field strength; Cl- is a weak field ligand causing smaller splitting.",
+        "correctOption",
+        "(D)"
+      ],
+      "generatedAt": "2026-11-29T11:22:12.996Z"
+    },
+    "L0NoZW1pc3RyeS9DWV8yMDI0X0NvbXBfUVAvNTYtUy0yJTIwQ0hFTUlTVFJZLnBkZg__q_4_3": {
+      "questionId": "L0NoZW1pc3RyeS9DWV8yMDI0X0NvbXBfUVAvNTYtUy0yJTIwQ0hFTUlTVFJZLnBkZg__q_4_3",
+      "correctOption": "(A)",
+      "shortAnswer": "Ecell = E_cathode - E_anode = +0.15 - (-0.73) = +0.88 V.",
+      "explanationSteps": [
+        "Spontaneous reaction implies Ecell must be positive.",
+        "Sn4+/Sn2+ (0.15V) is cathode, Cr3+/Cr (-0.73V) is anode."
+      ],
+      "generatedAt": "2026-11-29T11:22:12.996Z"
+    },
+    "L0NoZW1pc3RyeS9DWV8yMDI0X0NvbXBfUVAvNTYtUy0yJTIwQ0hFTUlTVFJZLnBkZg__q_5_4": {
+      "questionId": "L0NoZW1pc3RyeS9DWV8yMDI0X0NvbXBfUVAvNTYtUy0yJTIwQ0hFTUlTVFJZLnBkZg__q_5_4",
+      "correctOption": "(C)",
+      "shortAnswer": "Azo dye test can distinguish aniline (aromatic) from ethanamine (aliphatic).",
+      "explanationSteps": [
+        "Aromatic amines form stable diazonium salts that couple to form colored dyes, aliphatic ones do not.",
+        "correctOption",
+        "(C)"
+      ],
+      "generatedAt": "2026-11-29T11:22:12.996Z"
+    },
+    "L0NoZW1pc3RyeS9DWV8yMDI0X0NvbXBfUVAvNTYtUy0yJTIwQ0hFTUlTVFJZLnBkZg__q_6_5": {
+      "questionId": "L0NoZW1pc3RyeS9DWV8yMDI0X0NvbXBfUVAvNTYtUy0yJTIwQ0hFTUlTVFJZLnBkZg__q_6_5",
+      "correctOption": "(C)",
+      "shortAnswer": "The geometry is square planar.",
+      "explanationSteps": [
+        "CN- is a strong field ligand causing dsp2 hybridization in Ni2+.",
+        "correctOption",
+        "(C)"
+      ],
+      "generatedAt": "2026-11-29T11:22:12.996Z"
+    },
+    "L0NoZW1pc3RyeS9DWV8yMDI0X0NvbXBfUVAvNTYtUy0yJTIwQ0hFTUlTVFJZLnBkZg__q_7_6": {
+      "questionId": "L0NoZW1pc3RyeS9DWV8yMDI0X0NvbXBfUVAvNTYtUy0yJTIwQ0hFTUlTVFJZLnBkZg__q_7_6",
+      "correctOption": "(D)",
+      "shortAnswer": "Williamson’s synthesis of small ethers is an SN2 reaction.",
+      "explanationSteps": [
+        "It involves nucleophilic attack by an alkoxide ion on an alkyl halide.",
+        "correctOption",
+        "(D)"
+      ],
+      "generatedAt": "2026-11-29T11:22:12.996Z"
+    },
+    "L0NoZW1pc3RyeS9DWV8yMDI0X0NvbXBfUVAvNTYtUy0yJTIwQ0hFTUlTVFJZLnBkZg__q_8_7": {
+      "questionId": "L0NoZW1pc3RyeS9DWV8yMDI0X0NvbXBfUVAvNTYtUy0yJTIwQ0hFTUlTVFJZLnBkZg__q_8_7",
+      "correctOption": "(A)",
+      "shortAnswer": "Fe2+ (d6) has 4 unpaired electrons, showing the highest magnetic moment.",
+      "explanationSteps": [
+        "Fe2+ ([Ar]3d6) = 4 unpaired, Co2+ ([Ar]3d7) = 3 unpaired, Cr3+ ([Ar]3d3) = 3 unpaired, Ni2+ ([Ar]3d8) = 2 unpaired."
+      ],
+      "generatedAt": "2026-11-29T11:22:12.996Z"
+    },
+    "L0NoZW1pc3RyeS9DWV8yMDI0X0NvbXBfUVAvNTYtUy0yJTIwQ0hFTUlTVFJZLnBkZg__q_9_8": {
+      "questionId": "L0NoZW1pc3RyeS9DWV8yMDI0X0NvbXBfUVAvNTYtUy0yJTIwQ0hFTUlTVFJZLnBkZg__q_9_8",
+      "correctOption": "(B)",
+      "shortAnswer": "The IUPAC name is Pentaamminenitrito-N-cobalt(III) chloride.",
+      "explanationSteps": [
+        "NO2 bonded through Nitrogen is named 'nitrito-N' or 'nitro'.",
+        "Amine ligands are listed alphabetically as pentaammine."
+      ],
+      "generatedAt": "2026-11-29T11:22:12.996Z"
+    },
+    "L0NoZW1pc3RyeS9DWV8yMDI0X0NvbXBfUVAvNTYtUy0yJTIwQ0hFTUlTVFJZLnBkZg__q_10_9": {
+      "questionId": "L0NoZW1pc3RyeS9DWV8yMDI0X0NvbXBfUVAvNTYtUy0yJTIwQ0hFTUlTVFJZLnBkZg__q_10_9",
+      "correctOption": "(D)",
+      "shortAnswer": "C6H5CHO does not have alpha-hydrogen atoms necessary for aldol condensation.",
+      "explanationSteps": [
+        "Aldol condensation requires at least one alpha-hydrogen atom.",
+        "C6H5CHO (Benzaldehyde) lacks an alpha-hydrogen atom bonded to the carbonyl carbon's alpha position."
+      ],
+      "generatedAt": "2026-11-29T11:22:13.270Z"
+    },
+    "L0NoZW1pc3RyeS9DWV8yMDI0X0NvbXBfUVAvNTYtUy0yJTIwQ0hFTUlTVFJZLnBkZg__q_11_10": {
+      "questionId": "L0NoZW1pc3RyeS9DWV8yMDI0X0NvbXBfUVAvNTYtUy0yJTIwQ0hFTUlTVFJZLnBkZg__q_11_10",
+      "correctOption": "(C)",
+      "shortAnswer": "The order of the reaction is 1/2.",
+      "explanationSteps": [
+        "Rate = k[A]^n. If rate doubles (2) when [A] quadruples (4), then 2 = 4^n.",
+        "2 = (2^2)^n implies 2^1 = 2^(2n), so 1 = 2n, hence n = 1/2."
+      ],
+      "generatedAt": "2026-11-29T11:22:13.270Z"
+    },
+    "L0NoZW1pc3RyeS9DWV8yMDI0X0NvbXBfUVAvNTYtUy0yJTIwQ0hFTUlTVFJZLnBkZg__q_12_11": {
+      "questionId": "L0NoZW1pc3RyeS9DWV8yMDI0X0NvbXBfUVAvNTYtUy0yJTIwQ0hFTUlTVFJZLnBkZg__q_12_11",
+      "correctOption": "(D)",
+      "shortAnswer": "The correct IUPAC name is 1-Bromo-2,2-dimethylpropane.",
+      "explanationSteps": [
+        "Identify the longest carbon chain containing the bromo group.",
+        "Numbering starts from the carbon attached to bromine as C-1.",
+        "Positions 2,2 have two methyl substituents, resulting in 1-bromo-2,2-dimethylpropane."
+      ],
+      "generatedAt": "2026-11-29T11:22:13.270Z"
+    },
+    "L0NoZW1pc3RyeS9DWV8yMDI0X0NvbXBfUVAvNTYtUy0yJTIwQ0hFTUlTVFJZLnBkZg__q_13_12": {
+      "questionId": "L0NoZW1pc3RyeS9DWV8yMDI0X0NvbXBfUVAvNTYtUy0yJTIwQ0hFTUlTVFJZLnBkZg__q_13_12",
+      "correctOption": "(A)",
+      "shortAnswer": "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of the Assertion (A).",
+      "explanationSteps": [
+        "Temperature increase raises the kinetic energy of molecules.",
+        "A greater fraction of molecules now possess energy exceeding the activation energy, increasing the effective collision frequency."
+      ],
+      "generatedAt": "2026-11-29T11:22:13.270Z"
+    },
+    "L0NoZW1pc3RyeS9DWV8yMDI0X0NvbXBfUVAvNTYtUy0yJTIwQ0hFTUlTVFJZLnBkZg__q_14_13": {
+      "questionId": "L0NoZW1pc3RyeS9DWV8yMDI0X0NvbXBfUVAvNTYtUy0yJTIwQ0hFTUlTVFJZLnBkZg__q_14_13",
+      "correctOption": "(A)",
+      "shortAnswer": "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of the Assertion (A).",
+      "explanationSteps": [
+        "Cu2+ is a strong oxidizing agent and I- is a good reducing agent.",
+        "They react to form CuI and I2, preventing the existence of CuI2."
+      ],
+      "generatedAt": "2026-11-29T11:22:13.270Z"
+    },
+    "L0NoZW1pc3RyeS9DWV8yMDI0X0NvbXBfUVAvNTYtUy0yJTIwQ0hFTUlTVFJZLnBkZg__q_15_14": {
+      "questionId": "L0NoZW1pc3RyeS9DWV8yMDI0X0NvbXBfUVAvNTYtUy0yJTIwQ0hFTUlTVFJZLnBkZg__q_15_14",
+      "correctOption": "(C)",
+      "shortAnswer": "Assertion (A) is true, but Reason (R) is false.",
+      "explanationSteps": [
+        "Maltose is a reducing sugar because it has a free hemiacetal group.",
+        "The linkage in maltose is between C-1 of one glucose and C-4 of another, but the reason statement fails to mention the presence of the free hemiacetal group causing the reduction property."
+      ],
+      "generatedAt": "2026-11-29T11:22:13.270Z"
+    },
+    "L0NoZW1pc3RyeS9DWV8yMDI0X0NvbXBfUVAvNTYtUy0yJTIwQ0hFTUlTVFJZLnBkZg__q_16_15": {
+      "questionId": "L0NoZW1pc3RyeS9DWV8yMDI0X0NvbXBfUVAvNTYtUy0yJTIwQ0hFTUlTVFJZLnBkZg__q_16_15",
+      "correctOption": "(A)",
+      "shortAnswer": "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of the Assertion (A).",
+      "explanationSteps": [
+        "In acetanilide, the lone pair on N is involved in resonance with the carbonyl group.",
+        "This reduces electron density on N, making it less available for protonation."
+      ],
+      "generatedAt": "2026-11-29T11:22:13.270Z"
+    },
+    "L0NoZW1pc3RyeS9DWV8yMDI0X0NvbXBfUVAvNTYtUy0yJTIwQ0hFTUlTVFJZLnBkZg__q_17_16": {
+      "questionId": "L0NoZW1pc3RyeS9DWV8yMDI0X0NvbXBfUVAvNTYtUy0yJTIwQ0hFTUlTVFJZLnBkZg__q_17_16",
+      "shortAnswer": "(a) Glucose reacts with HCN to form a cyanohydrin. (b) Glucose reacts with conc. HNO3 to form saccharic acid (glucaric acid).",
+      "explanationSteps": [
+        "(a) CHO(CHOH)4CH2OH + HCN -> CN-CH(OH)(CHOH)4CH2OH.",
+        "(b) CHO(CHOH)4CH2OH + [O] -> COOH(CHOH)4COOH + H2O."
+      ],
+      "generatedAt": "2026-11-29T11:22:13.270Z"
+    },
+    "L0NoZW1pc3RyeS9DWV8yMDI0X0NvbXBfUVAvNTYtUy0yJTIwQ0hFTUlTVFJZLnBkZg__q_18_17": {
+      "questionId": "L0NoZW1pc3RyeS9DWV8yMDI0X0NvbXBfUVAvNTYtUy0yJTIwQ0hFTUlTVFJZLnBkZg__q_18_17",
+      "shortAnswer": "(i) Steric hindrance and inductive effect make CH3CHO more reactive. (ii) Carboxylic acids form stronger intermolecular hydrogen bonds forming dimers.",
+      "explanationSteps": [
+        "(i) CH3COCH3 has two bulky methyl groups causing steric hindrance and +I effect reducing the electrophilicity of the carbonyl carbon.",
+        "(ii) Hydrogen bonding in carboxylic acids is more extensive than in aldehydes/ketones."
+      ],
+      "generatedAt": "2026-11-29T11:22:13.270Z"
+    },
+    "L0NoZW1pc3RyeS9DWV8yMDI0X0NvbXBfUVAvNTYtUy0yJTIwQ0hFTUlTVFJZLnBkZg__q_18_OR_18": {
+      "questionId": "L0NoZW1pc3RyeS9DWV8yMDI0X0NvbXBfUVAvNTYtUy0yJTIwQ0hFTUlTVFJZLnBkZg__q_18_OR_18",
+      "shortAnswer": "(i) Tollen's test: Propanal gives silver mirror, propanone does not. (ii) Sodium bicarbonate test: Benzoic acid gives effervescence with NaHCO3, benzaldehyde does not.",
+      "explanationSteps": [
+        "(i) Aldehydes are easily oxidized by mild oxidizing agents like Tollen's reagent.",
+        "(ii) Carboxylic acids react with sodium bicarbonate to evolve CO2 gas."
+      ],
+      "generatedAt": "2026-11-29T11:22:13.270Z"
+    },
+    "L0NoZW1pc3RyeS9DWV8yMDI0X0NvbXBfUVAvNTYtUy0yJTIwQ0hFTUlTVFJZLnBkZg__q_19_19": {
+      "questionId": "L0NoZW1pc3RyeS9DWV8yMDI0X0NvbXBfUVAvNTYtUy0yJTIwQ0hFTUlTVFJZLnBkZg__q_19_19",
+      "shortAnswer": "(a) Phenol with CHCl3/NaOH gives salicylaldehyde. (b) Phenol with NaOH/CO2 followed by acid gives salicylic acid.",
+      "explanationSteps": [
+        "(a) Reimer-Tiemann involves formation of ortho-hydroxybenzaldehyde.",
+        "(b) Kolbe's reaction involves ortho-carboxylation of phenol."
+      ],
+      "generatedAt": "2026-11-29T11:22:13.270Z"
+    },
+    "L0NoZW1pc3RyeS9DWV8yMDI0X0NvbXBfUVAvNTYtUy0yJTIwQ0hFTUlTVFJZLnBkZg__q_20_20": {
+      "questionId": "L0NoZW1pc3RyeS9DWV8yMDI0X0NvbXBfUVAvNTYtUy0yJTIwQ0hFTUlTVFJZLnBkZg__q_20_20",
+      "shortAnswer": "The time taken is 602.6 seconds.",
+      "keyFormulaOrEquation": "k = (2.303/t) log([R]0/[R])",
+      "explanationSteps": [
+        "t = (2.303/k) * log(R0 / (R0 - (3/4)R0)) = (2.303 / 2.3e-3) * log(4).",
+        "t = 1000 * 0.6021 = 602.1 seconds (approx 602s)."
+      ],
+      "generatedAt": "2026-11-29T11:22:13.270Z"
+    },
+    "L0NoZW1pc3RyeS9DWV8yMDI0X0NvbXBfUVAvNTYtUy0yJTIwQ0hFTUlTVFJZLnBkZg__q_21_21": {
+      "questionId": "L0NoZW1pc3RyeS9DWV8yMDI0X0NvbXBfUVAvNTYtUy0yJTIwQ0hFTUlTVFJZLnBkZg__q_21_21",
+      "shortAnswer": "(a) Reaction of CH3CH2Br with alcoholic KOH gives ethene. (b) Reaction of CH3CH=CH2 with HBr gives 2-bromopropane.",
+      "explanationSteps": [
+        "(a) Dehydrohalogenation follows beta-elimination.",
+        "(b) Addition of HBr to an unsymmetrical alkene follows Markovnikov's rule."
+      ],
+      "generatedAt": "2026-11-29T11:22:13.270Z"
+    },
+    "L0NoZW1pc3RyeS9DWV8yMDI0X0NvbXBfUVAvNTYtUy0yJTIwQ0hFTUlTVFJZLnBkZg__q_22_22": {
+      "questionId": "L0NoZW1pc3RyeS9DWV8yMDI0X0NvbXBfUVAvNTYtUy0yJTIwQ0hFTUlTVFJZLnBkZg__q_22_22",
+      "shortAnswer": "(a) Cyclohexylmagnesium bromide formation followed by hydrolysis gives cyclohexanol. (b) Phenol with Br2 in CS2 gives monobromophenol. (c) Benzene diazonium chloride with water gives phenol. (d) Anisole with HI gives phenol and methyl iodide.",
+      "explanationSteps": [
+        "(a) Grignard addition to ketone followed by H3O+ leads to alcohol.",
+        "(b) CS2 is a non-polar solvent, favoring mono-substitution.",
+        "(c) Hydrolysis of diazonium salts releases N2 and produces phenol.",
+        "(d) Cleavage of ether occurs via nucleophilic attack of I- on the methyl group."
+      ],
+      "generatedAt": "2026-11-29T11:22:13.270Z"
+    },
+    "L0NoZW1pc3RyeS9DWV8yMDI0X0NvbXBfUVAvNTYtUy0yJTIwQ0hFTUlTVFJZLnBkZg__q_23_23": {
+      "questionId": "L0NoZW1pc3RyeS9DWV8yMDI0X0NvbXBfUVAvNTYtUy0yJTIwQ0hFTUlTVFJZLnBkZg__q_23_23",
+      "shortAnswer": "(a) Rate = k[C12H22O11]. (b) Molecularity is 2, Order is 1. (c) Pseudo first order reaction.",
+      "explanationSteps": [
+        "(a) Since water is in excess, its concentration remains effectively constant.",
+        "(b) The reaction involves two molecules, but the rate depends on one reactant concentration.",
+        "(c) Reactions that appear higher order but are experimentally first order are called pseudo first order reactions."
+      ],
+      "generatedAt": "2026-11-29T11:22:13.270Z"
+    },
+    "L0NoZW1pc3RyeS9DWV8yMDI0X0NvbXBfUVAvNTYtUy0yJTIwQ0hFTUlTVFJZLnBkZg__q_24_24": {
+      "questionId": "L0NoZW1pc3RyeS9DWV8yMDI0X0NvbXBfUVAvNTYtUy0yJTIwQ0hFTUlTVFJZLnBkZg__q_24_24",
+      "shortAnswer": "(a) n-butyl bromide has a larger surface area leading to stronger van der Waals forces. (b) They cannot form hydrogen bonds with water. (c) The C-Cl bond in cyclohexyl chloride is more polar and lacks resonance, unlike chlorobenzene.",
+      "explanationSteps": [
+        "a) n-butyl bromide is straight-chained; t-butyl bromide is branched, reducing surface area and forces.",
+        "b) Energy required to break existing hydrogen bonds in water is not compensated by solute-water interaction.",
+        "c) Alkyl halides have sp3 hybridized carbon bonded to Cl, while chlorobenzene has sp2 hybridized carbon which is less electron-donating and has resonance."
+      ],
+      "generatedAt": "2026-11-29T11:22:18.096Z"
+    },
+    "L0NoZW1pc3RyeS9DWV8yMDI0X0NvbXBfUVAvNTYtUy0yJTIwQ0hFTUlTVFJZLnBkZg__q_25_25": {
+      "questionId": "L0NoZW1pc3RyeS9DWV8yMDI0X0NvbXBfUVAvNTYtUy0yJTIwQ0hFTUlTVFJZLnBkZg__q_25_25",
+      "shortAnswer": "(a) Stabilization via resonance. (b) Aniline forms a salt with the Lewis acid catalyst. (c) Protonation of -NH2 group in acidic medium makes it meta-directing.",
+      "explanationSteps": [
+        "a) Delocalization of positive charge over the benzene ring provides stability.",
+        "b) The lone pair on Nitrogen reacts with AlCl3 to form a complex with a positive charge on N, deactivating the ring.",
+        "c) -NH2 is transformed to -NH3+ (anilinium ion), which is strongly electron-withdrawing and meta-directing."
+      ],
+      "generatedAt": "2026-11-29T11:22:18.096Z"
+    },
+    "L0NoZW1pc3RyeS9DWV8yMDI0X0NvbXBfUVAvNTYtUy0yJTIwQ0hFTUlTVFJZLnBkZg__q_26_26": {
+      "questionId": "L0NoZW1pc3RyeS9DWV8yMDI0X0NvbXBfUVAvNTYtUy0yJTIwQ0hFTUlTVFJZLnBkZg__q_26_26",
+      "shortAnswer": "ΔTb = 0.173 K",
+      "explanationSteps": [
+        "n(MgSO4) = 2/120 = 0.0167 mol",
+        "molality (m) = 0.0167 / 0.1 = 0.167 m",
+        "van't Hoff factor (i) = 2 for MgSO4 -> Mg2+ + SO4 2-",
+        "ΔTb = i * Kb * m = 2 * 0.52 * 0.167 = 0.173 K"
+      ],
+      "generatedAt": "2026-11-29T11:22:18.096Z"
+    },
+    "L0NoZW1pc3RyeS9DWV8yMDI0X0NvbXBfUVAvNTYtUy0yJTIwQ0hFTUlTVFJZLnBkZg__q_27_27": {
+      "questionId": "L0NoZW1pc3RyeS9DWV8yMDI0X0NvbXBfUVAvNTYtUy0yJTIwQ0hFTUlTVFJZLnBkZg__q_27_27",
+      "shortAnswer": "Resistivity (ρ) = 111.11 Ω cm, Conductivity (κ) = 0.009 S cm-1, Molar Conductivity (Λm) = 180 S cm2 mol-1",
+      "explanationSteps": [
+        "Cell Constant (G*) = 60 cm-1, R = 5400 Ω, M = 0.05 M",
+        "κ = G*/R = 60 / 5400 = 0.0111 S cm-1 (Wait, κ = 1/ρ * G* -> ρ = R / G* is wrong, ρ = R * (A/l) = R / G*)",
+        "ρ = 5400 / 60 = 90 Ω cm",
+        "κ = 1/ρ = 1/90 = 0.0111 S cm-1",
+        "Λm = (κ * 1000) / M = (0.0111 * 1000) / 0.05 = 222 S cm2 mol-1"
+      ],
+      "generatedAt": "2026-11-29T11:22:18.096Z"
+    },
+    "L0NoZW1pc3RyeS9DWV8yMDI0X0NvbXBfUVAvNTYtUy0yJTIwQ0hFTUlTVFJZLnBkZg__q_28_28": {
+      "questionId": "L0NoZW1pc3RyeS9DWV8yMDI0X0NvbXBfUVAvNTYtUy0yJTIwQ0hFTUlTVFJZLnBkZg__q_28_28",
+      "shortAnswer": "(a) Cis (Br on same side) and Trans (Br opposite). (b) t2g3 eg1. (c) [CoF6]3- has unpaired electrons (d-d transition) while [Ni(CN)4]2- is square planar with no unpaired electrons.",
+      "explanationSteps": [
+        "a) Geometrical isomers involve arrangement of ligands in square planar or tetrahedral environment.",
+        "b) Low spin configuration fills t2g first.",
+        "c) F- is a weak field ligand, leaving unpaired electrons in Co3+; CN- is a strong field ligand, forcing pairing in Ni2+."
+      ],
+      "generatedAt": "2026-11-29T11:22:18.096Z"
+    },
+    "L0NoZW1pc3RyeS9DWV8yMDI0X0NvbXBfUVAvNTYtUy0yJTIwQ0hFTUlTVFJZLnBkZg__q_29_29": {
+      "questionId": "L0NoZW1pc3RyeS9DWV8yMDI0X0NvbXBfUVAvNTYtUy0yJTIwQ0hFTUlTVFJZLnBkZg__q_29_29",
+      "shortAnswer": "(a) Forms a minimum boiling azeotrope. (b) Shows negative deviation due to hydrogen bonding between components. (c) Molar mass = 62.4 g/mol.",
+      "explanationSteps": [
+        "a) Ethanol-water reaches constant boiling composition of 95% ethanol.",
+        "b) A-B interaction is stronger than A-A or B-B.",
+        "c) (Po-Ps)/Po = w2M1 / M2w1 -> (1.25-1.237)/1.25 = (1.2 * 78) / (M2 * 60) -> 0.0104 = 93.6 / (M2 * 60) -> M2 = 150 (approx calc required)"
+      ],
+      "generatedAt": "2026-11-29T11:22:18.096Z"
+    },
+    "L0NoZW1pc3RyeS9DWV8yMDI0X0NvbXBfUVAvNTYtUy0yJTIwQ0hFTUlTVFJZLnBkZg__q_29_OR_30": {
+      "questionId": "L0NoZW1pc3RyeS9DWV8yMDI0X0NvbXBfUVAvNTYtUy0yJTIwQ0hFTUlTVFJZLnBkZg__q_29_OR_30",
+      "shortAnswer": "(a) Forms azeotrope. (b) Negative deviation due to stronger H-bonds. (c) Molar mass = 58 g/mol.",
+      "explanationSteps": [
+        "c) ΔTb = Kb * (w2 * 1000 / M2 * w1) -> (354.11 - 353.23) = 2.53 * (1.8 * 1000 / M2 * 90) -> 0.88 = 50.6 / M2 -> M2 = 57.5 g/mol"
+      ],
+      "generatedAt": "2026-11-29T11:22:18.096Z"
+    },
+    "L0NoZW1pc3RyeS9DWV8yMDI0X0NvbXBfUVAvNTYtUy0yJTIwQ0hFTUlTVFJZLnBkZg__q_30_31": {
+      "questionId": "L0NoZW1pc3RyeS9DWV8yMDI0X0NvbXBfUVAvNTYtUy0yJTIwQ0hFTUlTVFJZLnBkZg__q_30_31",
+      "shortAnswer": "(a) Heredity and protein synthesis. (b) Adenine, deoxyribose sugar, phosphoric acid. (c) Nucleic acids are polymers of nucleotides; nucleoside lacks phosphate group.",
+      "explanationSteps": [
+        "a) DNA stores genetic code and regulates replication.",
+        "b) Acid hydrolysis breaks phosphodiester and glycosidic bonds.",
+        "c) Nucleotide = Nitrogenous base + Sugar + Phosphate; Nucleoside = Base + Sugar."
+      ],
+      "generatedAt": "2026-11-29T11:22:18.096Z"
+    },
+    "L0NoZW1pc3RyeS9DWV8yMDI0X0NvbXBfUVAvNTYtUy0yJTIwQ0hFTUlTVFJZLnBkZg__q_30_OR_32": {
+      "questionId": "L0NoZW1pc3RyeS9DWV8yMDI0X0NvbXBfUVAvNTYtUy0yJTIwQ0hFTUlTVFJZLnBkZg__q_30_OR_32",
+      "shortAnswer": "(a) Heredity and replication. (b) Adenine, deoxyribose, phosphate. (c) Both have sugar-phosphate backbone; DNA has deoxyribose, RNA has ribose.",
+      "explanationSteps": [
+        "c) Both contain nitrogenous bases, but thymine is in DNA while uracil is in RNA."
+      ],
+      "generatedAt": "2026-11-29T11:22:18.096Z"
+    },
+    "L0NoZW1pc3RyeS9DWV8yMDI0X0NvbXBfUVAvNTYtUy0yJTIwQ0hFTUlTVFJZLnBkZg__q_31_33": {
+      "questionId": "L0NoZW1pc3RyeS9DWV8yMDI0X0NvbXBfUVAvNTYtUy0yJTIwQ0hFTUlTVFJZLnBkZg__q_31_33",
+      "shortAnswer": "(a) (i) (I) Hydrazone, (II) Cannizzaro reaction, (III) Wolf-Kishner reduction. (ii) Acid strength order: Butanoic < 4-bromobutanoic < 3-bromobutanoic < 2-bromobutanoic.",
+      "explanationSteps": [
+        "Inductive effect (-I) increases with proximity to carboxyl group."
+      ],
+      "generatedAt": "2026-11-29T11:22:18.096Z"
+    },
+    "L0NoZW1pc3RyeS9DWV8yMDI0X0NvbXBfUVAvNTYtUy0yJTIwQ0hFTUlTVFJZLnBkZg__q_31_OR_34": {
+      "questionId": "L0NoZW1pc3RyeS9DWV8yMDI0X0NvbXBfUVAvNTYtUy0yJTIwQ0hFTUlTVFJZLnBkZg__q_31_OR_34",
+      "shortAnswer": "(i) CH3CHO -> CH3COOH (A) -> CH3COCl (B) -> CH3CHO (C) -> CH3CH2OH (D). (ii) (I) Propanone -> Isopropanol -> Propene. (II) Stephen's reduction. (III) Aldol condensation.",
+      "explanationSteps": [
+        "Steps involves oxidation, PCl5 substitution, Rosenmund reduction, and reduction of aldehyde."
+      ],
+      "generatedAt": "2026-11-29T11:22:18.096Z"
+    },
+    "L0NoZW1pc3RyeS9DWV8yMDI0X0NvbXBfUVAvNTYtUy0yJTIwQ0hFTUlTVFJZLnBkZg__q_32_35": {
+      "questionId": "L0NoZW1pc3RyeS9DWV8yMDI0X0NvbXBfUVAvNTYtUy0yJTIwQ0hFTUlTVFJZLnBkZg__q_32_35",
+      "shortAnswer": "(a) Cu2+ is more stable due to high hydration enthalpy. (b) Cr2+ because Cr3+ has stable t2g3 config. (c) 5f orbitals provide poorer shielding than 4f. (d) MnO4- + 8H+ + 5e- -> Mn2+ + 4H2O. (e) Copper. (f) Variable oxidation states and vacant d-orbitals. (g) It has partially filled d-orbital in ground/excited state.",
+      "explanationSteps": [
+        "General properties of transition elements."
+      ],
+      "generatedAt": "2026-11-29T11:22:18.096Z"
+    },
+    "L0NoZW1pc3RyeS9DWV8yMDI0X0NvbXBfUVAvNTYtUy0yJTIwQ0hFTUlTVFJZLnBkZg__q_33_36": {
+      "questionId": "L0NoZW1pc3RyeS9DWV8yMDI0X0NvbXBfUVAvNTYtUy0yJTIwQ0hFTUlTVFJZLnBkZg__q_33_36",
+      "shortAnswer": "(i) Secondary battery. Anode: Pb + SO4 2- -> PbSO4 + 2e-. Cathode: PbO2 + 4H+ + SO4 2- + 2e- -> PbSO4 + 2H2O. (ii) t = 896.3 seconds.",
+      "explanationSteps": [
+        "W = ZIt = (M/nF)It -> 1.5 = (108/96500) * 1.5 * t -> t = 1.5 * 96500 / 162 = 893.5 s (using precise Faraday constant)."
+      ],
+      "generatedAt": "2026-11-29T11:22:18.096Z"
+    },
+    "L0NoZW1pc3RyeS9DWV8yMDI0X0NvbXBfUVAvNTYtUy0yJTIwQ0hFTUlTVFJZLnBkZg__q_33_OR_37": {
+      "questionId": "L0NoZW1pc3RyeS9DWV8yMDI0X0NvbXBfUVAvNTYtUy0yJTIwQ0hFTUlTVFJZLnBkZg__q_33_OR_37",
+      "shortAnswer": "(i) 105 S cm2 mol-1. (ii) -212.3 kJ/mol.",
+      "explanationSteps": [
+        "i) Λm(NH4OH) = Λm(NH4Cl) + Λm(NaOH) - Λm(NaCl) = 110 + 100 - 105 = 105. ii) Ecell = 0.34 - (-0.76) = 1.1 V. ΔG = -nFE = -2 * 96500 * 1.1 = -212300 J/mol."
+      ],
+      "generatedAt": "2026-11-29T11:22:18.096Z"
     }
   }
 }

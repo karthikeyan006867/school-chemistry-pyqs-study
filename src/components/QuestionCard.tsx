@@ -128,17 +128,21 @@ export function QuestionCard({
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
       className={`relative rounded-2xl sm:rounded-3xl border transition-shadow duration-200 shadow-xs hover:shadow-md overflow-hidden ${
-        isDone
-          ? 'bg-gradient-to-br from-emerald-50/75 via-white to-teal-50/40 border-emerald-300'
-          : isFlagged
-            ? 'bg-gradient-to-br from-amber-50/45 via-white to-white border-amber-300'
+        isFlagged && !isDone
+          ? 'bg-gradient-to-br from-amber-50/85 via-white to-orange-50/40 border-amber-300 shadow-sm'
+          : isDone
+            ? 'bg-gradient-to-br from-emerald-50/75 via-white to-teal-50/40 border-emerald-300'
             : `bg-white ${theme.cardAccent}`
       }`}
     >
       {/* Top vivid chromatic accent hairline */}
       <div
-        className={`h-1 w-full bg-gradient-to-r ${
-          isDone ? 'from-emerald-400 via-teal-500 to-cyan-500' : theme.topGlow
+        className={`h-1.5 w-full bg-gradient-to-r ${
+          isFlagged && !isDone
+            ? 'from-amber-400 via-orange-500 to-rose-500'
+            : isDone
+              ? 'from-emerald-400 via-teal-500 to-cyan-500'
+              : theme.topGlow
         }`}
       />
 
@@ -175,16 +179,18 @@ export function QuestionCard({
               type="button"
               onClick={() => onToggleFlag(question.id)}
               aria-label={isFlagged ? 'Remove flag' : 'Flag question'}
-              className={`min-h-[38px] min-w-[38px] sm:min-h-[34px] sm:min-w-[34px] flex items-center justify-center rounded-xl border transition-all cursor-pointer ${
+              aria-pressed={isFlagged}
+              className={`min-h-[38px] sm:min-h-[34px] flex items-center gap-1.5 px-3 py-1.5 rounded-xl border text-xs font-bold transition-all cursor-pointer whitespace-nowrap ${
                 isFlagged
-                  ? 'bg-amber-100 border-amber-300 text-amber-800 shadow-xs'
-                  : 'bg-slate-50 border-slate-200 text-slate-500 hover:text-slate-900 hover:bg-slate-100'
+                  ? 'bg-gradient-to-r from-amber-500 to-orange-500 border-amber-500 text-white shadow-xs'
+                  : 'bg-slate-50 border-slate-200 text-slate-600 hover:text-amber-700 hover:border-amber-300 hover:bg-amber-50/60'
               }`}
             >
               <Flag
-                className={`w-4 h-4 ${isFlagged ? 'fill-amber-500 text-amber-600' : ''}`}
+                className={`w-3.5 h-3.5 ${isFlagged ? 'fill-white text-white' : ''}`}
                 aria-hidden="true"
               />
+              <span>{isFlagged ? 'Flagged' : 'Flag'}</span>
             </button>
 
             <button

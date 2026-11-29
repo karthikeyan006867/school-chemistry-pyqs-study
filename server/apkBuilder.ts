@@ -135,6 +135,7 @@ export async function buildOfflineApk(): Promise<ApkBuildStatus> {
     fs.writeFileSync(localPropsPath, `sdk.dir=${androidHome}\n`, 'utf8');
 
     await runCommandStep('npm', ['run', 'build'], rootDir, extraEnv);
+    await runCommandStep('node', ['scripts/build-widget-deck.mjs'], rootDir, extraEnv);
     await runCommandStep('npx', ['cap', 'sync', 'android'], rootDir, extraEnv);
     await runCommandStep(
       './gradlew',

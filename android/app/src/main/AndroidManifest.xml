@@ -37,10 +37,14 @@
         <receiver
             android:name=".ChemBankWidgetProvider"
             android:exported="true"
-            android:label="ChemBank 12 Quick Revision">
+            android:label="ChemBank 12 Smart Flashcard Widget">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
-                <action android:name="com.chembank12.chemistry.ACTION_NEXT_PROMPT" />
+                <action android:name="com.chembank12.chemistry.ACTION_NEXT_CARD" />
+                <action android:name="com.chembank12.chemistry.ACTION_PREV_CARD" />
+                <action android:name="com.chembank12.chemistry.ACTION_SHUFFLE_CARD" />
+                <action android:name="com.chembank12.chemistry.ACTION_TOGGLE_ANSWER" />
+                <action android:name="com.chembank12.chemistry.ACTION_CYCLE_BRANCH" />
             </intent-filter>
             <meta-data
                 android:name="android.appwidget.provider"

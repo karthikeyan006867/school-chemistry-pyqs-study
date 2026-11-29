@@ -12,6 +12,7 @@ import { useEffect, useMemo, useState } from 'react';
 import {
   CANONICAL_CHAPTERS,
   type ExtractedQuestion,
+  type ProgressMap,
   type QuestionAnswer,
   type QuizAttemptRecord,
 } from '../types/chemistry';
@@ -19,6 +20,9 @@ import {
 interface ClassroomQuizViewProps {
   questions: ExtractedQuestion[];
   answers: Record<string, QuestionAnswer>;
+  progress?: ProgressMap;
+  initialFlaggedOnly?: boolean;
+  onConsumeInitialFlaggedOnly?: () => void;
   quizAttempts: QuizAttemptRecord[];
   onSaveAttempt: (attempt: QuizAttemptRecord) => void;
 }
@@ -32,13 +36,29 @@ function optionLetter(val: string | undefined): string {
 export function ClassroomQuizView({
   questions,
   answers,
+  progress = {},
+  initialFlaggedOnly = false,
+  onConsumeInitialFlaggedOnly,
   quizAttempts,
   onSaveAttempt,
 }: ClassroomQuizViewProps) {
   const [selectedChapter, setSelectedChapter] = useState<string>('All');
   const [selectedTopic, setSelectedTopic] = useState<string>('All');
   const [modeFilter, setModeFilter] = useState<'objective' | 'all'>('objective');
+  const [flaggedOnly, setFlaggedOnly] = useState<boolean>(initialFlaggedOnly);
   const [questionLimit, setQuestionLimit] = useState<number>(10);
+
+  useEffect(() => {
+    if (initialFlaggedOnly) {
+      setFlaggedOnly(true);
+      setModeFilter('all');
+      setSelectedChapter('All');
+      setSelectedTopic('All');
+      setQuizActive(false);
+      setQuizCompleted(false);
+      onConsumeInitialFlaggedOnly?.();
+    }
+  }, [initialFlaggedOnly, onConsumeInitialFlaggedOnly]);
 
   const [quizActive, setQuizActive] = useState(false);
   const [quizCompleted, setQuizCompleted] = useState(false);
@@ -61,8 +81,14 @@ export function ClassroomQuizView({
     return Array.from(new Set(subset.map((q) => q.topic))).sort();
   }, [questions, selectedChapter]);
 
+  const flaggedTotal = useMemo(
+    () => questions.filter((q) => Boolean(progress[q.id]?.flagged)).length,
+    [questions, progress],
+  );
+
   const matchingCount = useMemo(() => {
     return questions.filter((q) => {
+      if (flaggedOnly && !progress[q.id]?.flagged) return false;
       if (selectedChapter !== 'All' && q.chapter !== selectedChapter) return false;
       if (selectedTopic !== 'All' && q.topic !== selectedTopic) return false;
       if (
@@ -74,7 +100,7 @@ export function ClassroomQuizView({
       }
       return true;
     }).length;
-  }, [questions, selectedChapter, selectedTopic, modeFilter]);
+  }, [questions, progress, flaggedOnly, selectedChapter, selectedTopic, modeFilter]);
 
   useEffect(() => {
     if (!quizActive || quizCompleted) return;
@@ -86,6 +112,7 @@ export function ClassroomQuizView({
 
   const startQuiz = () => {
     const candidates = questions.filter((q) => {
+      if (flaggedOnly && !progress[q.id]?.flagged) return false;
       if (selectedChapter !== 'All' && q.chapter !== selectedChapter) return false;
       if (selectedTopic !== 'All' && q.topic !== selectedTopic) return false;
       if (
@@ -233,9 +260,24 @@ export function ClassroomQuizView({
           </div>
 
           <div className="flex flex-wrap items-center justify-between gap-4 pt-4 border-t border-white/10">
-            <p className="text-xs font-mono text-slate-300 tabular-nums">
-              Available pool: <strong className="text-sky-300">{matchingCount}</strong> questions
-            </p>
+            <div className="flex flex-wrap items-center gap-3">
+              <p className="text-xs font-mono text-slate-300 tabular-nums">
+                Available pool: <strong className="text-sky-300">{matchingCount}</strong> questions
+              </p>
+              {flaggedTotal > 0 && (
+                <button
+                  type="button"
+                  onClick={() => setFlaggedOnly((prev) => !prev)}
+                  className={`min-h-[34px] px-3 py-1 rounded-xl text-xs font-bold border transition-all cursor-pointer ${
+                    flaggedOnly
+                      ? 'bg-amber-500 border-amber-400 text-slate-950 shadow-xs'
+                      : 'bg-slate-800 border-slate-700 text-amber-300 hover:bg-slate-700'
+                  }`}
+                >
+                  {flaggedOnly ? `Flagged Only (${flaggedTotal}) ✓` : `Use Flagged (${flaggedTotal})`}
+                </button>
+              )}
+            </div>
             <button
               type="button"
               onClick={startQuiz}
